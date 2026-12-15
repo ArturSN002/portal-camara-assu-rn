@@ -1,0 +1,691 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Câmara Municipal de Assú — Poder Legislativo · RN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172029',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2C353F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#5B5F63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0E2E8',
+        'on-secondary-container': '#1B1B1C',
+        'tertiary': '#2A1C0F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#413123',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FA',
+        'on-background': '#1B1B1C',
+        'surface': '#F8F9FA',
+        'surface-dim': '#DCD9DA',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E4E7EB',
+        'surface-container-highest': '#DCE0E5',
+        'on-surface': '#1B1B1C',
+        'surface-variant': '#E1E2E7',
+        'on-surface-variant': '#44474B',
+        'outline': '#75777C',
+        'outline-variant': '#D5D8DD',
+        'inverse-surface': '#1B1B1C',
+        'inverse-on-surface': '#F3F4F6',
+        'inverse-primary': '#BEC7D4',
+        'dark-primary': '#BEC7D4',
+        'dark-on-primary': '#28313B',
+        'dark-primary-container': '#2C353F',
+        'dark-on-primary-container': '#E8F1FF',
+        'dark-secondary': '#C4C6CC',
+        'dark-on-secondary': '#2D3135',
+        'dark-secondary-container': '#44474C',
+        'dark-on-secondary-container': '#E4E2E2',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-container-lowest': '#0E0E0F',
+        'dark-surface-container-low': '#1B1B1C',
+        'dark-surface-container': '#1F1F20',
+        'dark-surface-container-high': '#2A2A2B',
+        'dark-on-surface': '#E4E2E2',
+        'dark-on-surface-variant': '#646568',
+        'dark-outline': '#8E9195',
+        'dark-outline-variant': '#44474B',
+        'dark-inverse-surface': '#E4E2E2',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#565F6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Google Sans"', 'sans-serif'],
+        'label': ['"Google Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .high-contrast {
+      filter: contrast(1.22);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div id="page-root" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- CABEÇALHO BRANCO FIXO -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <!-- Linha principal do cabeçalho -->
+      <div class="max-w-[1200px] mx-auto px-8 py-3.5 flex items-center justify-between gap-6">
+        <a href="#inicio" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnje4GZgL8joqu3j2z3KfsfKJUneiruVAKNJm3yQyc_ijEsNzW9YtUt5mGO3mKMlI79uyqMi8V86PkUp3h4UMANkHAZh-XF7eX0Btpx362LTY4D9vfmfqv-lW65-AuiLvLjPwLUXdrxi2xr1BS0a-Yb0Ll2gWkXezXY4kyOhZWKTAd9pz6SVV5YsNpq_dlTBCBWwUoAEkIxUtzNJDT14SpRij0SBcFFU8Ac25o6l3QTjzPnR7nm-3AdQ" alt="Brasão Oficial de Assú/RN" class="w-11 h-11 object-contain shrink-0">
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">Câmara Municipal de Assú</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Poder Legislativo · RN</span>
+          </div>
+        </a>
+
+        <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-5">
+          <a href="#conheca-camara" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">A Câmara</a>
+          <a href="#atalhos-rapidos" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Vereadores</a>
+          <a href="#materias-agenda" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Atividade legislativa</a>
+          <a href="#noticias-camara" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Notícias</a>
+          <a href="#atalhos-rapidos" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Serviços</a>
+          <a href="#atalhos-rapidos" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Transparência</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="flex-1">
+
+      <!-- 1. PRIMEIRA DOBRA: BUSCA + PRÓXIMA SESSÃO + 4 ATALHOS -->
+      <section id="inicio" class="bg-surface py-14 border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-8 flex flex-col gap-10">
+
+          <!-- Título principal + Filtros + Busca (até 768 px) -->
+          <div class="flex flex-col items-center text-center gap-5">
+            <h1 class="font-display text-display-lg text-on-surface text-balance">
+              O que você procura na Câmara?
+            </h1>
+
+            <div role="tablist" aria-label="Filtros de busca" class="flex flex-wrap items-center justify-center gap-2">
+              <button type="button" role="tab" aria-selected="true" data-scope="todos" class="camara-scope-btn min-h-[44px] px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">Todos</button>
+              <button type="button" role="tab" aria-selected="false" data-scope="materias" class="camara-scope-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">Matérias</button>
+              <button type="button" role="tab" aria-selected="false" data-scope="legislacao" class="camara-scope-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">Legislação</button>
+              <button type="button" role="tab" aria-selected="false" data-scope="sessoes" class="camara-scope-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">Sessões</button>
+              <button type="button" role="tab" aria-selected="false" data-scope="vereadores" class="camara-scope-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">Vereadores</button>
+              <button type="button" role="tab" aria-selected="false" data-scope="noticias" class="camara-scope-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">Notícias</button>
+            </div>
+
+            <form role="search" class="w-full max-w-[768px] mx-auto">
+              <div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-md px-4 py-1.5 focus-within:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[22px] text-on-surface-variant mr-3 shrink-0" aria-hidden="true">search</span>
+                <input type="search" aria-label="Buscar na Câmara Municipal de Assú" placeholder="Projeto de lei, assunto ou nome" class="w-full min-h-[44px] border-0 bg-transparent text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-0 py-1.5">
+                <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
+                  Buscar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Faixa branca estática: Próxima sessão (Agendada, sem selo ao vivo) -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                <!-- Bloco de data -->
+                <div class="w-20 h-20 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center shrink-0">
+                  <span class="font-headline text-headline-lg text-on-surface font-mono tabular-nums leading-none">18</span>
+                  <span class="font-label text-label-md text-on-surface-variant uppercase mt-1">Mar</span>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wide">Próxima sessão</span>
+                    <span class="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md">Agendada</span>
+                  </div>
+                  <h2 class="font-headline text-headline-md text-on-surface">12ª Sessão Ordinária</h2>
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-1 font-body text-body-md text-on-surface-variant">
+                    <span class="inline-flex items-center gap-1.5 font-mono text-mono-md tabular-nums">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                      <span>18/03/2026 às 10h00</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                      <span>Plenário João Marcolino de Vasconcelos</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 shrink-0">
+                <a href="#materias-agenda" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">list_alt</span>
+                  <span>Ver pauta</span>
+                </a>
+                <a href="#agenda-legislativa" class="min-h-[44px] inline-flex items-center gap-1 px-2 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm whitespace-nowrap">
+                  <span>Ver agenda</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. NOTÍCIAS DA CÂMARA (3 CARTÕES DE IGUAL LARGURA + CARROSSEL MANUAL) -->
+      <section id="noticias-camara" class="bg-surface-container-low py-14 border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-8">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 class="font-headline text-headline-lg text-on-surface">Notícias da Câmara</h2>
+              <p class="font-body text-body-lg text-on-surface-variant mt-1">Acompanhe as pautas em plenário, reuniões de comissão e avisos oficiais.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" id="news-prev-btn" aria-label="Notícias anteriores" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <span id="news-page-indicator" class="font-mono text-mono-md text-on-surface-variant tabular-nums px-1">1 / 2</span>
+              <button type="button" id="news-next-btn" aria-label="Próximas notícias" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+              </button>
+              <a href="#todas-noticias" class="min-h-[44px] inline-flex items-center gap-1.5 px-3 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm whitespace-nowrap">
+                <span>Todas as notícias</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Página 1 do carrossel -->
+          <div id="news-slide-1" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden h-full">
+              <div class="w-full h-48 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center text-center px-4">
+                <span class="material-symbols-outlined text-[28px] text-on-surface-variant mb-1" aria-hidden="true">photo_camera</span>
+                <span class="font-label text-label-md text-on-surface-variant">Espaço reservado · Foto documental do plenário</span>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-label text-label-md text-on-surface-variant">Ordem do Dia</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">16/03/2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface mb-2">Projeto sobre arborização entra na pauta da Câmara</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Proposição PL 012/2026 será apreciada pelos parlamentares na 12ª Sessão Ordinária.</p>
+                </div>
+                <a href="#noticia-arborizacao" class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm self-start">
+                  <span>Ler notícia</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden h-full">
+              <div class="w-full h-48 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center text-center px-4">
+                <span class="material-symbols-outlined text-[28px] text-on-surface-variant mb-1" aria-hidden="true">photo_camera</span>
+                <span class="font-label text-label-md text-on-surface-variant">Espaço reservado · Foto documental de reunião</span>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-label text-label-md text-on-surface-variant">Comissões</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">13/03/2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface mb-2">Comissão de Justiça analisa pareceres para a sessão ordinária</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Relatores apresentaram pareceres favoráveis sobre matérias de infraestrutura urbana.</p>
+                </div>
+                <a href="#noticia-comissao" class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm self-start">
+                  <span>Ler notícia</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden h-full">
+              <div class="w-full h-48 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center text-center px-4">
+                <span class="material-symbols-outlined text-[28px] text-on-surface-variant mb-1" aria-hidden="true">photo_camera</span>
+                <span class="font-label text-label-md text-on-surface-variant">Espaço reservado · Foto documental da fachada</span>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-label text-label-md text-on-surface-variant">Institucional</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">10/03/2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface mb-2">Câmara convoca audiência pública sobre mobilidade e acessibilidade</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Participação aberta aos moradores no Plenário João Marcolino de Vasconcelos.</p>
+                </div>
+                <a href="#noticia-audiencia" class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm self-start">
+                  <span>Ler notícia</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Página 2 do carrossel -->
+          <div id="news-slide-2" hidden class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden h-full">
+              <div class="w-full h-48 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center text-center px-4">
+                <span class="material-symbols-outlined text-[28px] text-on-surface-variant mb-1" aria-hidden="true">photo_camera</span>
+                <span class="font-label text-label-md text-on-surface-variant">Espaço reservado · Foto documental do plenário</span>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-label text-label-md text-on-surface-variant">Plenário</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">06/03/2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface mb-2">Resumo das votações da 11ª Sessão Ordinária</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Plenário aprovou requerimentos voltados à iluminação pública e manutenção viária.</p>
+                </div>
+                <a href="#noticia-resumo" class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm self-start">
+                  <span>Ler notícia</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden h-full">
+              <div class="w-full h-48 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center text-center px-4">
+                <span class="material-symbols-outlined text-[28px] text-on-surface-variant mb-1" aria-hidden="true">photo_camera</span>
+                <span class="font-label text-label-md text-on-surface-variant">Espaço reservado · Foto documental de reunião</span>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-label text-label-md text-on-surface-variant">Transparência</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">02/03/2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface mb-2">Relatório de atividades legislativas do bimestre fica disponível para consulta</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Documentos reúnem atas, listas de presença e matérias protocoladas.</p>
+                </div>
+                <a href="#noticia-relatorio" class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm self-start">
+                  <span>Ler notícia</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden h-full">
+              <div class="w-full h-48 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center text-center px-4">
+                <span class="material-symbols-outlined text-[28px] text-on-surface-variant mb-1" aria-hidden="true">photo_camera</span>
+                <span class="font-label text-label-md text-on-surface-variant">Espaço reservado · Foto documental da fachada</span>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-label text-label-md text-on-surface-variant">Atendimento</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">25/02/2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface mb-2">Ouvidoria Legislativa amplia canais para envio de sugestões</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Moradores podem registrar manifestações presenciais ou pelo portal de atendimento.</p>
+                </div>
+                <a href="#noticia-ouvidoria" class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm self-start">
+                  <span>Ler notícia</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DUAS COLUNAS EQUILIBRADAS: MATÉRIAS RECENTES E AGENDA LEGISLATIVA -->
+      <section id="materias-agenda" class="bg-surface py-14 border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Coluna 1: Matérias recentes -->
+          <div id="materias-recentes" class="lg:col-span-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 class="font-headline text-headline-lg text-on-surface">Matérias recentes</h2>
+                <p class="font-body text-body-md text-on-surface-variant mt-1">Proposições em pauta e tramitação legislativa.</p>
+              </div>
+              <a href="#todas-materias" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Ver todas</a>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">PL 012/2026</span>
+                  <span class="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md">Em pauta</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">PL 012/2026 · Arborização de praças públicas</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Institui diretrizes para plantio e manutenção de espécies nativas em áreas urbanas.</p>
+                </div>
+                <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">16/03/2026</span>
+                  <a href="#materia-pl012" class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                    <span>Ver matéria</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">REQ 044/2026</span>
+                  <span class="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md">Em pauta</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">REQ 044/2026 · Sinalização viária em cruzamentos escolares</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Solicita estudo técnico de faixas de pedestres no entorno das unidades de ensino.</p>
+                </div>
+                <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">14/03/2026</span>
+                  <a href="#materia-req044" class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                    <span>Ver matéria</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">PL 009/2026</span>
+                  <span class="px-2.5 py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-md">Em comissão</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">PL 009/2026 · Divulgação do calendário de sessões</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Dispõe sobre a publicação antecipada das ordens do dia em meio eletrônico.</p>
+                </div>
+                <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">09/03/2026</span>
+                  <a href="#materia-pl009" class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                    <span>Ver matéria</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Coluna 2: Agenda legislativa -->
+          <div id="agenda-legislativa" class="lg:col-span-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 class="font-headline text-headline-lg text-on-surface">Agenda legislativa</h2>
+                <p class="font-body text-body-md text-on-surface-variant mt-1">Sessões plenárias, audiências públicas e reuniões de comissão.</p>
+              </div>
+              <a href="#agenda-completa" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Ver agenda</a>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant">
+              <article class="p-5 flex items-start gap-4">
+                <div class="w-14 h-14 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center shrink-0">
+                  <span class="font-headline text-headline-sm text-on-surface font-mono tabular-nums leading-none">18</span>
+                  <span class="font-label text-label-md text-on-surface-variant uppercase">Mar</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-on-surface-variant">Sessão Ordinária</span>
+                    <span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">Agendada</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface mt-1">12ª Sessão Ordinária</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1 tabular-nums">18/03/2026 às 10h00 · Plenário João Marcolino de Vasconcelos</p>
+                </div>
+              </article>
+
+              <article class="p-5 flex items-start gap-4">
+                <div class="w-14 h-14 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center shrink-0">
+                  <span class="font-headline text-headline-sm text-on-surface font-mono tabular-nums leading-none">25</span>
+                  <span class="font-label text-label-md text-on-surface-variant uppercase">Mar</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-on-surface-variant">Audiência Pública</span>
+                    <span class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Agendada</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface mt-1">Audiência Pública — Mobilidade e Acessibilidade Urbana</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1 tabular-nums">25/03/2026 às 15h00 · Plenário João Marcolino de Vasconcelos</p>
+                </div>
+              </article>
+
+              <article class="p-5 flex items-start gap-4">
+                <div class="w-14 h-14 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center shrink-0">
+                  <span class="font-headline text-headline-sm text-on-surface font-mono tabular-nums leading-none">27</span>
+                  <span class="font-label text-label-md text-on-surface-variant uppercase">Mar</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-on-surface-variant">Reunião de Comissão</span>
+                    <span class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Agendada</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface mt-1">Comissão de Finanças e Orçamento — Análise de Contas</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1 tabular-nums">27/03/2026 às 09h30 · Sala das Comissões</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. CONHEÇA A CÂMARA -->
+      <section id="conheca-camara" class="bg-surface-container-low py-14">
+        <div class="max-w-[1200px] mx-auto px-8">
+          <div class="mb-8">
+            <h2 class="font-headline text-headline-lg text-on-surface">Conheça a Câmara</h2>
+            <p class="font-body text-body-lg text-on-surface-variant mt-1">Estrutura institucional, órgãos colegiados e normas que regem o Poder Legislativo.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <a href="#mesa-diretora" class="min-h-[44px] group flex items-center justify-between p-5 rounded-md bg-surface-container-lowest border border-outline-variant hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">Mesa Diretora</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Presidência e secretarias da Casa</p>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="#comissoes" class="min-h-[44px] group flex items-center justify-between p-5 rounded-md bg-surface-container-lowest border border-outline-variant hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">Comissões</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Comissões permanentes e temáticas</p>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="#lei-organica" class="min-h-[44px] group flex items-center justify-between p-5 rounded-md bg-surface-container-lowest border border-outline-variant hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">Lei Orgânica</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Texto consolidado do município</p>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="#regimento-interno" class="min-h-[44px] group flex items-center justify-between p-5 rounded-md bg-surface-container-lowest border border-outline-variant hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">Regimento Interno</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Regras do processo legislativo</p>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. RODAPÉ GRAFITE -->
+    <footer id="rodape-acessibilidade" class="bg-primary text-on-primary border-t border-primary-container">
+      <div class="max-w-[1200px] mx-auto px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-md bg-surface-container-lowest p-0.5 flex items-center justify-center shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnje4GZgL8joqu3j2z3KfsfKJUneiruVAKNJm3yQyc_ijEsNzW9YtUt5mGO3mKMlI79uyqMi8V86PkUp3h4UMANkHAZh-XF7eX0Btpx362LTY4D9vfmfqv-lW65-AuiLvLjPwLUXdrxi2xr1BS0a-Yb0Ll2gWkXezXY4kyOhZWKTAd9pz6SVV5YsNpq_dlTBCBWwUoAEkIxUtzNJDT14SpRij0SBcFFU8Ac25o6l3QTjzPnR7nm-3AdQ" alt="Brasão Oficial de Assú/RN" class="w-full h-full object-contain">
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-on-primary leading-tight">Câmara Municipal de Assú</span>
+              <span class="font-body text-body-sm text-inverse-primary">Poder Legislativo · RN</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-inverse-primary">
+            Portal institucional do Poder Legislativo Municipal de Assú/RN.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Atendimento</h3>
+          <p class="font-body text-body-sm text-inverse-primary mb-2">
+            Sede da Câmara Municipal de Assú/RN<br>
+            (Endereço e telefone oficiais a confirmar)
+          </p>
+          <p class="font-body text-body-sm text-inverse-primary">
+            Atendimento presencial ao público em dias úteis, conforme horário legislativo.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Participação e Informação</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-inverse-primary">
+            <li><a href="#ouvidoria-camara" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Ouvidoria da Câmara</a></li>
+            <li><a href="#esic-camara" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">e-SIC (Acesso à Informação)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Navegação e Acessibilidade</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-inverse-primary">
+            <li><a href="#mapa-site" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Mapa do site</a></li>
+            <li><a href="#acessibilidade-info" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Acessibilidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-primary-container">
+        <div class="max-w-[1200px] mx-auto px-8 py-4 flex flex-wrap items-center justify-between gap-4 font-body text-body-sm text-inverse-primary">
+          <span>© 2026 Câmara Municipal de Assú/RN · Poder Legislativo.</span>
+          <span class="font-mono text-mono-md">Protótipo · Dados de exemplo</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var scopeBtns = document.querySelectorAll('.camara-scope-btn');
+      scopeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          scopeBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('bg-surface-container-lowest', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-outline-variant', !active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+        });
+      });
+
+      var slide1 = document.getElementById('news-slide-1');
+      var slide2 = document.getElementById('news-slide-2');
+      var prevBtn = document.getElementById('news-prev-btn');
+      var nextBtn = document.getElementById('news-next-btn');
+      var indicator = document.getElementById('news-page-indicator');
+      var currentNews = 1;
+
+      function updateNews(n) {
+        currentNews = n;
+        if (slide1 && slide2) {
+          slide1.hidden = n !== 1;
+          slide2.hidden = n !== 2;
+        }
+        if (indicator) indicator.textContent = n + ' / 2';
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', function () { updateNews(currentNews === 1 ? 2 : 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { updateNews(currentNews === 1 ? 2 : 1); });
+
+      var contrastBtn = document.getElementById('btn-high-contrast');
+      var root = document.getElementById('page-root');
+      if (contrastBtn && root) {
+        contrastBtn.addEventListener('click', function () {
+          var isOn = root.classList.toggle('high-contrast');
+          contrastBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

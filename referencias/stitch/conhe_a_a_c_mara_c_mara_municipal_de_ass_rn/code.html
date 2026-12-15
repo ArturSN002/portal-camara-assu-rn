@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conheça a Câmara — Câmara Municipal de Assú/RN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172029',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2C353F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#5B5F63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0E2E8',
+        'on-secondary-container': '#1B1B1C',
+        'tertiary': '#2A1C0F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#413123',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FA',
+        'on-background': '#1B1B1C',
+        'surface': '#F8F9FA',
+        'surface-dim': '#DCD9DA',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E4E7EB',
+        'surface-container-highest': '#DCE0E5',
+        'on-surface': '#1B1B1C',
+        'surface-variant': '#E1E2E7',
+        'on-surface-variant': '#44474B',
+        'outline': '#75777C',
+        'outline-variant': '#D5D8DD',
+        'inverse-surface': '#1B1B1C',
+        'inverse-on-surface': '#F3F4F6',
+        'inverse-primary': '#BEC7D4',
+        'dark-primary': '#BEC7D4',
+        'dark-on-primary': '#28313B',
+        'dark-primary-container': '#2C353F',
+        'dark-on-primary-container': '#E8F1FF',
+        'dark-secondary': '#C4C6CC',
+        'dark-on-secondary': '#2D3135',
+        'dark-secondary-container': '#44474C',
+        'dark-on-secondary-container': '#E4E2E2',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-container-lowest': '#0E0E0F',
+        'dark-surface-container-low': '#1B1B1C',
+        'dark-surface-container': '#1F1F20',
+        'dark-surface-container-high': '#2A2A2B',
+        'dark-on-surface': '#E4E2E2',
+        'dark-on-surface-variant': '#646568',
+        'dark-outline': '#8E9195',
+        'dark-outline-variant': '#44474B',
+        'dark-inverse-surface': '#E4E2E2',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#565F6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Google Sans"', 'sans-serif'],
+        'label': ['"Google Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div id="page-root" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- CABEÇALHO BRANCO FIXO (PRESERVADO DA PÁGINA INICIAL) -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-8 py-3.5 flex items-center justify-between gap-6">
+        <a href="../camara-assu-portal/CamaraAssuPortal.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnje4GZgL8joqu3j2z3KfsfKJUneiruVAKNJm3yQyc_ijEsNzW9YtUt5mGO3mKMlI79uyqMi8V86PkUp3h4UMANkHAZh-XF7eX0Btpx362LTY4D9vfmfqv-lW65-AuiLvLjPwLUXdrxi2xr1BS0a-Yb0Ll2gWkXezXY4kyOhZWKTAd9pz6SVV5YsNpq_dlTBCBWwUoAEkIxUtzNJDT14SpRij0SBcFFU8Ac25o6l3QTjzPnR7nm-3AdQ" alt="Brasão Oficial de Assú/RN" class="w-11 h-11 object-contain shrink-0">
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">Câmara Municipal de Assú</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Poder Legislativo · RN</span>
+          </div>
+        </a>
+
+        <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-5">
+          <a href="../camara-assu-conheca-camara/CamaraAssuConhecaCamara.html" aria-current="page" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-primary border-b-2 border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary px-1 whitespace-nowrap">A Câmara</a>
+          <a href="../camara-assu-vereadores/CamaraAssuVereadores.html" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Vereadores</a>
+          <a href="../camara-assu-pauta-sessao/CamaraAssuPautaSessao.html" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Atividade legislativa</a>
+          <a href="../camara-assu-portal/CamaraAssuPortal.html#noticias-camara" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Notícias</a>
+          <a href="../camara-assu-portal/CamaraAssuPortal.html#rodape-acessibilidade" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Serviços</a>
+          <a href="../camara-assu-portal/CamaraAssuPortal.html#rodape-acessibilidade" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Transparência</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="flex-1">
+
+      <!-- ABERTURA EM DUAS COLUNAS: PAPEL DA CÂMARA (ESQUERDA) + ESPAÇO NEUTRO RESERVADO PARA FOTO DA SEDE (DIREITA) -->
+      <section class="bg-surface py-8 border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-8 flex flex-col gap-6">
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <nav aria-label="Trilha de navegação" class="flex flex-wrap items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="../camara-assu-portal/CamaraAssuPortal.html" class="hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Início</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface-variant">A Câmara</span>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page" class="text-on-surface font-medium">Conheça a Câmara</span>
+            </nav>
+
+            <span class="px-2.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface-variant">
+              Protótipo · Dados de exemplo
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Esquerda: Explicação direta (legislar, fiscalizar e ouvir a população) -->
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <h1 class="font-display text-display-lg text-on-surface">Conheça a Câmara</h1>
+              <p class="font-body text-body-lg text-on-surface-variant">
+                A Câmara Municipal de Assú é o Poder Legislativo do município. Seu trabalho cotidiano se apoia em três frentes principais em benefício da cidade:
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+                  <span class="font-title text-title-md text-on-surface">Legislar</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Propor, debater e votar leis de interesse municipal.</span>
+                </div>
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+                  <span class="font-title text-title-md text-on-surface">Fiscalizar</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Acompanhar o orçamento, as contas e os serviços públicos.</span>
+                </div>
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+                  <span class="font-title text-title-md text-on-surface">Ouvir a população</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Receber demandas em sessões, audiências e canais públicos.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direita: Espaço neutro reservado para foto horizontal da sede (sem simular fachada) -->
+            <figure class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+              <div class="aspect-[16/10] w-full bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-14 h-14 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center mb-2">
+                  <span class="material-symbols-outlined text-[28px] text-on-surface-variant" aria-hidden="true">photo_camera</span>
+                </div>
+                <p class="font-title text-title-md text-on-surface">Fotografia oficial da sede reservada</p>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                  Espaço neutro reservado para registro fotográfico oficial, sem simulação de fachada.
+                </p>
+              </div>
+              <figcaption class="px-4 py-3 font-body text-body-sm text-on-surface font-medium">
+                Palácio Ulisses Olegário Lins Caldas
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- HISTÓRIA E ESTRUTURA ORGANIZACIONAL -->
+      <section class="bg-surface-container-low py-10 border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-8 flex flex-col gap-8">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- História (sem datas históricas inventadas) -->
+            <article class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+              <h2 class="font-headline text-headline-md text-on-surface">História</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                A história do Legislativo assuense acompanha a formação política e comunitária do município, reunindo os registros de legislaturas anteriores, resoluções e documentos históricos preservados pela Casa.
+              </p>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Marcos cronológicos e acervos documentais completos são mantidos para publicação mediante validação institucional.
+              </p>
+            </article>
+
+            <!-- Estrutura organizacional -->
+            <article class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+              <h2 class="font-headline text-headline-md text-on-surface">Estrutura organizacional</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-balance">
+                Os trabalhos da Câmara organizam-se entre o Plenário, onde ocorrem as deliberações soberanas, a Mesa Diretora, responsável pela condução administrativa e legislativa, as Comissões Permanentes e os setores técnicos de apoio.
+              </p>
+            </article>
+          </div>
+
+          <!-- ATALHOS INSTITUCIONAIS NA SEQUÊNCIA: MESA DIRETORA, COMISSÕES, VEREADORES E AGENDA DA PRESIDÊNCIA -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="../camara-assu-mesa-diretora/CamaraAssuMesaDiretora.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <div class="flex flex-col gap-1.5">
+                <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">account_balance</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Mesa Diretora</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Direção dos trabalhos legislativos e administrativos.</p>
+              </div>
+              <span class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary">
+                <span>Acessar Mesa Diretora</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="../camara-assu-comissoes/CamaraAssuComissoes.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <div class="flex flex-col gap-1.5">
+                <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">fact_check</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Comissões</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Análise técnica e emissão de pareceres sobre matérias.</p>
+              </div>
+              <span class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary">
+                <span>Acessar Comissões</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="../camara-assu-vereadores/CamaraAssuVereadores.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <div class="flex flex-col gap-1.5">
+                <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">groups</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Vereadores</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Diretório parlamentar e produção legislativa.</p>
+              </div>
+              <span class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary">
+                <span>Ver Vereadores</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="../camara-assu-agenda/CamaraAssuAgenda.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <div class="flex flex-col gap-1.5">
+                <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">calendar_today</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Agenda da Presidência</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Compromissos institucionais e reuniões oficiais.</p>
+              </div>
+              <span class="min-h-[44px] inline-flex items-center gap-1 font-label text-label-lg text-primary">
+                <span>Ver agenda</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- SEÇÕES SEPARADAS: DOCUMENTOS INSTITUCIONAIS (LEI ORGÂNICA E REGIMENTO INTERNO) + VISITE A CÂMARA -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Documentos institucionais -->
+            <section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4" aria-labelledby="titulo-docs-institucionais">
+              <div class="flex flex-col gap-1">
+                <h2 id="titulo-docs-institucionais" class="font-headline text-headline-md text-on-surface">Documentos institucionais</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Normas fundamentais que regem o município e o funcionamento da Câmara.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <a href="#lei-organica" class="min-h-[44px] inline-flex items-center justify-between gap-3 px-4 py-3 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">gavel</span>
+                    <span>Lei Orgânica do Município</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <a href="#regimento-interno" class="min-h-[44px] inline-flex items-center justify-between gap-3 px-4 py-3 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">menu_book</span>
+                    <span>Regimento Interno</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- Visite a Câmara (Plenário João Marcolino de Vasconcelos, orientações de acesso e campos a confirmar, sem mapas ou telefones fictícios) -->
+            <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4" aria-labelledby="titulo-visite-camara">
+              <div class="flex flex-col gap-1">
+                <h2 id="titulo-visite-camara" class="font-headline text-headline-md text-on-surface">Visite a Câmara</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  As sessões e audiências públicas no <strong>Plenário João Marcolino de Vasconcelos</strong> são abertas à população.
+                </p>
+              </div>
+
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-outline-variant">
+                <div class="flex flex-col gap-0.5">
+                  <dt class="font-label text-label-md text-on-surface-variant">Plenário e acesso</dt>
+                  <dd class="font-body text-body-sm text-on-surface">
+                    Plenário João Marcolino de Vasconcelos · Entrada aberta ao público pela recepção principal, com acesso adaptado e identificação na portaria.
+                  </dd>
+                </div>
+
+                <div class="flex flex-col gap-0.5">
+                  <dt class="font-label text-label-md text-on-surface-variant">Endereço da sede</dt>
+                  <dd class="font-body text-body-sm text-on-surface">
+                    Palácio Ulisses Olegário Lins Caldas · Endereço completo a confirmar.
+                  </dd>
+                </div>
+
+                <div class="flex flex-col gap-0.5">
+                  <dt class="font-label text-label-md text-on-surface-variant">Horários de atendimento</dt>
+                  <dd class="font-body text-body-sm text-on-surface">
+                    A confirmar (dias úteis, conforme expediente legislativo).
+                  </dd>
+                </div>
+
+                <div class="flex flex-col gap-0.5">
+                  <dt class="font-label text-label-md text-on-surface-variant">Contato institucional</dt>
+                  <dd class="font-body text-body-sm text-on-surface">
+                    Telefone e e-mail oficiais a confirmar.
+                  </dd>
+                </div>
+              </dl>
+            </section>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RODAPÉ GRAFITE (PRESERVADO DA PÁGINA INICIAL) -->
+    <footer id="rodape-acessibilidade" class="bg-primary text-on-primary border-t border-primary-container">
+      <div class="max-w-[1200px] mx-auto px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-md bg-surface-container-lowest p-0.5 flex items-center justify-center shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnje4GZgL8joqu3j2z3KfsfKJUneiruVAKNJm3yQyc_ijEsNzW9YtUt5mGO3mKMlI79uyqMi8V86PkUp3h4UMANkHAZh-XF7eX0Btpx362LTY4D9vfmfqv-lW65-AuiLvLjPwLUXdrxi2xr1BS0a-Yb0Ll2gWkXezXY4kyOhZWKTAd9pz6SVV5YsNpq_dlTBCBWwUoAEkIxUtzNJDT14SpRij0SBcFFU8Ac25o6l3QTjzPnR7nm-3AdQ" alt="Brasão Oficial de Assú/RN" class="w-full h-full object-contain">
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-on-primary leading-tight">Câmara Municipal de Assú</span>
+              <span class="font-body text-body-sm text-inverse-primary">Poder Legislativo · RN</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-inverse-primary">
+            Portal institucional do Poder Legislativo Municipal de Assú/RN.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Atendimento</h3>
+          <p class="font-body text-body-sm text-inverse-primary mb-2">
+            Sede da Câmara Municipal de Assú/RN<br>
+            (Endereço e telefone oficiais a confirmar)
+          </p>
+          <p class="font-body text-body-sm text-inverse-primary">
+            Atendimento presencial ao público em dias úteis, conforme horário legislativo.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Participação e Informação</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-inverse-primary">
+            <li><a href="#ouvidoria-camara" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Ouvidoria da Câmara</a></li>
+            <li><a href="#esic-camara" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">e-SIC (Acesso à Informação)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Navegação e Acessibilidade</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-inverse-primary">
+            <li><a href="#mapa-site" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Mapa do site</a></li>
+            <li><a href="#acessibilidade-info" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Acessibilidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-primary-container">
+        <div class="max-w-[1200px] mx-auto px-8 py-4 flex flex-wrap items-center justify-between gap-4 font-body text-body-sm text-inverse-primary">
+          <span>© 2026 Câmara Municipal de Assú/RN · Poder Legislativo.</span>
+          <span class="font-mono text-mono-md">Protótipo · Dados de exemplo</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

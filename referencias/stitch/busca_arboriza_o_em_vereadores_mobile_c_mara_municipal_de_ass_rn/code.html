@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Busca: arborização em Vereadores (Mobile) — Câmara Municipal de Assú/RN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172029',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2C353F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#5B5F63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0E2E8',
+        'on-secondary-container': '#1B1B1C',
+        'tertiary': '#2A1C0F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#413123',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FA',
+        'on-background': '#1B1B1C',
+        'surface': '#F8F9FA',
+        'surface-dim': '#DCD9DA',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E4E7EB',
+        'surface-container-highest': '#DCE0E5',
+        'on-surface': '#1B1B1C',
+        'surface-variant': '#E1E2E7',
+        'on-surface-variant': '#44474B',
+        'outline': '#75777C',
+        'outline-variant': '#D5D8DD',
+        'inverse-surface': '#1B1B1C',
+        'inverse-on-surface': '#F3F4F6',
+        'inverse-primary': '#BEC7D4',
+        'dark-primary': '#BEC7D4',
+        'dark-on-primary': '#28313B',
+        'dark-primary-container': '#2C353F',
+        'dark-on-primary-container': '#E8F1FF',
+        'dark-secondary': '#C4C6CC',
+        'dark-on-secondary': '#2D3135',
+        'dark-secondary-container': '#44474C',
+        'dark-on-secondary-container': '#E4E2E2',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-container-lowest': '#0E0E0F',
+        'dark-surface-container-low': '#1B1B1C',
+        'dark-surface-container': '#1F1F20',
+        'dark-surface-container-high': '#2A2A2B',
+        'dark-on-surface': '#E4E2E2',
+        'dark-on-surface-variant': '#646568',
+        'dark-outline': '#8E9195',
+        'dark-outline-variant': '#44474B',
+        'dark-inverse-surface': '#E4E2E2',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#565F6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Google Sans"', 'sans-serif'],
+        'label': ['"Google Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- CABEÇALHO BRANCO FIXO (390px, PRESERVADO DA INICIAL MÓVEL) -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="px-4 py-3 flex items-center justify-between gap-2">
+        <a href="../camara-assu-portal-mobile/CamaraAssuPortalMobile.html" class="flex items-center gap-2.5 min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnje4GZgL8joqu3j2z3KfsfKJUneiruVAKNJm3yQyc_ijEsNzW9YtUt5mGO3mKMlI79uyqMi8V86PkUp3h4UMANkHAZh-XF7eX0Btpx362LTY4D9vfmfqv-lW65-AuiLvLjPwLUXdrxi2xr1BS0a-Yb0Ll2gWkXezXY4kyOhZWKTAd9pz6SVV5YsNpq_dlTBCBWwUoAEkIxUtzNJDT14SpRij0SBcFFU8Ac25o6l3QTjzPnR7nm-3AdQ" alt="Brasão Oficial de Assú/RN" class="w-9 h-9 object-contain shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-on-surface leading-tight">Câmara Municipal de Assú</span>
+            <span class="font-body text-body-sm text-on-surface-variant leading-tight">Poder Legislativo · RN</span>
+          </div>
+        </a>
+
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu-drawer" class="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+          <span>Menu</span>
+        </button>
+      </div>
+
+      <!-- Menu móvel (fechado por padrão) -->
+      <nav id="mobile-menu-drawer" aria-label="Menu principal" hidden class="border-t border-outline-variant bg-surface-container-lowest px-4 py-3 flex flex-col gap-1">
+        <a href="../camara-assu-conheca-camara/CamaraAssuConhecaCamara.html" class="min-h-[44px] flex items-center px-2 rounded-sm font-label text-label-lg text-on-surface hover:bg-surface-container-low">A Câmara</a>
+        <a href="../camara-assu-vereadores/CamaraAssuVereadores.html" class="min-h-[44px] flex items-center px-2 rounded-sm font-label text-label-lg text-on-surface hover:bg-surface-container-low">Vereadores</a>
+        <a href="../camara-assu-materias/CamaraAssuMaterias.html" class="min-h-[44px] flex items-center px-2 rounded-sm font-label text-label-lg text-on-surface hover:bg-surface-container-low">Atividade legislativa</a>
+        <a href="../camara-assu-noticias/CamaraAssuNoticias.html" class="min-h-[44px] flex items-center px-2 rounded-sm font-label text-label-lg text-on-surface hover:bg-surface-container-low">Notícias</a>
+        <a href="../camara-assu-servicos/CamaraAssuServicos.html" class="min-h-[44px] flex items-center px-2 rounded-sm font-label text-label-lg text-on-surface hover:bg-surface-container-low">Serviços</a>
+        <a href="../camara-assu-transparencia/CamaraAssuTransparencia.html" class="min-h-[44px] flex items-center px-2 rounded-sm font-label text-label-lg text-on-surface hover:bg-surface-container-low">Transparência</a>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal" class="flex-1">
+
+      <!-- CABEÇALHO DA BUSCA (MARGENS DE 16 PX, TÍTULO 28/36 PX) -->
+      <section class="bg-surface px-4 pt-3 pb-5 border-b border-outline-variant flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <a href="../camara-assu-portal-mobile/CamaraAssuPortalMobile.html" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Voltar ao início</span>
+          </a>
+          <span class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface-variant shrink-0">
+            Protótipo · Dados de exemplo
+          </span>
+        </div>
+
+        <h1 class="font-display text-headline-lg font-bold text-on-surface">
+          Buscar na Câmara
+        </h1>
+
+        <form id="search-mobile-form" role="search" class="flex flex-col gap-2.5">
+          <div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-1 focus-within:border-primary">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant mr-2 shrink-0" aria-hidden="true">search</span>
+            <input id="search-query-input" type="search" value="arborização" aria-label="Buscar na Câmara Municipal de Assú" placeholder="Projeto de lei, assunto ou nome" class="w-full min-h-[44px] border-0 bg-transparent text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-0 py-1 min-w-0">
+          </div>
+          <button type="submit" class="w-full min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            Buscar
+          </button>
+        </form>
+
+        <!-- Controle "Filtros" com contagem e resumo dos filtros ativos -->
+        <div class="flex flex-col gap-2 pt-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="btn-toggle-filtros" aria-expanded="false" aria-controls="painel-filtros-mobile" class="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-sm border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">tune</span>
+              <span id="filtros-count-label">Filtros (1)</span>
+            </button>
+
+            <span id="filtros-resumo" class="font-body text-body-sm text-on-surface-variant">
+              Ativo: <strong class="text-on-surface font-medium">Vereadores</strong>
+            </span>
+          </div>
+
+          <div id="painel-filtros-mobile" hidden class="bg-surface-container-lowest border border-outline-variant rounded-md p-3 flex flex-wrap gap-2">
+            <button type="button" data-scope="todos" class="search-scope-btn min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Todos</button>
+            <button type="button" data-scope="materias" class="search-scope-btn min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Matérias</button>
+            <button type="button" data-scope="legislacao" class="search-scope-btn min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Legislação</button>
+            <button type="button" data-scope="sessoes" class="search-scope-btn min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Sessões</button>
+            <button type="button" data-scope="vereadores" aria-pressed="true" class="search-scope-btn min-h-[44px] px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Vereadores</button>
+            <button type="button" data-scope="noticias" class="search-scope-btn min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Notícias</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTEÚDO DA BUSCA (1 COLUNA, 16 PX MARGENS, CORPO 16/24 PX) -->
+      <section class="bg-surface-container-low px-4 py-6 flex flex-col gap-4">
+
+        <p id="results-summary" class="font-headline text-title-md text-on-surface">
+          0 resultados em Vereadores para ‘arborização’
+        </p>
+
+        <!-- Estado sem resultados para Vereadores -->
+        <div id="empty-results" class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="w-11 h-11 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">search_off</span>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <h2 id="empty-title" class="font-headline text-headline-sm text-on-surface">
+              Nenhum vereador encontrado para ‘arborização’
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant">
+              Tente buscar esse assunto em todas as categorias.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2.5 pt-1">
+            <button type="button" id="btn-buscar-todos" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+              <span>Buscar em todos</span>
+            </button>
+
+            <button type="button" id="btn-clear-search" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              <span>Limpar busca</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Os três resultados originais (retornam ao trocar para "Todos" ou categorias correspondentes) -->
+        <div id="results-list" hidden class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant">
+
+          <!-- 1. Matéria legislativa: PL 012/2026 -->
+          <article class="search-result-item p-4 flex flex-col gap-2.5" data-category="materias">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">Matéria legislativa</span>
+                <span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">Em pauta</span>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">16/03/2026</span>
+            </div>
+
+            <h2 class="font-headline text-title-md text-on-surface">
+              <a href="../camara-assu-materia-pl012-mobile/CamaraAssuMateriaPL012Mobile.html" class="text-on-surface hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                PL 012/2026 — Arborização de praças públicas
+              </a>
+            </h2>
+
+            <p class="font-body text-body-lg text-on-surface-variant">
+              Propõe diretrizes para o plantio e o cuidado de árvores, ampliando a <mark class="bg-secondary-container text-on-secondary-container px-1 rounded-sm font-medium">arborização</mark> nas praças públicas de Assú.
+            </p>
+
+            <a href="../camara-assu-materia-pl012-mobile/CamaraAssuMateriaPL012Mobile.html" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm self-start">
+              <span>Ver matéria</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 2. Sessão plenária: 12ª Sessão Ordinária -->
+          <article class="search-result-item p-4 flex flex-col gap-2.5" data-category="sessoes">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">Sessão plenária</span>
+                <span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">Agendada</span>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">18/03/2026</span>
+            </div>
+
+            <h2 class="font-headline text-title-md text-on-surface">
+              <a href="../camara-assu-pauta-sessao-mobile/CamaraAssuPautaSessaoMobile.html" class="text-on-surface hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                12ª Sessão Ordinária
+              </a>
+            </h2>
+
+            <p class="font-body text-body-lg text-on-surface-variant">
+              Ordem do Dia (item 01): discussão do PL 012/2026 sobre <mark class="bg-secondary-container text-on-secondary-container px-1 rounded-sm font-medium">arborização</mark> de praças públicas, às 10h00.
+            </p>
+
+            <a href="../camara-assu-pauta-sessao-mobile/CamaraAssuPautaSessaoMobile.html" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm self-start">
+              <span>Ver pauta</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 3. Notícia: Projeto sobre arborização entra na pauta da Câmara -->
+          <article class="search-result-item p-4 flex flex-col gap-2.5" data-category="noticias">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">Notícia</span>
+              <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">16/03/2026</span>
+            </div>
+
+            <h2 class="font-headline text-title-md text-on-surface">
+              <a href="../camara-assu-noticia-arborizacao/CamaraAssuNoticiaArborizacao.html" class="text-on-surface hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                Projeto sobre arborização entra na pauta da Câmara
+              </a>
+            </h2>
+
+            <p class="font-body text-body-lg text-on-surface-variant">
+              Proposição PL 012/2026 voltada à <mark class="bg-secondary-container text-on-secondary-container px-1 rounded-sm font-medium">arborização</mark> urbana será apreciada na 12ª Sessão Ordinária.
+            </p>
+
+            <a href="../camara-assu-noticia-arborizacao/CamaraAssuNoticiaArborizacao.html" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm self-start">
+              <span>Ler notícia</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- RODAPÉ GRAFITE (PRESERVADO DA INICIAL MÓVEL) -->
+    <footer id="rodape-camara" class="bg-primary text-on-primary border-t border-primary-container px-4 py-8">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md bg-surface-container-lowest p-0.5 flex items-center justify-center shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnje4GZgL8joqu3j2z3KfsfKJUneiruVAKNJm3yQyc_ijEsNzW9YtUt5mGO3mKMlI79uyqMi8V86PkUp3h4UMANkHAZh-XF7eX0Btpx362LTY4D9vfmfqv-lW65-AuiLvLjPwLUXdrxi2xr1BS0a-Yb0Ll2gWkXezXY4kyOhZWKTAd9pz6SVV5YsNpq_dlTBCBWwUoAEkIxUtzNJDT14SpRij0SBcFFU8Ac25o6l3QTjzPnR7nm-3AdQ" alt="Brasão Oficial de Assú/RN" class="w-full h-full object-contain">
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-primary leading-tight">Câmara Municipal de Assú</span>
+            <span class="font-body text-body-sm text-inverse-primary">Poder Legislativo · RN</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-1.5">Atendimento</h3>
+          <p class="font-body text-body-sm text-inverse-primary">
+            Sede da Câmara Municipal de Assú/RN (Endereço e telefone oficiais a confirmar). Atendimento presencial em dias úteis.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <h3 class="font-title text-title-md text-on-primary mb-2">Participação</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-inverse-primary">
+              <li><a href="../camara-assu-pedir-informacao/CamaraAssuPedirInformacao.html" class="min-h-[44px] inline-flex items-center hover:underline">Ouvidoria da Câmara</a></li>
+              <li><a href="../camara-assu-pedir-informacao/CamaraAssuPedirInformacao.html" class="min-h-[44px] inline-flex items-center hover:underline">e-SIC (Acesso à Informação)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-on-primary mb-2">Navegação</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-inverse-primary">
+              <li><a href="#mapa-site" class="min-h-[44px] inline-flex items-center hover:underline">Mapa do site</a></li>
+              <li><a href="#acessibilidade" class="min-h-[44px] inline-flex items-center hover:underline">Acessibilidade</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-primary-container flex flex-col gap-1 font-body text-body-sm text-inverse-primary">
+          <span>© 2026 Câmara Municipal de Assú/RN · Poder Legislativo.</span>
+          <span class="font-mono text-mono-md">Protótipo · Dados de exemplo</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-menu-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          drawer.hidden = isOpen;
+        });
+      }
+
+      var toggleFiltros = document.getElementById('btn-toggle-filtros');
+      var painelFiltros = document.getElementById('painel-filtros-mobile');
+      if (toggleFiltros && painelFiltros) {
+        toggleFiltros.addEventListener('click', function () {
+          var isOpen = toggleFiltros.getAttribute('aria-expanded') === 'true';
+          toggleFiltros.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          painelFiltros.hidden = isOpen;
+        });
+      }
+
+      var scopeBtns = Array.prototype.slice.call(document.querySelectorAll('.search-scope-btn'));
+      var items = Array.prototype.slice.call(document.querySelectorAll('.search-result-item'));
+      var summary = document.getElementById('results-summary');
+      var emptyBox = document.getElementById('empty-results');
+      var emptyTitle = document.getElementById('empty-title');
+      var listBox = document.getElementById('results-list');
+      var input = document.getElementById('search-query-input');
+      var clearBtn = document.getElementById('btn-clear-search');
+      var buscarTodosBtn = document.getElementById('btn-buscar-todos');
+      var countLabel = document.getElementById('filtros-count-label');
+      var resumoLabel = document.getElementById('filtros-resumo');
+      var form = document.getElementById('search-mobile-form');
+
+      var scopeNames = {
+        todos: 'Todos',
+        materias: 'Matérias',
+        legislacao: 'Legislação',
+        sessoes: 'Sessões',
+        vereadores: 'Vereadores',
+        noticias: 'Notícias'
+      };
+
+      function applyFilter(scope) {
+        var term = input && input.value.trim() ? input.value.trim() : 'arborização';
+        var count = 0;
+
+        scopeBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-scope') === scope;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.toggle('bg-primary', active);
+          btn.classList.toggle('text-on-primary', active);
+          btn.classList.toggle('bg-surface-container-lowest', !active);
+          btn.classList.toggle('border', !active);
+          btn.classList.toggle('border-outline-variant', !active);
+          btn.classList.toggle('text-on-surface-variant', !active);
+        });
+
+        if (countLabel) {
+          countLabel.textContent = scope === 'todos' ? 'Filtros (0)' : 'Filtros (1)';
+        }
+        if (resumoLabel) {
+          resumoLabel.innerHTML = scope === 'todos'
+            ? 'Ativo: <strong class="text-on-surface font-medium">Todas as categorias</strong>'
+            : 'Ativo: <strong class="text-on-surface font-medium">' + (scopeNames[scope] || scope) + '</strong>';
+        }
+
+        items.forEach(function (item) {
+          var cat = item.getAttribute('data-category');
+          var show = scope === 'todos' || cat === scope;
+          item.hidden = !show;
+          if (show) count += 1;
+        });
+
+        if (listBox) listBox.hidden = count === 0;
+        if (emptyBox) emptyBox.hidden = count > 0;
+
+        if (emptyTitle) {
+          emptyTitle.textContent = scope === 'vereadores'
+            ? 'Nenhum vereador encontrado para ‘' + term + '’'
+            : 'Nenhum resultado encontrado para ‘' + term + '’';
+        }
+
+        if (summary) {
+          summary.textContent = count === 0 && scope === 'vereadores'
+            ? '0 resultados em Vereadores para ‘' + term + '’'
+            : count + (count === 1 ? ' resultado' : ' resultados') + ' para ‘' + term + '’';
+        }
+      }
+
+      scopeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-scope') || 'todos');
+        });
+      });
+
+      if (buscarTodosBtn) {
+        buscarTodosBtn.addEventListener('click', function () {
+          applyFilter('todos');
+        });
+      }
+
+      if (clearBtn && input) {
+        clearBtn.addEventListener('click', function () {
+          input.value = '';
+          input.focus();
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var activeBtn = scopeBtns.find(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+          applyFilter(activeBtn ? activeBtn.getAttribute('data-scope') : 'vereadores');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

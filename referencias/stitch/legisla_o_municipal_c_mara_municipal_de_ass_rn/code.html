@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legislação Municipal — Câmara Municipal de Assú/RN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172029',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2C353F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#5B5F63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0E2E8',
+        'on-secondary-container': '#1B1B1C',
+        'tertiary': '#2A1C0F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#413123',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FA',
+        'on-background': '#1B1B1C',
+        'surface': '#F8F9FA',
+        'surface-dim': '#DCD9DA',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E4E7EB',
+        'surface-container-highest': '#DCE0E5',
+        'on-surface': '#1B1B1C',
+        'surface-variant': '#E1E2E7',
+        'on-surface-variant': '#44474B',
+        'outline': '#75777C',
+        'outline-variant': '#D5D8DD',
+        'inverse-surface': '#1B1B1C',
+        'inverse-on-surface': '#F3F4F6',
+        'inverse-primary': '#BEC7D4',
+        'dark-primary': '#BEC7D4',
+        'dark-on-primary': '#28313B',
+        'dark-primary-container': '#2C353F',
+        'dark-on-primary-container': '#E8F1FF',
+        'dark-secondary': '#C4C6CC',
+        'dark-on-secondary': '#2D3135',
+        'dark-secondary-container': '#44474C',
+        'dark-on-secondary-container': '#E4E2E2',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-container-lowest': '#0E0E0F',
+        'dark-surface-container-low': '#1B1B1C',
+        'dark-surface-container': '#1F1F20',
+        'dark-surface-container-high': '#2A2A2B',
+        'dark-on-surface': '#E4E2E2',
+        'dark-on-surface-variant': '#646568',
+        'dark-outline': '#8E9195',
+        'dark-outline-variant': '#44474B',
+        'dark-inverse-surface': '#E4E2E2',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#565F6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Google Sans"', 'sans-serif'],
+        'label': ['"Google Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div id="page-root" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- CABEÇALHO BRANCO FIXO (PRESERVADO DA PÁGINA INICIAL) -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-8 py-3.5 flex items-center justify-between gap-6">
+        <a href="../camara-assu-portal/CamaraAssuPortal.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnje4GZgL8joqu3j2z3KfsfKJUneiruVAKNJm3yQyc_ijEsNzW9YtUt5mGO3mKMlI79uyqMi8V86PkUp3h4UMANkHAZh-XF7eX0Btpx362LTY4D9vfmfqv-lW65-AuiLvLjPwLUXdrxi2xr1BS0a-Yb0Ll2gWkXezXY4kyOhZWKTAd9pz6SVV5YsNpq_dlTBCBWwUoAEkIxUtzNJDT14SpRij0SBcFFU8Ac25o6l3QTjzPnR7nm-3AdQ" alt="Brasão Oficial de Assú/RN" class="w-11 h-11 object-contain shrink-0">
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">Câmara Municipal de Assú</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Poder Legislativo · RN</span>
+          </div>
+        </a>
+
+        <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-5">
+          <a href="../camara-assu-conheca-camara/CamaraAssuConhecaCamara.html" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">A Câmara</a>
+          <a href="../camara-assu-vereadores/CamaraAssuVereadores.html" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Vereadores</a>
+          <a href="../camara-assu-materias/CamaraAssuMaterias.html" aria-current="page" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-primary border-b-2 border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary px-1 whitespace-nowrap">Atividade legislativa</a>
+          <a href="../camara-assu-noticias/CamaraAssuNoticias.html" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Notícias</a>
+          <a href="../camara-assu-servicos/CamaraAssuServicos.html" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Serviços</a>
+          <a href="../camara-assu-transparencia/CamaraAssuTransparencia.html" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Transparência</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="flex-1">
+
+      <!-- CABEÇALHO DA CENTRAL DE CONSULTA + ABA LEGISLAÇÃO SELECIONADA -->
+      <section class="bg-surface pt-6 border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-8 flex flex-col gap-4">
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <nav aria-label="Trilha de navegação" class="flex flex-wrap items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="../camara-assu-portal/CamaraAssuPortal.html" class="hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Início</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface-variant">Atividade legislativa</span>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page" class="text-on-surface font-medium">Legislação</span>
+            </nav>
+
+            <span class="px-2.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface-variant">
+              Protótipo · Dados de exemplo
+            </span>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5 max-w-[760px]">
+              <h1 class="font-display text-display-lg text-on-surface">Central de consulta legislativa</h1>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Matérias legislativas reúne propostas em análise ou já deliberadas, enquanto Legislação reúne normas municipais já publicadas.
+              </p>
+            </div>
+
+            <a href="../camara-assu-materias/CamaraAssuMaterias.html" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-primary font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0 self-start lg:self-end">
+              <span>Procurar uma proposta em tramitação</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Duas abas de primeiro nível: Legislação selecionada -->
+          <div role="tablist" aria-label="Tipo de acervo" class="flex items-center gap-6 pt-2">
+            <a href="../camara-assu-materias/CamaraAssuMaterias.html" role="tab" aria-selected="false" class="min-h-[44px] inline-flex items-center gap-2 font-label text-label-lg text-on-surface-variant hover:text-primary border-b-2 border-transparent pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span>Matérias legislativas</span>
+            </a>
+
+            <a href="#panel-legislacao" role="tab" aria-selected="true" class="min-h-[44px] inline-flex items-center gap-2 font-label text-label-lg text-primary border-b-2 border-primary pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span>Legislação</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTEÚDO DA ABA LEGISLAÇÃO -->
+      <section id="panel-legislacao" class="bg-surface-container-low py-8">
+        <div class="max-w-[1200px] mx-auto px-8 flex flex-col gap-6">
+
+          <!-- DOIS ACESSOS PRIORITÁRIOS: LEI ORGÂNICA E REGIMENTO INTERNO -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Acesso 1: Lei Orgânica -->
+            <article class="bg-surface-container-lowest border-2 border-primary rounded-md p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-primary uppercase">Acesso prioritário</span>
+                  <span class="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md">Versão disponível (exemplo)</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-on-surface">Lei Orgânica do Município de Assú</h2>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Norma fundamental de organização do Município e das competências dos Poderes municipais.
+                </p>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Versão demonstrativa disponível para leitura; data de consolidação e fonte oficial a confirmar.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-outline-variant">
+                <a href="#integra-lei-organica" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span>Ler íntegra</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="#pdf-lei-organica" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-low hover:bg-surface-container text-on-surface font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">download</span>
+                  <span>Baixar arquivo</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Acesso 2: Regimento Interno -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-primary uppercase">Acesso prioritário</span>
+                  <span class="px-2.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-md text-on-surface-variant">Referência institucional</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-on-surface">Regimento Interno da Câmara</h2>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Norma que disciplina o funcionamento do Plenário, da Mesa Diretora, das comissões e dos trabalhos legislativos.
+                </p>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Texto consolidado em conferência editorial (data de publicação e arquivo oficial a confirmar).
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-outline-variant">
+                <a href="../camara-assu-conheca-camara/CamaraAssuConhecaCamara.html#documentos-institucionais" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-low hover:bg-surface-container text-primary font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span>Consultar referência</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- CONSULTA DE NORMAS POR ASSUNTO, TIPO, NÚMERO E ANO (SEM FASE DE TRAMITAÇÃO) -->
+          <form id="legislacao-filtros-form" class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-4" onsubmit="return false;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+
+              <div class="lg:col-span-5 flex flex-col gap-1">
+                <label for="filtro-assunto" class="font-label text-label-md text-on-surface-variant">Assunto</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="filtro-assunto" type="search" placeholder="Ex.: transparência, protocolo, administrativo" class="min-h-[44px] w-full rounded-sm border border-outline-variant bg-surface-container-lowest pl-9 pr-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+
+              <div class="lg:col-span-3 flex flex-col gap-1">
+                <label for="filtro-tipo-norma" class="font-label text-label-md text-on-surface-variant">Tipo</label>
+                <select id="filtro-tipo-norma" class="min-h-[44px] w-full rounded-sm border border-outline-variant bg-surface-container-lowest pl-3 pr-8 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option value="todos" selected>Todos os tipos</option>
+                  <option value="lei">Lei Ordinária</option>
+                  <option value="resolucao">Resolução</option>
+                  <option value="decreto">Decreto Legislativo</option>
+                </select>
+              </div>
+
+              <div class="lg:col-span-2 flex flex-col gap-1">
+                <label for="filtro-num-norma" class="font-label text-label-md text-on-surface-variant">Número</label>
+                <input id="filtro-num-norma" type="text" placeholder="Ex.: 001" class="min-h-[44px] w-full rounded-sm border border-outline-variant bg-surface-container-lowest px-3 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="lg:col-span-2 flex flex-col gap-1">
+                <label for="filtro-ano-norma" class="font-label text-label-md text-on-surface-variant">Ano</label>
+                <select id="filtro-ano-norma" class="min-h-[44px] w-full rounded-sm border border-outline-variant bg-surface-container-lowest pl-3 pr-8 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option value="todos" selected>Todos</option>
+                  <option value="2026">2026</option>
+                  <option value="2025">2025</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant">
+              <span id="contagem-normas" class="font-body text-body-sm text-on-surface-variant">
+                Exibindo 3 normas demonstrativas publicadas
+              </span>
+
+              <div class="flex items-center gap-3">
+                <button type="button" id="btn-limpar-normas" class="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span>Limpar filtros</span>
+                </button>
+                <button type="submit" id="btn-pesquisar-normas" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                  <span>Pesquisar</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Estado vazio -->
+          <div id="estado-vazio-normas" hidden class="bg-surface-container-lowest border border-outline-variant rounded-md p-8 flex flex-col items-start gap-2">
+            <h2 class="font-headline text-headline-sm text-on-surface">Nenhuma norma encontrada</h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Ajuste o assunto, tipo, número ou ano para visualizar as normas demonstrativas.
+            </p>
+          </div>
+
+          <!-- LISTA DEMONSTRATIVA DE NORMAS PUBLICADAS -->
+          <div id="lista-normas" class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant">
+
+            <!-- Norma 1 -->
+            <article class="norma-item p-6 flex flex-col gap-3" data-tipo="lei" data-ano="2026" data-num="001">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-md text-on-surface">Lei Ordinária</span>
+                  <span class="font-mono text-mono-md text-on-surface font-medium tabular-nums">Lei de exemplo nº 001/2026</span>
+                </div>
+                <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">05/02/2026</span>
+              </div>
+
+              <p class="font-body text-body-md text-on-surface max-w-[820px]">
+                Institui ações educativas de caráter informativo sobre transparência pública e acesso à informação no âmbito municipal (registro demonstrativo).
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <span class="font-body text-body-sm text-on-surface-variant">
+                  Origem: <strong class="text-on-surface font-medium">Poder Legislativo</strong>
+                </span>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <a href="#integra-lei-001" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                    <span>Ler íntegra</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                  <a href="#baixar-lei-001" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-outline-variant bg-surface-container-low hover:bg-surface-container text-on-surface font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">download</span>
+                    <span>Baixar arquivo (PDF)</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Norma 2 -->
+            <article class="norma-item p-6 flex flex-col gap-3" data-tipo="resolucao" data-ano="2025" data-num="004">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-md text-on-surface">Resolução</span>
+                  <span class="font-mono text-mono-md text-on-surface font-medium tabular-nums">Resolução de exemplo nº 004/2025</span>
+                </div>
+                <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">18/11/2025</span>
+              </div>
+
+              <p class="font-body text-body-md text-on-surface max-w-[820px]">
+                Atualiza procedimentos administrativos internos de protocolo digital e organização de arquivos públicos da Câmara Municipal (registro demonstrativo).
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <span class="font-body text-body-sm text-on-surface-variant">
+                  Origem: <strong class="text-on-surface font-medium">Mesa Diretora</strong>
+                </span>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <a href="#integra-res-004" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                    <span>Ler íntegra</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                  <a href="#baixar-res-004" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-outline-variant bg-surface-container-low hover:bg-surface-container text-on-surface font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">download</span>
+                    <span>Baixar arquivo (PDF)</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Norma 3 -->
+            <article class="norma-item p-6 flex flex-col gap-3" data-tipo="decreto" data-ano="2025" data-num="002">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-md text-on-surface">Decreto Legislativo</span>
+                  <span class="font-mono text-mono-md text-on-surface font-medium tabular-nums">Decreto Legislativo de exemplo nº 002/2025</span>
+                </div>
+                <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">09/09/2025</span>
+              </div>
+
+              <p class="font-body text-body-md text-on-surface max-w-[820px]">
+                Dispõe sobre registro institucional de referência administrativa no âmbito do Poder Legislativo Municipal (registro demonstrativo).
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <span class="font-body text-body-sm text-on-surface-variant">
+                  Origem: <strong class="text-on-surface font-medium">Poder Legislativo</strong>
+                </span>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <a href="#integra-dec-002" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                    <span>Ler íntegra</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                  <span class="font-body text-body-sm text-on-surface-variant">Arquivo PDF em preparação</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RODAPÉ GRAFITE (PRESERVADO DA PÁGINA INICIAL) -->
+    <footer id="rodape-acessibilidade" class="bg-primary text-on-primary border-t border-primary-container">
+      <div class="max-w-[1200px] mx-auto px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-md bg-surface-container-lowest p-0.5 flex items-center justify-center shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnje4GZgL8joqu3j2z3KfsfKJUneiruVAKNJm3yQyc_ijEsNzW9YtUt5mGO3mKMlI79uyqMi8V86PkUp3h4UMANkHAZh-XF7eX0Btpx362LTY4D9vfmfqv-lW65-AuiLvLjPwLUXdrxi2xr1BS0a-Yb0Ll2gWkXezXY4kyOhZWKTAd9pz6SVV5YsNpq_dlTBCBWwUoAEkIxUtzNJDT14SpRij0SBcFFU8Ac25o6l3QTjzPnR7nm-3AdQ" alt="Brasão Oficial de Assú/RN" class="w-full h-full object-contain">
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-on-primary leading-tight">Câmara Municipal de Assú</span>
+              <span class="font-body text-body-sm text-inverse-primary">Poder Legislativo · RN</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-inverse-primary">
+            Portal institucional do Poder Legislativo Municipal de Assú/RN.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Atendimento</h3>
+          <p class="font-body text-body-sm text-inverse-primary mb-2">
+            Sede da Câmara Municipal de Assú/RN<br>
+            (Endereço e telefone oficiais a confirmar)
+          </p>
+          <p class="font-body text-body-sm text-inverse-primary">
+            Atendimento presencial ao público em dias úteis, conforme horário legislativo.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Participação e Informação</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-inverse-primary">
+            <li><a href="../camara-assu-pedir-informacao/CamaraAssuPedirInformacao.html" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Ouvidoria da Câmara</a></li>
+            <li><a href="../camara-assu-pedir-informacao/CamaraAssuPedirInformacao.html" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">e-SIC (Acesso à Informação)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Navegação e Acessibilidade</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-inverse-primary">
+            <li><a href="#mapa-site" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Mapa do site</a></li>
+            <li><a href="#acessibilidade-info" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Acessibilidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-primary-container">
+        <div class="max-w-[1200px] mx-auto px-8 py-4 flex flex-wrap items-center justify-between gap-4 font-body text-body-sm text-inverse-primary">
+          <span>© 2026 Câmara Municipal de Assú/RN · Poder Legislativo.</span>
+          <span class="font-mono text-mono-md">Protótipo · Dados de exemplo</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var fAssunto = document.getElementById('filtro-assunto');
+      var fTipo = document.getElementById('filtro-tipo-norma');
+      var fNum = document.getElementById('filtro-num-norma');
+      var fAno = document.getElementById('filtro-ano-norma');
+      var btnLimpar = document.getElementById('btn-limpar-normas');
+      var form = document.getElementById('legislacao-filtros-form');
+      var list = document.getElementById('lista-normas');
+      var empty = document.getElementById('estado-vazio-normas');
+      var countEl = document.getElementById('contagem-normas');
+      var items = Array.prototype.slice.call(document.querySelectorAll('.norma-item'));
+
+      function norm(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      }
+
+      function filterNorms() {
+        var q = norm(fAssunto ? fAssunto.value : '');
+        var t = fTipo ? fTipo.value : 'todos';
+        var n = norm(fNum ? fNum.value : '');
+        var a = fAno ? fAno.value : 'todos';
+        var visible = 0;
+
+        items.forEach(function (item) {
+          var mTipo = t === 'todos' || item.getAttribute('data-tipo') === t;
+          var mAno = a === 'todos' || item.getAttribute('data-ano') === a;
+          var mNum = !n || norm(item.getAttribute('data-num')).indexOf(n) !== -1;
+          var mTxt = !q || norm(item.textContent).indexOf(q) !== -1;
+          var show = mTipo && mAno && mNum && mTxt;
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (list) list.hidden = visible === 0;
+        if (empty) empty.hidden = visible > 0;
+        if (countEl) {
+          countEl.textContent = 'Exibindo ' + visible + (visible === 1 ? ' norma demonstrativa publicada' : ' normas demonstrativas publicadas');
+        }
+      }
+
+      if (form) form.addEventListener('submit', function (e) { e.preventDefault(); filterNorms(); });
+      [fTipo, fAno].forEach(function (el) { if (el) el.addEventListener('change', filterNorms); });
+      [fAssunto, fNum].forEach(function (el) { if (el) el.addEventListener('input', filterNorms); });
+
+      if (btnLimpar) {
+        btnLimpar.addEventListener('click', function () {
+          if (fAssunto) fAssunto.value = '';
+          if (fTipo) fTipo.value = 'todos';
+          if (fNum) fNum.value = '';
+          if (fAno) fAno.value = 'todos';
+          filterNorms();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

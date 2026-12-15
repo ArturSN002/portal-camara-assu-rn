@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços ao Cidadão — Câmara Municipal de Assú/RN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172029',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2C353F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#5B5F63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0E2E8',
+        'on-secondary-container': '#1B1B1C',
+        'tertiary': '#2A1C0F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#413123',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FA',
+        'on-background': '#1B1B1C',
+        'surface': '#F8F9FA',
+        'surface-dim': '#DCD9DA',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E4E7EB',
+        'surface-container-highest': '#DCE0E5',
+        'on-surface': '#1B1B1C',
+        'surface-variant': '#E1E2E7',
+        'on-surface-variant': '#44474B',
+        'outline': '#75777C',
+        'outline-variant': '#D5D8DD',
+        'inverse-surface': '#1B1B1C',
+        'inverse-on-surface': '#F3F4F6',
+        'inverse-primary': '#BEC7D4',
+        'dark-primary': '#BEC7D4',
+        'dark-on-primary': '#28313B',
+        'dark-primary-container': '#2C353F',
+        'dark-on-primary-container': '#E8F1FF',
+        'dark-secondary': '#C4C6CC',
+        'dark-on-secondary': '#2D3135',
+        'dark-secondary-container': '#44474C',
+        'dark-on-secondary-container': '#E4E2E2',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-container-lowest': '#0E0E0F',
+        'dark-surface-container-low': '#1B1B1C',
+        'dark-surface-container': '#1F1F20',
+        'dark-surface-container-high': '#2A2A2B',
+        'dark-on-surface': '#E4E2E2',
+        'dark-on-surface-variant': '#646568',
+        'dark-outline': '#8E9195',
+        'dark-outline-variant': '#44474B',
+        'dark-inverse-surface': '#E4E2E2',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#565F6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Google Sans"', 'sans-serif'],
+        'label': ['"Google Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div id="page-root" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- CABEÇALHO BRANCO FIXO (PRESERVADO DA PÁGINA INICIAL) -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-8 py-3.5 flex items-center justify-between gap-6">
+        <a href="../camara-assu-portal/CamaraAssuPortal.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnje4GZgL8joqu3j2z3KfsfKJUneiruVAKNJm3yQyc_ijEsNzW9YtUt5mGO3mKMlI79uyqMi8V86PkUp3h4UMANkHAZh-XF7eX0Btpx362LTY4D9vfmfqv-lW65-AuiLvLjPwLUXdrxi2xr1BS0a-Yb0Ll2gWkXezXY4kyOhZWKTAd9pz6SVV5YsNpq_dlTBCBWwUoAEkIxUtzNJDT14SpRij0SBcFFU8Ac25o6l3QTjzPnR7nm-3AdQ" alt="Brasão Oficial de Assú/RN" class="w-11 h-11 object-contain shrink-0">
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">Câmara Municipal de Assú</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Poder Legislativo · RN</span>
+          </div>
+        </a>
+
+        <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-5">
+          <a href="../camara-assu-conheca-camara/CamaraAssuConhecaCamara.html" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">A Câmara</a>
+          <a href="../camara-assu-vereadores/CamaraAssuVereadores.html" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Vereadores</a>
+          <a href="../camara-assu-materias/CamaraAssuMaterias.html" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Atividade legislativa</a>
+          <a href="../camara-assu-portal/CamaraAssuPortal.html#noticias-camara" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Notícias</a>
+          <a href="../camara-assu-servicos/CamaraAssuServicos.html" aria-current="page" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-primary border-b-2 border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary px-1 whitespace-nowrap">Serviços</a>
+          <a href="../camara-assu-portal/CamaraAssuPortal.html#rodape-acessibilidade" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm px-1 whitespace-nowrap">Transparência</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="flex-1">
+
+      <!-- CABEÇALHO DA CARTA DE SERVIÇOS + BUSCA E FILTROS POR TEMA -->
+      <section class="bg-surface py-8 border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-8 flex flex-col gap-5">
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <nav aria-label="Trilha de navegação" class="flex flex-wrap items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="../camara-assu-portal/CamaraAssuPortal.html" class="hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Início</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page" class="text-on-surface font-medium">Serviços ao cidadão</span>
+            </nav>
+
+            <span class="px-2.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface-variant">
+              Protótipo · Dados de exemplo
+            </span>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="flex flex-col gap-1.5 max-w-[620px]">
+              <h1 class="font-display text-display-lg text-on-surface">Serviços ao cidadão</h1>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Carta de serviços e canais públicos de atendimento da Câmara Municipal de Assú/RN, com acesso direto e sem necessidade de login para consultas públicas.
+              </p>
+            </div>
+
+            <!-- Campo "Qual serviço você procura?" -->
+            <form class="w-full lg:w-[440px]" role="search" onsubmit="return false;">
+              <label for="input-busca-servico" class="sr-only">Qual serviço você procura?</label>
+              <div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-md p-1.5 gap-2 focus-within:border-primary focus-within:outline focus-within:outline-2 focus-within:outline-primary">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant pl-2 shrink-0" aria-hidden="true">search</span>
+                <input id="input-busca-servico" type="search" placeholder="Qual serviço você procura?" class="min-h-[44px] w-full bg-transparent border-none font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 px-1">
+                <button type="submit" class="min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  Buscar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Filtros por tema -->
+          <div role="tablist" aria-label="Filtrar serviços por tema" class="flex flex-wrap items-center gap-2 pt-2 border-t border-outline-variant">
+            <span class="font-label text-label-md text-on-surface-variant mr-1">Tema:</span>
+            <button type="button" role="tab" aria-selected="true" data-tema="todos" class="tema-btn min-h-[44px] px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              Todos (6)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tema="informacao" class="tema-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              Informação e Ouvidoria
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tema="atendimento" class="tema-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              Atendimento e Visitas
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tema="transparencia" class="tema-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              Agenda e Transparência
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- GRADE DE 6 CARTÕES DE SERVIÇOS (REUTILIZANDO PADRÃO DO PORTAL MUNICIPAL) -->
+      <section class="bg-surface-container-low py-10">
+        <div class="max-w-[1200px] mx-auto px-8 flex flex-col gap-10">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- 1. Pedir informação pelo e-SIC -->
+            <article data-tema-card="informacao" class="servico-card bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-3">
+                <div class="w-11 h-11 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">info</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Pedir informação pelo e-SIC</h2>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Solicite dados, documentos ou informações públicas da Câmara Municipal.
+                </p>
+              </div>
+              <a href="#escolha-canal" data-intencao="esic" class="btn-escolher-canal min-h-[44px] w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span>Escolher canal do e-SIC</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 2. Enviar manifestação à Ouvidoria -->
+            <article data-tema-card="informacao" class="servico-card bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-3">
+                <div class="w-11 h-11 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">campaign</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Enviar manifestação à Ouvidoria</h2>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Registre elogios, sugestões, reclamações ou solicitações sobre serviços da Casa.
+                </p>
+              </div>
+              <a href="#escolha-canal" data-intencao="ouvidoria" class="btn-escolher-canal min-h-[44px] w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span>Escolher canal da Ouvidoria</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 3. Falar com um gabinete -->
+            <article data-tema-card="atendimento" class="servico-card bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-3">
+                <div class="w-11 h-11 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">groups</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Falar com um gabinete</h2>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Consulte os contatos institucionais dos vereadores e agende atendimento.
+                </p>
+              </div>
+              <a href="../camara-assu-vereadores/CamaraAssuVereadores.html" class="min-h-[44px] w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-lg text-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span>Ver contatos de gabinetes</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 4. Consultar a agenda -->
+            <article data-tema-card="transparencia" class="servico-card bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-3">
+                <div class="w-11 h-11 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">calendar_today</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Consultar a agenda</h2>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Acompanhe sessões plenárias, audiências públicas e reuniões de comissões.
+                </p>
+              </div>
+              <a href="../camara-assu-agenda/CamaraAssuAgenda.html" class="min-h-[44px] w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-lg text-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span>Abrir agenda legislativa</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 5. Acessar a transparência -->
+            <article data-tema-card="transparencia" class="servico-card bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-3">
+                <div class="w-11 h-11 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">policy</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Acessar a transparência</h2>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Consulte despesas, receitas, licitações, contratos e dados institucionais.
+                </p>
+              </div>
+              <a href="#portal-transparencia" class="min-h-[44px] w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-lg text-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span>Consultar transparência</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 6. Planejar uma visita -->
+            <article data-tema-card="atendimento" class="servico-card bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-3">
+                <div class="w-11 h-11 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">location_on</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Planejar uma visita</h2>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Veja orientações de acesso ao Plenário João Marcolino de Vasconcelos.
+                </p>
+              </div>
+              <a href="../camara-assu-conheca-camara/CamaraAssuConhecaCamara.html#titulo-visite-camara" class="min-h-[44px] w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-lg text-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span>Ver orientações de visita</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+          </div>
+
+          <!-- ESCOLHA DE CANAL PARA E-SIC / OUVIDORIA COM INTENÇÃO SELECIONADA -->
+          <section id="escolha-canal" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5" aria-labelledby="titulo-escolha-canal">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <h2 id="titulo-escolha-canal" class="font-headline text-headline-md text-on-surface">Escolha do canal de atendimento</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Selecione sua intenção para ver os canais disponíveis de atendimento, sem exigência de login prévio.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Intenção selecionada">
+                <button type="button" id="intencao-esic" aria-pressed="true" class="min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  Pedir informação (e-SIC)
+                </button>
+                <button type="button" id="intencao-ouvidoria" aria-pressed="false" class="min-h-[44px] px-4 py-2 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  Enviar manifestação (Ouvidoria)
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-sm bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span id="canal-online-badge" class="font-label text-label-sm text-primary uppercase">Canal selecionado: e-SIC</span>
+                  <h3 class="font-title text-title-md text-on-surface">Atendimento eletrônico</h3>
+                  <p id="canal-online-desc" class="font-body text-body-sm text-on-surface-variant">
+                    Envio de pedido de acesso à informação com protocolo de acompanhamento sem necessidade de senha para consulta pública.
+                  </p>
+                </div>
+                <a href="#canal-eletronico" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                  <span>Abrir formulário do canal</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+
+              <div class="p-4 rounded-sm bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Atendimento presencial</span>
+                  <h3 class="font-title text-title-md text-on-surface">Protocolo na sede da Câmara</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">
+                    Registro presencial no Palácio Ulisses Olegário Lins Caldas em dias úteis (horário oficial a confirmar).
+                  </p>
+                </div>
+                <a href="../camara-assu-conheca-camara/CamaraAssuConhecaCamara.html#titulo-visite-camara" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                  <span>Ver orientações da sede</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- PERGUNTAS FREQUENTES EM ACORDEÃO + FALE CONOSCO + ATALHO SECUNDÁRIO ÁREA DO SERVIDOR -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- 8 COLUNAS: PERGUNTAS FREQUENTES EM ACORDEÃO -->
+            <section class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden" aria-labelledby="titulo-faq">
+              <div class="px-6 py-4 bg-surface-container-low border-b border-outline-variant">
+                <h2 id="titulo-faq" class="font-headline text-headline-md text-on-surface">Perguntas frequentes</h2>
+              </div>
+
+              <div class="divide-y divide-outline-variant">
+                <div>
+                  <button type="button" aria-expanded="true" aria-controls="faq-1" class="faq-btn w-full min-h-[48px] px-6 py-4 flex items-center justify-between gap-4 text-left font-title text-title-md text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <span>Preciso fazer cadastro ou login para consultar matérias e documentos?</span>
+                    <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">expand_less</span>
+                  </button>
+                  <div id="faq-1" class="px-6 pb-4 font-body text-body-sm text-on-surface-variant">
+                    Não. A consulta a pautas, matérias legislativas, agenda e portal da transparência é pública e aberta, sem exigência de login.
+                  </div>
+                </div>
+
+                <div>
+                  <button type="button" aria-expanded="false" aria-controls="faq-2" class="faq-btn w-full min-h-[48px] px-6 py-4 flex items-center justify-between gap-4 text-left font-title text-title-md text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <span>Qual a diferença entre o e-SIC e a Ouvidoria?</span>
+                    <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+                  </button>
+                  <div id="faq-2" hidden class="px-6 pb-4 font-body text-body-sm text-on-surface-variant">
+                    O e-SIC destina-se a pedidos de acesso a informações e documentos públicos. A Ouvidoria recebe elogios, sugestões, reclamações e solicitações sobre o atendimento.
+                  </div>
+                </div>
+
+                <div>
+                  <button type="button" aria-expanded="false" aria-controls="faq-3" class="faq-btn w-full min-h-[48px] px-6 py-4 flex items-center justify-between gap-4 text-left font-title text-title-md text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <span>Como acompanhar presencialmente uma sessão no plenário?</span>
+                    <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+                  </button>
+                  <div id="faq-3" hidden class="px-6 pb-4 font-body text-body-sm text-on-surface-variant">
+                    As sessões no Plenário João Marcolino de Vasconcelos são abertas ao público, com entrada pela recepção principal e identificação na portaria.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4 COLUNAS: FALE CONOSCO + ATALHO SECUNDÁRIO EXTERNO ÁREA DO SERVIDOR -->
+            <aside class="lg:col-span-4 flex flex-col gap-6" aria-label="Atendimento institucional e acesso funcional">
+
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+                <h2 class="font-headline text-headline-sm text-on-surface">Fale conosco</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Atendimento ao cidadão na sede da Câmara Municipal de Assú/RN (Palácio Ulisses Olegário Lins Caldas).
+                </p>
+                <dl class="flex flex-col gap-2 pt-2 border-t border-outline-variant text-body-sm">
+                  <div>
+                    <dt class="font-label text-label-md text-on-surface-variant">Telefone e e-mail oficiais</dt>
+                    <dd class="font-body text-on-surface">A confirmar</dd>
+                  </div>
+                  <div>
+                    <dt class="font-label text-label-md text-on-surface-variant">Horário de atendimento</dt>
+                    <dd class="font-body text-on-surface">A confirmar (dias úteis)</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Atalho secundário externo: Área do servidor -->
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Acesso funcional</span>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Serviços internos para servidores e parlamentares em ambiente externo.
+                </p>
+                <a href="#area-do-servidor-externa" class="min-h-[44px] inline-flex items-center justify-between gap-2 px-3.5 py-2 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span>Área do servidor</span>
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+
+            </aside>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RODAPÉ GRAFITE (PRESERVADO DA PÁGINA INICIAL) -->
+    <footer id="rodape-acessibilidade" class="bg-primary text-on-primary border-t border-primary-container">
+      <div class="max-w-[1200px] mx-auto px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-md bg-surface-container-lowest p-0.5 flex items-center justify-center shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnje4GZgL8joqu3j2z3KfsfKJUneiruVAKNJm3yQyc_ijEsNzW9YtUt5mGO3mKMlI79uyqMi8V86PkUp3h4UMANkHAZh-XF7eX0Btpx362LTY4D9vfmfqv-lW65-AuiLvLjPwLUXdrxi2xr1BS0a-Yb0Ll2gWkXezXY4kyOhZWKTAd9pz6SVV5YsNpq_dlTBCBWwUoAEkIxUtzNJDT14SpRij0SBcFFU8Ac25o6l3QTjzPnR7nm-3AdQ" alt="Brasão Oficial de Assú/RN" class="w-full h-full object-contain">
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-on-primary leading-tight">Câmara Municipal de Assú</span>
+              <span class="font-body text-body-sm text-inverse-primary">Poder Legislativo · RN</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-inverse-primary">
+            Portal institucional do Poder Legislativo Municipal de Assú/RN.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Atendimento</h3>
+          <p class="font-body text-body-sm text-inverse-primary mb-2">
+            Sede da Câmara Municipal de Assú/RN<br>
+            (Endereço e telefone oficiais a confirmar)
+          </p>
+          <p class="font-body text-body-sm text-inverse-primary">
+            Atendimento presencial ao público em dias úteis, conforme horário legislativo.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Participação e Informação</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-inverse-primary">
+            <li><a href="#ouvidoria-camara" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Ouvidoria da Câmara</a></li>
+            <li><a href="#esic-camara" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">e-SIC (Acesso à Informação)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-title text-title-md text-on-primary mb-3">Navegação e Acessibilidade</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-inverse-primary">
+            <li><a href="#mapa-site" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Mapa do site</a></li>
+            <li><a href="#acessibilidade-info" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary rounded-sm">Acessibilidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-primary-container">
+        <div class="max-w-[1200px] mx-auto px-8 py-4 flex flex-wrap items-center justify-between gap-4 font-body text-body-sm text-inverse-primary">
+          <span>© 2026 Câmara Municipal de Assú/RN · Poder Legislativo.</span>
+          <span class="font-mono text-mono-md">Protótipo · Dados de exemplo</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var temaBtns = document.querySelectorAll('.tema-btn');
+      var cards = document.querySelectorAll('.servico-card');
+      var btnEsic = document.getElementById('intencao-esic');
+      var btnOuv = document.getElementById('intencao-ouvidoria');
+      var badge = document.getElementById('canal-online-badge');
+      var desc = document.getElementById('canal-online-desc');
+      var channelTriggers = document.querySelectorAll('.btn-escolher-canal');
+      var faqBtns = document.querySelectorAll('.faq-btn');
+
+      temaBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tema = btn.getAttribute('data-tema');
+          temaBtns.forEach(function (other) {
+            var active = other === btn;
+            other.setAttribute('aria-selected', active ? 'true' : 'false');
+            other.classList.toggle('bg-primary', active);
+            other.classList.toggle('text-on-primary', active);
+            other.classList.toggle('bg-surface-container-lowest', !active);
+            other.classList.toggle('border', !active);
+            other.classList.toggle('border-outline-variant', !active);
+            other.classList.toggle('text-on-surface', !active);
+          });
+          cards.forEach(function (card) {
+            card.hidden = tema !== 'todos' && card.getAttribute('data-tema-card') !== tema;
+          });
+        });
+      });
+
+      function selectIntencao(kind) {
+        var isEsic = kind === 'esic';
+        if (btnEsic && btnOuv) {
+          btnEsic.setAttribute('aria-pressed', isEsic ? 'true' : 'false');
+          btnOuv.setAttribute('aria-pressed', isEsic ? 'false' : 'true');
+          btnEsic.classList.toggle('bg-primary', isEsic);
+          btnEsic.classList.toggle('text-on-primary', isEsic);
+          btnEsic.classList.toggle('bg-surface-container-low', !isEsic);
+          btnEsic.classList.toggle('border', !isEsic);
+          btnEsic.classList.toggle('border-outline-variant', !isEsic);
+          btnEsic.classList.toggle('text-on-surface', !isEsic);
+
+          btnOuv.classList.toggle('bg-primary', !isEsic);
+          btnOuv.classList.toggle('text-on-primary', !isEsic);
+          btnOuv.classList.toggle('bg-surface-container-low', isEsic);
+          btnOuv.classList.toggle('border', isEsic);
+          btnOuv.classList.toggle('border-outline-variant', isEsic);
+          btnOuv.classList.toggle('text-on-surface', isEsic);
+        }
+        if (badge) badge.textContent = isEsic ? 'Canal selecionado: e-SIC' : 'Canal selecionado: Ouvidoria';
+        if (desc) {
+          desc.textContent = isEsic
+            ? 'Envio de pedido de acesso à informação com protocolo de acompanhamento sem necessidade de senha para consulta pública.'
+            : 'Envio de elogio, sugestão, reclamação ou solicitação sobre atendimento da Câmara, com acompanhamento por protocolo.';
+        }
+      }
+
+      if (btnEsic) btnEsic.addEventListener('click', function () { selectIntencao('esic'); });
+      if (btnOuv) btnOuv.addEventListener('click', function () { selectIntencao('ouvidoria'); });
+      channelTriggers.forEach(function (link) {
+        link.addEventListener('click', function () {
+          selectIntencao(link.getAttribute('data-intencao'));
+        });
+      });
+
+      faqBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          var targetId = btn.getAttribute('aria-controls');
+          var target = targetId ? document.getElementById(targetId) : null;
+          var icon = btn.querySelector('.material-symbols-outlined');
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          if (target) target.hidden = expanded;
+          if (icon) icon.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
