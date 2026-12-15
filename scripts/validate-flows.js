@@ -32,6 +32,7 @@ function element(tag = "div", dataset = {}) {
     tag,
     dataset: { ...dataset },
     listeners: {},
+    className: "",
     children: [],
     textContent: "",
     value: "",
@@ -47,6 +48,7 @@ function element(tag = "div", dataset = {}) {
     querySelectorAll: () => [],
     addEventListener(name, cb) { this.listeners[name] = cb; },
     fire(name, extra = {}) {
+      if (this.disabled) return;
       this.listeners[name]?.({ preventDefault() {}, stopPropagation() {}, ...extra });
     },
   };
@@ -87,6 +89,7 @@ function runScenario({ search = "", index = [], byId = {}, selectors = {} } = {}
 
   const singleMap = {
     ".toast": toast,
+    "[data-inline-status]": null,
     ...Object.fromEntries(Object.entries(allMap).map(([k, v]) => [k, Array.isArray(v) ? (v[0] || null) : v])),
   };
 
@@ -120,6 +123,7 @@ function runScenario({ search = "", index = [], byId = {}, selectors = {} } = {}
     localStorage,
     navigator: {},
     URLSearchParams,
+    Date,
     setTimeout: () => 1,
     clearTimeout() {},
   });
@@ -283,6 +287,153 @@ retryBtn.fire("click");
 assert.equal(pdfErrBox.hidden, true);
 assert.equal(pdfOkBox.hidden, false);
 
+// 6. V04, V05, V06: Agenda — contraste em alternância Lista/Calendário, estado de mês único e ordem móvel
+const agendaLayout = element("div", { view: "list" });
+const agendaCalCol = element("aside");
+agendaCalCol.classList.add("order-2", "lg:order-1", "lg:col-span-4");
+const agendaEventsCol = element("div");
+agendaEventsCol.classList.add("order-1", "lg:order-2", "lg:col-span-8");
+const viewListBtn = element("button");
+viewListBtn.classList.add("bg-primary", "text-on-primary");
+const viewCalBtn = element("button");
+viewCalBtn.classList.add("text-on-surface-variant", "hover:bg-surface-container");
+const monthPrevBtn = element("button");
+const monthNextBtn = element("button");
+const currentMonthLabel = element("span");
+const agendaSubtitle = element("p");
+const agendaCalTitle = element("h2");
+const agendaCalGrid = element("div");
+const agendaCalLegend = element("div");
+const agendaEventsHeading = element("h2");
+const agendaCount = element("span");
+const agendaEmpty = element("div");
+const agendaEmptyText = element("p");
+const backToMarchBtn = element("button");
+const clearDayBtn = element("button");
+
+const agendaItems = [
+  element("article", { year: "2026", month: "3", cat: "sessoes", day: "18" }),
+  element("article", { year: "2026", month: "3", cat: "audiencias", day: "20" }),
+  element("article", { year: "2026", month: "3", cat: "comissoes", day: "23" }),
+];
+const agendaFilterBtns = ["todos", "sessoes", "audiencias", "comissoes"].map(cat =>
+  element("button", { cat })
+);
+
+runScenario({
+  byId: {
+    "agenda-layout": agendaLayout,
+    "agenda-calendario-col": agendaCalCol,
+    "agenda-eventos-col": agendaEventsCol,
+    "view-list-btn": viewListBtn,
+    "view-cal-btn": viewCalBtn,
+    "month-prev-btn": monthPrevBtn,
+    "month-next-btn": monthNextBtn,
+    "current-month-label": currentMonthLabel,
+    "agenda-subtitle": agendaSubtitle,
+    "agenda-cal-title": agendaCalTitle,
+    "agenda-cal-grid": agendaCalGrid,
+    "agenda-cal-legend": agendaCalLegend,
+    "agenda-events-heading": agendaEventsHeading,
+    "agenda-count": agendaCount,
+    "agenda-empty": agendaEmpty,
+    "agenda-empty-text": agendaEmptyText,
+    "btn-voltar-marco": backToMarchBtn,
+    "btn-limpar-dia-agenda": clearDayBtn,
+  },
+  selectors: {
+    ".agenda-item": agendaItems,
+    ".agenda-filter-btn": agendaFilterBtns,
+  },
+});
+
+// Março inicial: 31 células (1º de março 2026 = domingo, sem células vazias) e 3 eventos
+assert.equal(agendaCalGrid.children.length, 31);
+assert.equal(agendaItems.filter(it => !it.hidden).length, 3);
+assert.equal(monthPrevBtn.disabled, true);
+assert.equal(monthNextBtn.disabled, false);
+
+// Filtrar por dia 18 em março
+agendaFilterBtns[0].fire("click");
+const day18Btn = agendaCalGrid.children[17];
+assert.equal(day18Btn.dataset.calDay, "18");
+day18Btn.fire("click");
+assert.equal(agendaItems.filter(it => !it.hidden).length, 1);
+assert.match(agendaCount.textContent, /18\/03\/2026/);
+
+// V04 + V06: alternar para Calendário remove classes inativas e move grade antes dos eventos no celular
+viewCalBtn.fire("click");
+assert.equal(viewCalBtn.getAttribute("aria-pressed"), "true");
+assert.equal(viewListBtn.getAttribute("aria-pressed"), "false");
+assert.equal(viewCalBtn.classList.contains("bg-primary"), true);
+assert.equal(viewCalBtn.classList.contains("text-on-primary"), true);
+assert.equal(viewCalBtn.classList.contains("text-on-surface-variant"), false);
+assert.equal(viewCalBtn.classList.contains("hover:bg-surface-container"), false);
+assert.equal(agendaLayout.dataset.view, "cal");
+assert.equal(agendaCalCol.classList.contains("order-1"), true);
+assert.equal(agendaEventsCol.classList.contains("order-2"), true);
+// Filtro do dia 18 preservado
+assert.equal(agendaItems.filter(it => !it.hidden).length, 1);
+
+// V05: avançar para abril reconstrói grade (3 vazias + 30 dias = 33 células) e esvazia lista sem manter março
+monthNextBtn.fire("click");
+assert.equal(currentMonthLabel.textContent, "Abril de 2026");
+assert.match(agendaSubtitle.textContent, /abril de 2026/);
+assert.equal(agendaCalTitle.textContent, "Calendário — Abril 2026");
+assert.equal(agendaCalGrid.children.length, 33);
+assert.equal(agendaItems.filter(it => !it.hidden).length, 0);
+assert.equal(agendaEmpty.hidden, false);
+assert.equal(backToMarchBtn.hidden, false);
+assert.equal(agendaCount.textContent, "0 evento(s) em abril de 2026");
+assert.equal(monthNextBtn.disabled, true);
+
+// Voltar para março restaura 3 eventos e voltar para Lista restaura ordem
+monthPrevBtn.fire("click");
+assert.equal(currentMonthLabel.textContent, "Março de 2026");
+assert.equal(agendaItems.filter(it => !it.hidden).length, 3);
+assert.equal(agendaEmpty.hidden, true);
+viewListBtn.fire("click");
+assert.equal(agendaLayout.dataset.view, "list");
+assert.equal(agendaEventsCol.classList.contains("order-1"), true);
+assert.equal(agendaCalCol.classList.contains("order-2"), true);
+
+// 7. V07: Confirmação inline em /acessibilidade/ não dispara .toast fixa
+const inlineStatus = element("p");
+const accContrastBtn = element("button");
+const v07Res = runScenario({
+  selectors: {
+    "[data-inline-status]": [inlineStatus],
+    "[data-contrast-toggle]": [accContrastBtn],
+  },
+});
+accContrastBtn.fire("click");
+assert.match(inlineStatus.textContent, /alto contraste/i);
+assert.equal(v07Res.toast.textContent, "");
+
+// 8. Conferência do índice gerado real para 'arborizacao' (apenas 3 resultados pertinentes, sem bônus artificial)
+const realIndexPath = path.join(__dirname, "../dist/assets/search-index.js");
+if (fs.existsSync(realIndexPath)) {
+  const idxCtx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(realIndexPath, "utf8"), idxCtx);
+  const realResults = element("div");
+  const realCount = element("h2");
+  runScenario({
+    search: "?q=arborizacao&escopo=todos",
+    index: idxCtx.window.portalIndex,
+    selectors: {
+      "[data-search-results]": [realResults],
+      "[data-search-count]": [realCount],
+    },
+  });
+  assert.equal(realResults.children.length, 3);
+  const returnedPaths = realResults.children.map(card => card.children[1].children[0].href);
+  assert.equal(returnedPaths[0], "../materias/pl-012-2026/");
+  assert.deepEqual(
+    [...returnedPaths].sort(),
+    ["../materias/pl-012-2026/", "../noticias/arborizacao/", "../sessoes/12-2026/"]
+  );
+}
+
 console.log(
-  "Fluxos do Portal da Câmara Municipal de Assú/RN conferidos: busca, estado vazio + buscar em todos, e-SIC/Ouvidoria, modo escuro/alto contraste e erro de PDF."
+  "Fluxos do Portal da Câmara Municipal de Assú/RN conferidos: busca (inclusive índice real), e-SIC/Ouvidoria, tema/contraste/status inline e agenda (V04-V07)."
 );

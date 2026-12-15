@@ -22,6 +22,11 @@
 
   let toastTimeout;
   function notify(message) {
+    const inlineStatus = document.querySelector("[data-inline-status]");
+    if (inlineStatus) {
+      inlineStatus.textContent = message;
+      return;
+    }
     const output = document.querySelector(".toast");
     if (!output) return;
     output.textContent = message;
@@ -29,6 +34,18 @@
     toastTimeout = setTimeout(() => {
       output.textContent = "";
     }, 4500);
+  }
+
+  function syncInlineStatusSummary() {
+    const inlineStatus = document.querySelector("[data-inline-status]");
+    if (!inlineStatus) return;
+    const isContrast = document.documentElement?.classList?.contains?.("high-contrast");
+    const isDark = document.documentElement?.classList?.contains?.("dark");
+    const isXl = document.documentElement?.classList?.contains?.("font-xl");
+    const isLg = document.documentElement?.classList?.contains?.("font-lg");
+    const themeLabel = isContrast ? "alto contraste" : isDark ? "modo escuro" : "tema claro";
+    const fontLabel = isXl ? "texto ampliado (A++)" : isLg ? "texto grande (A+)" : "texto padrão (A)";
+    inlineStatus.textContent = `Preferências atuais: ${themeLabel}, ${fontLabel}.`;
   }
 
   function safeSetStorage(key, val) {
@@ -74,6 +91,26 @@
     });
   }
 
+  function syncCompactNav() {
+    const root = document.documentElement;
+    if (!root?.classList || typeof window.getComputedStyle !== "function") return;
+    const row = document.querySelector("[data-header-row]");
+    const brand = document.querySelector("[data-header-brand]");
+    const nav = document.querySelector(".portal-desktop-nav");
+    if (!row || !brand || !nav) return;
+
+    root.classList.remove("nav-compact");
+    if (window.getComputedStyle(nav).display === "none") return;
+
+    const rowStyle = window.getComputedStyle(row);
+    const padX = (parseFloat(rowStyle.paddingLeft) || 0) + (parseFloat(rowStyle.paddingRight) || 0);
+    const available = row.clientWidth - padX;
+    const needed = brand.getBoundingClientRect().width + nav.scrollWidth + 20;
+    if (needed > available || row.scrollWidth > row.clientWidth + 1) {
+      root.classList.add("nav-compact");
+    }
+  }
+
   function applyFontSize(mode) {
     const root = document.documentElement;
     if (!root?.classList) return;
@@ -83,6 +120,7 @@
     selectAll("[data-font-size]").forEach(btn => {
       btn.setAttribute("aria-pressed", btn.dataset.fontSize === mode ? "true" : "false");
     });
+    syncCompactNav();
   }
 
   function initAccessibilityControls() {
@@ -94,6 +132,10 @@
     applyFontSize(savedFont);
     syncThemeUI();
     syncContrastUI();
+    syncInlineStatusSummary();
+
+    window.addEventListener?.("resize", syncCompactNav);
+    document.fonts?.ready?.then?.(syncCompactNav);
 
     selectAll("[data-theme-toggle]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -227,10 +269,13 @@
       b.setAttribute("aria-selected", active ? "true" : "false");
       b.classList?.toggle("bg-primary", active);
       b.classList?.toggle("text-on-primary", active);
+      b.classList?.toggle("hover:bg-primary-container", active);
       b.classList?.toggle("bg-surface-container-lowest", !active);
       b.classList?.toggle("border", !active);
       b.classList?.toggle("border-outline-variant", !active);
       b.classList?.toggle("text-on-surface-variant", !active);
+      b.classList?.toggle("hover:bg-surface-container", !active);
+      if (active) b.classList?.toggle("text-on-surface", false);
     });
   }
 
@@ -348,7 +393,6 @@
       if (titleNorm.includes(termNorm)) score += 30;
       if (keyNorm.includes(termNorm)) score += 20;
       if (descNorm.includes(termNorm)) score += 10;
-      if (item.path === "materias/pl-012-2026") score += 5;
       return score;
     }
 
@@ -688,43 +732,210 @@
   /* 8. Agenda Legislativa */
   function initAgenda() {
     const items = selectAll(".agenda-item");
-    if (!items.length) return;
+    const layoutEl = document.getElementById("agenda-layout");
+    if (!items.length && !layoutEl) return;
+
     const filterBtns = selectAll(".agenda-filter-btn");
     const countEl = document.getElementById("agenda-count");
     const emptyEl = document.getElementById("agenda-empty");
-    const calDayBtns = selectAll("[data-cal-day]");
+    const emptyTextEl = document.getElementById("agenda-empty-text");
+    const backToMarchBtn = document.getElementById("btn-voltar-marco");
     const clearDayBtn = document.getElementById("btn-limpar-dia-agenda");
     const viewListBtn = document.getElementById("view-list-btn");
     const viewCalBtn = document.getElementById("view-cal-btn");
     const monthPrev = document.getElementById("month-prev-btn");
     const monthNext = document.getElementById("month-next-btn");
     const monthLabel = document.getElementById("current-month-label");
-    const calNote = document.getElementById("agenda-cal-note");
+    const subtitleEl = document.getElementById("agenda-subtitle");
+    const calTitleEl = document.getElementById("agenda-cal-title");
+    const calGridEl = document.getElementById("agenda-cal-grid");
+    const calLegendEl = document.getElementById("agenda-cal-legend");
+    const eventsHeadingEl = document.getElementById("agenda-events-heading");
+    const calColEl = document.getElementById("agenda-calendario-col");
+    const eventsColEl = document.getElementById("agenda-eventos-col");
 
+    const MONTHS = [
+      {
+        year: 2026,
+        month: 3,
+        label: "Março de 2026",
+        shortTitle: "Março 2026",
+        subtitle: "Sessões plenárias, audiências públicas e reuniões de comissão previstas para março de 2026.",
+        note: "Exibindo programação legislativa de março de 2026.",
+        highlights: [
+          "Dia 18: 12ª Sessão Ordinária agendada.",
+          "Dias 20 e 23: audiência pública (remarcada de 25/03) e comissão.",
+        ],
+        marked: {
+          4: { cls: "bg-surface-container text-on-surface", title: "04/03: 10ª Sessão Ordinária" },
+          11: { cls: "bg-surface-container text-on-surface", title: "11/03: 11ª Sessão Ordinária" },
+          18: { cls: "bg-primary text-on-primary font-semibold", title: "18/03: 12ª Sessão Ordinária" },
+          20: { cls: "bg-secondary-container text-on-secondary-container font-medium", title: "20/03: Audiência pública" },
+          23: { cls: "bg-secondary-container text-on-secondary-container font-medium", title: "23/03: Reunião de comissão" },
+        },
+        struck: {
+          25: "25/03: Remarcada para 20/03",
+        },
+      },
+      {
+        year: 2026,
+        month: 4,
+        label: "Abril de 2026",
+        shortTitle: "Abril 2026",
+        subtitle: "Programação legislativa de abril de 2026 (aguardando convocação e publicação das pautas).",
+        note: "Nenhum compromisso publicado para abril de 2026 até o momento.",
+        highlights: [
+          "As sessões ordinárias, audiências e reuniões de abril serão exibidas aqui após publicação oficial.",
+        ],
+        marked: {},
+        struck: {},
+      },
+    ];
+
+    let activeMonthIdx = 0;
     let activeCat = "todos";
-    let activeDay = "";
+    let activeDate = null;
+    let calDayBtns = selectAll("[data-cal-day]");
+
+    function formatDateBR(d, m, y) {
+      return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
+    }
 
     function apply() {
+      const cur = MONTHS[activeMonthIdx];
+      let monthTotal = 0;
       let visible = 0;
+
       items.forEach(it => {
+        const itYear = Number(it.dataset.year || 2026);
+        const itMonth = Number(it.dataset.month || 3);
+        const inMonth = itYear === cur.year && itMonth === cur.month;
+        if (inMonth) monthTotal += 1;
         const okCat = activeCat === "todos" || it.dataset.cat === activeCat;
-        const okDay = !activeDay || it.dataset.day === activeDay;
-        const ok = okCat && okDay;
+        const okDay =
+          !activeDate ||
+          (activeDate.year === cur.year &&
+            activeDate.month === cur.month &&
+            Number(it.dataset.day) === activeDate.day);
+        const ok = inMonth && okCat && okDay;
         it.hidden = !ok;
         if (ok) visible += 1;
       });
+
       if (countEl) {
-        countEl.textContent = activeDay
-          ? `${visible} evento(s) no dia ${activeDay}/03/2026`
-          : `${visible} evento(s) agendado(s)`;
+        if (activeDate && activeDate.year === cur.year && activeDate.month === cur.month) {
+          countEl.textContent = `${visible} evento(s) em ${formatDateBR(activeDate.day, cur.month, cur.year)}`;
+        } else {
+          countEl.textContent = `${visible} evento(s) em ${cur.label.toLowerCase()}`;
+        }
       }
-      if (emptyEl) emptyEl.hidden = visible > 0;
-      if (clearDayBtn) clearDayBtn.hidden = !activeDay;
+
+      if (emptyEl) {
+        emptyEl.hidden = visible > 0;
+        if (emptyTextEl) {
+          if (monthTotal === 0) {
+            emptyTextEl.textContent = `Não há eventos publicados para ${cur.label.toLowerCase()} até o momento.`;
+          } else if (activeDate && (activeDate.day === 4 || activeDate.day === 11) && cur.month === 3) {
+            emptyTextEl.textContent = `O compromisso de ${formatDateBR(activeDate.day, cur.month, cur.year)} já foi realizado. Consulte a lista de Sessões anteriores realizadas abaixo.`;
+          } else {
+            emptyTextEl.textContent = "Nenhum compromisso encontrado para o filtro selecionado.";
+          }
+        }
+        if (backToMarchBtn) backToMarchBtn.hidden = !(monthTotal === 0 && activeMonthIdx !== 0);
+      }
+
+      if (clearDayBtn) {
+        clearDayBtn.hidden = !(activeDate && activeDate.year === cur.year && activeDate.month === cur.month);
+      }
+
       calDayBtns.forEach(b => {
-        b.classList?.toggle("ring-2", b.dataset.calDay === activeDay);
-        b.classList?.toggle("ring-primary", b.dataset.calDay === activeDay);
+        const selected =
+          Boolean(activeDate) &&
+          Number(b.dataset.calYear || cur.year) === activeDate.year &&
+          Number(b.dataset.calMonth || cur.month) === activeDate.month &&
+          Number(b.dataset.calDay) === activeDate.day;
+        b.setAttribute("aria-pressed", selected ? "true" : "false");
+        b.classList?.toggle("ring-2", selected);
+        b.classList?.toggle("ring-primary", selected);
       });
     }
+
+    function bindDayButton(btn) {
+      btn.addEventListener("click", () => {
+        const cur = MONTHS[activeMonthIdx];
+        const y = Number(btn.dataset.calYear || cur.year);
+        const m = Number(btn.dataset.calMonth || cur.month);
+        const d = Number(btn.dataset.calDay);
+        const isSame = activeDate && activeDate.year === y && activeDate.month === m && activeDate.day === d;
+        activeDate = isSame ? null : { year: y, month: m, day: d };
+        apply();
+      });
+    }
+
+    function renderCalendar(cur) {
+      if (calGridEl) {
+        const firstWeekday = new Date(cur.year, cur.month - 1, 1).getDay();
+        const totalDays = new Date(cur.year, cur.month, 0).getDate();
+        const cells = [];
+
+        for (let i = 0; i < firstWeekday; i += 1) {
+          const blank = node("span", "", "h-9");
+          blank.setAttribute("aria-hidden", "true");
+          cells.push(blank);
+        }
+
+        for (let d = 1; d <= totalDays; d += 1) {
+          const mark = cur.marked[d];
+          if (mark) {
+            const btn = node("button", String(d), `h-9 flex items-center justify-center rounded-sm ${mark.cls}`);
+            btn.type = "button";
+            btn.dataset.calYear = String(cur.year);
+            btn.dataset.calMonth = String(cur.month);
+            btn.dataset.calDay = String(d);
+            btn.title = mark.title;
+            btn.setAttribute("aria-pressed", "false");
+            bindDayButton(btn);
+            cells.push(btn);
+          } else if (cur.struck[d]) {
+            const struck = node("span", String(d), "h-9 flex items-center justify-center text-on-surface-variant line-through");
+            struck.title = cur.struck[d];
+            cells.push(struck);
+          } else {
+            cells.push(node("span", String(d), "h-9 flex items-center justify-center text-on-surface"));
+          }
+        }
+
+        calGridEl.replaceChildren(...cells);
+        calDayBtns = cells.filter(el => el.dataset?.calDay);
+      }
+
+      if (calLegendEl) {
+        const noteP = node("p", cur.note);
+        noteP.id = "agenda-cal-note";
+        const extra = cur.highlights.map(text => node("p", text));
+        calLegendEl.replaceChildren(noteP, ...extra);
+      } else {
+        const calNote = document.getElementById("agenda-cal-note");
+        if (calNote) calNote.textContent = cur.note;
+      }
+    }
+
+    function renderMonth() {
+      const cur = MONTHS[activeMonthIdx];
+      if (activeDate && (activeDate.year !== cur.year || activeDate.month !== cur.month)) {
+        activeDate = null;
+      }
+      if (monthLabel) monthLabel.textContent = cur.label;
+      if (subtitleEl) subtitleEl.textContent = cur.subtitle;
+      if (calTitleEl) calTitleEl.textContent = `Calendário — ${cur.shortTitle}`;
+      if (eventsHeadingEl) eventsHeadingEl.textContent = `Próximos eventos — ${cur.label}`;
+      if (monthPrev) monthPrev.disabled = activeMonthIdx === 0;
+      if (monthNext) monthNext.disabled = activeMonthIdx === MONTHS.length - 1;
+      renderCalendar(cur);
+      apply();
+    }
+
+    calDayBtns.forEach(bindDayButton);
 
     filterBtns.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -734,50 +945,64 @@
       });
     });
 
-    calDayBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const d = btn.dataset.calDay || "";
-        activeDay = activeDay === d ? "" : d;
-        apply();
-      });
-    });
-
     clearDayBtn?.addEventListener("click", () => {
-      activeDay = "";
+      activeDate = null;
       apply();
     });
 
+    backToMarchBtn?.addEventListener("click", () => {
+      activeMonthIdx = 0;
+      activeDate = null;
+      renderMonth();
+    });
+
+    function syncViewBtn(btn, active) {
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.classList?.toggle("bg-primary", active);
+      btn.classList?.toggle("text-on-primary", active);
+      btn.classList?.toggle("hover:bg-primary-container", active);
+      btn.classList?.toggle("bg-transparent", !active);
+      btn.classList?.toggle("text-on-surface-variant", !active);
+      btn.classList?.toggle("hover:bg-surface-container", !active);
+      btn.classList?.toggle("hover:text-on-surface", !active);
+    }
+
     function setViewMode(mode) {
       const isCal = mode === "cal";
-      viewListBtn?.setAttribute("aria-pressed", isCal ? "false" : "true");
-      viewCalBtn?.setAttribute("aria-pressed", isCal ? "true" : "false");
-      viewListBtn?.classList?.toggle("bg-primary", !isCal);
-      viewListBtn?.classList?.toggle("text-on-primary", !isCal);
-      viewCalBtn?.classList?.toggle("bg-primary", isCal);
-      viewCalBtn?.classList?.toggle("text-on-primary", isCal);
-      const sidebar = document.getElementById("agenda-calendario-col");
-      if (sidebar) {
-        sidebar.classList?.toggle("lg:col-span-12", isCal);
-        sidebar.classList?.toggle("lg:col-span-4", !isCal);
+      syncViewBtn(viewListBtn, !isCal);
+      syncViewBtn(viewCalBtn, isCal);
+      if (layoutEl) layoutEl.dataset.view = isCal ? "cal" : "list";
+      if (calColEl) {
+        calColEl.classList?.toggle("order-1", isCal);
+        calColEl.classList?.toggle("order-2", !isCal);
+        calColEl.classList?.toggle("lg:order-1", true);
+        calColEl.classList?.toggle("lg:col-span-8", isCal);
+        calColEl.classList?.toggle("lg:col-span-4", !isCal);
+      }
+      if (eventsColEl) {
+        eventsColEl.classList?.toggle("order-2", isCal);
+        eventsColEl.classList?.toggle("order-1", !isCal);
+        eventsColEl.classList?.toggle("lg:order-2", true);
+        eventsColEl.classList?.toggle("lg:col-span-12", isCal);
+        eventsColEl.classList?.toggle("lg:col-span-8", !isCal);
       }
     }
+
     viewListBtn?.addEventListener("click", () => setViewMode("list"));
     viewCalBtn?.addEventListener("click", () => setViewMode("cal"));
 
-    let monthIdx = 0;
-    const months = ["Março de 2026", "Abril de 2026 (prévia)"];
-    const updateMonth = delta => {
-      monthIdx = (monthIdx + delta + months.length) % months.length;
-      if (monthLabel) monthLabel.textContent = months[monthIdx];
-      if (calNote) {
-        calNote.textContent =
-          monthIdx === 0
-            ? "Exibindo programação legislativa de março de 2026."
-            : "Abril de 2026: pautas serão publicadas conforme convocação da Mesa Diretora.";
-      }
-    };
+    function updateMonth(delta) {
+      const nextIdx = Math.max(0, Math.min(MONTHS.length - 1, activeMonthIdx + delta));
+      if (nextIdx === activeMonthIdx) return;
+      activeMonthIdx = nextIdx;
+      renderMonth();
+    }
     monthPrev?.addEventListener("click", () => updateMonth(-1));
     monthNext?.addEventListener("click", () => updateMonth(1));
+
+    setViewMode("list");
+    renderMonth();
   }
 
   /* 9. Controles de transmissão / arquivo e acordeão da pauta */
@@ -868,7 +1093,20 @@
       if (okFeedback) okFeedback.hidden = true;
     });
 
-    retryBtn?.addEventListener("click", () => {
+    retryBtn?.addEventListener("click", async () => {
+      const pdfUrl = retryBtn.dataset.pdfUrl;
+      if (typeof fetch === "function" && /^https?:/.test(location.protocol || "") && pdfUrl) {
+        retryBtn.disabled = true;
+        try {
+          const res = await fetch(pdfUrl, { method: "HEAD" });
+          if (!res.ok) throw new Error("PDF indisponível");
+        } catch {
+          notify("Não foi possível confirmar o arquivo PDF neste momento.");
+          retryBtn.disabled = false;
+          return;
+        }
+        retryBtn.disabled = false;
+      }
       if (errBox) errBox.hidden = true;
       if (okFeedback) okFeedback.hidden = false;
       notify("Documento verificado com sucesso.");

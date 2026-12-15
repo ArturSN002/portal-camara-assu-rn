@@ -101,6 +101,23 @@ for doc in (ROOT / "assets" / "docs").rglob("*.pdf"):
     if not doc.read_bytes().startswith(b"%PDF-"):
         errors.append(f"{doc.name}: invalid PDF header")
 
+home_html = (ROOT / "index.html").read_text(encoding="utf-8")
+if "'display-lg': ['2.5rem'" not in home_html:
+    errors.append("index.html: typography scale must use rem units for A+/A++ scaling (V03)")
+if 'data-header-brand class="flex items-center gap-3 shrink-0' in home_html:
+    errors.append("index.html: brand link must allow shrinking on mobile viewports (V01)")
+if 'placeholder="Projeto de lei, assunto ou nome"' in home_html:
+    errors.append("index.html: home search placeholder too long for 320 px (V08)")
+
+acc_html = (ROOT / "acessibilidade" / "index.html").read_text(encoding="utf-8")
+if "data-inline-status" not in acc_html:
+    errors.append("acessibilidade/index.html: missing inline accessibility status region (V07)")
+
+agenda_html = (ROOT / "agenda" / "index.html").read_text(encoding="utf-8")
+for marker in ('id="agenda-layout"', 'id="agenda-eventos-col"', 'id="agenda-cal-grid"', 'data-year="2026"'):
+    if marker not in agenda_html:
+        errors.append(f"agenda/index.html: missing regression marker {marker} (V04-V06)")
+
 if errors:
     raise SystemExit("\n".join(errors))
 

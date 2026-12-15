@@ -84,19 +84,19 @@ globalThis.tailwind.config = {
         'mono': ['"Source Code Pro"', 'monospace'],
       },
       fontSize: {
-        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
-        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'display-lg': ['2.5rem', { lineHeight: '3rem', letterSpacing: '-0.03125rem', fontWeight: '700' }],
+        'display-lg-mobile': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '-0.015625rem', fontWeight: '700' }],
+        'headline-lg': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '-0.015625rem', fontWeight: '700' }],
+        'headline-md': ['1.375rem', { lineHeight: '1.75rem', letterSpacing: '-0.009375rem', fontWeight: '600' }],
+        'headline-sm': ['1.125rem', { lineHeight: '1.5rem', letterSpacing: '0', fontWeight: '600' }],
+        'title-md': ['1rem', { lineHeight: '1.375rem', letterSpacing: '0', fontWeight: '600' }],
+        'body-lg': ['1rem', { lineHeight: '1.5rem', letterSpacing: '0', fontWeight: '400' }],
+        'body-md': ['0.875rem', { lineHeight: '1.375rem', letterSpacing: '0', fontWeight: '400' }],
+        'body-sm': ['0.8125rem', { lineHeight: '1.125rem', letterSpacing: '0', fontWeight: '400' }],
+        'label-lg': ['0.875rem', { lineHeight: '1.25rem', letterSpacing: '0.00625rem', fontWeight: '600' }],
+        'label-md': ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.0125rem', fontWeight: '600' }],
+        'label-sm': ['0.6875rem', { lineHeight: '0.875rem', letterSpacing: '0.01875rem', fontWeight: '500' }],
+        'mono-md': ['0.8125rem', { lineHeight: '1.125rem', letterSpacing: '0', fontWeight: '500' }],
       },
     },
   },
@@ -151,19 +151,20 @@ def breadcrumb(path, parent, current_label=None):
     return f'<nav aria-label="Trilha de navegação" class="flex flex-wrap items-center gap-2 font-body text-body-sm text-on-surface-variant">{sep.join(parts)}</nav>'
 
 
-def page_header_band(path, parent, title, subtitle="", badge_text="Protótipo · Dados de exemplo", action_html="", back_html=""):
+def page_header_band(path, parent, title, subtitle="", badge_text="Protótipo · Dados de exemplo", action_html="", back_html="", subtitle_id=""):
     crumb = breadcrumb(path, parent, title)
     top_left = f'<div class="flex flex-wrap items-center gap-4">{back_html}<span class="text-outline-variant" aria-hidden="true">|</span>{crumb}</div>' if back_html else crumb
-    sub_html = f'<p class="font-body text-body-md text-on-surface-variant max-w-2xl">{escape(subtitle)}</p>' if subtitle else ""
+    sub_id_attr = f' id="{subtitle_id}"' if subtitle_id else ""
+    sub_html = f'<p{sub_id_attr} class="font-body text-body-md text-on-surface-variant max-w-2xl">{escape(subtitle)}</p>' if subtitle else ""
     return f'''<section class="bg-surface py-8 border-b border-outline-variant">
   <div class="portal-container px-4 sm:px-6 lg:px-8 flex flex-col gap-5">
     <div class="flex flex-wrap items-center justify-between gap-4">
       {top_left}
-      <span class="px-2.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface-variant">{escape(badge_text)}</span>
+      <span class="px-2.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface-variant break-words max-w-full">{escape(badge_text)}</span>
     </div>
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-      <div class="flex flex-col gap-2">
-        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface">{escape(title)}</h1>
+      <div class="flex flex-col gap-2 min-w-0">
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface break-words">{escape(title)}</h1>
         {sub_html}
       </div>
       {action_html}
@@ -206,16 +207,16 @@ def public_header(current=""):
 </div>
 
 <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
-  <div class="portal-container px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
-    <a href="{url()}" class="flex items-center gap-3 shrink-0 rounded-md min-w-0">
-      <img src="@@BASE@@assets/img/brasao-assu.png" alt="Brasão Oficial de Assú/RN" class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0">
+  <div data-header-row class="portal-header-row portal-container px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
+    <a href="{url()}" data-header-brand class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink lg:shrink-0 rounded-md">
+      <img src="@@BASE@@assets/img/brasao-assu.png" alt="Brasão Oficial de Assú/RN" class="w-9 h-9 sm:w-11 sm:h-11 object-contain shrink-0">
       <div class="flex flex-col min-w-0">
-        <span class="font-headline text-title-md sm:text-headline-sm text-on-surface leading-tight truncate">{escape(data.BRAND_TITLE)}</span>
-        <span class="font-body text-body-sm text-on-surface-variant truncate">{escape(data.BRAND_SUB)}</span>
+        <span class="font-headline text-title-md sm:text-headline-sm text-on-surface leading-tight break-words">{escape(data.BRAND_TITLE)}</span>
+        <span class="font-body text-body-sm text-on-surface-variant leading-tight break-words">{escape(data.BRAND_SUB)}</span>
       </div>
     </a>
 
-    <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-4 xl:gap-5">
+    <nav aria-label="Menu principal" class="portal-desktop-nav hidden lg:flex items-center gap-3 xl:gap-5 shrink-0">
       <div class="relative" data-dropdown-wrapper>
         <button type="button" id="btn-nav-camara" data-dropdown-btn aria-expanded="false" aria-controls="menu-nav-camara" aria-haspopup="true" class="{link_cls(camara_active)} gap-1">
           <span>A Câmara</span>
@@ -253,8 +254,8 @@ def public_header(current=""):
       <a href="{url('transparencia')}" {"aria-current=\"page\" " if current in ("transparencia", "editais") else ""}class="{link_cls(current in ('transparencia', 'editais'))}">Transparência</a>
     </nav>
 
-    <div class="flex lg:hidden items-center gap-2 shrink-0">
-      <button type="button" id="btn-mobile-menu" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Abrir menu" class="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">
+    <div class="portal-mobile-trigger flex lg:hidden items-center gap-2 shrink-0">
+      <button type="button" id="btn-mobile-menu" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Abrir menu" class="min-h-[44px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md shrink-0 whitespace-nowrap">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
         <span>Menu</span>
       </button>
@@ -281,6 +282,10 @@ def public_header(current=""):
         <a href="{url('a-camara')}" class="min-h-[44px] flex items-center px-3 rounded-sm hover:bg-surface-container-lowest text-body-md text-on-surface">Conheça a Câmara</a>
         <a href="{url('mesa-diretora')}" class="min-h-[44px] flex items-center px-3 rounded-sm hover:bg-surface-container-lowest text-body-md text-on-surface">Mesa Diretora</a>
         <a href="{url('comissoes')}" class="min-h-[44px] flex items-center px-3 rounded-sm hover:bg-surface-container-lowest text-body-md text-on-surface">Comissões</a>
+        <a href="{data.LINKS['oficial']}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] flex items-center justify-between px-3 rounded-sm hover:bg-surface-container-lowest text-body-md text-primary">
+          <span>Portal oficial acu.rn.leg.br</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </a>
       </div>
     </div>
 
@@ -346,10 +351,10 @@ def public_footer():
       <p class="font-body text-body-sm portal-footer-muted mb-2">
         {escape(data.ADDRESS)}
       </p>
-      <p class="font-mono text-mono-md portal-footer-muted mb-1">
+      <p class="font-mono text-mono-md portal-footer-muted mb-1 break-words">
         Telefone: {escape(data.PHONE)} · Fax: {escape(data.FAX)}
       </p>
-      <p class="font-body text-body-sm portal-footer-muted">
+      <p class="font-body text-body-sm portal-footer-muted break-words">
         E-mail: {escape(data.EMAIL)} · {escape(data.HOURS)}
       </p>
     </div>
@@ -479,11 +484,14 @@ def build_home():
             <option value="noticias">Notícias</option>
           </select>
         </div>
-        <div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-md px-3 sm:px-4 py-1.5 focus-within:border-primary">
-          <span class="material-symbols-outlined text-[22px] text-on-surface-variant mr-2 sm:mr-3 shrink-0" aria-hidden="true">search</span>
-          <input type="search" name="q" aria-label="Buscar na Câmara Municipal de Assú" placeholder="Projeto de lei, assunto ou nome" class="w-full min-h-[44px] border-0 bg-transparent text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-0 py-1.5">
-          <button type="submit" class="min-h-[44px] px-4 sm:px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg shrink-0">Buscar</button>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded-md p-2 sm:px-4 sm:py-1.5 focus-within:border-primary">
+          <div class="flex items-center flex-1 min-w-0 px-1.5 sm:px-0">
+            <span class="material-symbols-outlined text-[22px] text-on-surface-variant mr-2 sm:mr-3 shrink-0" aria-hidden="true">search</span>
+            <input type="search" name="q" aria-label="Buscar na Câmara Municipal de Assú" aria-describedby="home-search-hint" placeholder="Ex.: projeto de lei" class="w-full min-w-0 flex-1 min-h-[44px] border-0 bg-transparent text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-0 py-1.5 px-0">
+          </div>
+          <button type="submit" class="w-full sm:w-auto min-h-[44px] px-4 sm:px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg shrink-0">Buscar</button>
         </div>
+        <p id="home-search-hint" class="font-body text-body-sm text-on-surface-variant text-left sm:text-center">Pesquise por projeto de lei, assunto, sessão ou nome de vereador.</p>
       </form>
     </div>
 
@@ -513,7 +521,7 @@ def build_home():
             </div>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-4 shrink-0">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
           <a href="{url('sessoes/12-2026')}" class="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg whitespace-nowrap">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">list_alt</span>
             <span>Ver pauta</span>
@@ -541,7 +549,7 @@ def build_home():
         <h2 class="font-headline text-headline-lg text-on-surface">Notícias da Câmara</h2>
         <p class="font-body text-body-lg text-on-surface-variant mt-1">Acompanhe as pautas em plenário, reuniões de comissão e avisos oficiais.</p>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
         <button type="button" id="news-prev-btn" aria-label="Notícias anteriores" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
         </button>
@@ -686,9 +694,9 @@ def build_busca():
   <div class="portal-container px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
     <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 flex flex-col gap-4">
       <form data-search-form role="search" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-        <div class="flex-1 flex items-center bg-surface-container-lowest border border-outline-variant rounded-md px-4 py-1 focus-within:border-primary">
+        <div class="flex-1 min-w-0 flex items-center bg-surface-container-lowest border border-outline-variant rounded-md px-4 py-1 focus-within:border-primary">
           <span class="material-symbols-outlined text-[22px] text-on-surface-variant mr-3 shrink-0" aria-hidden="true">search</span>
-          <input data-search-input type="search" aria-label="Buscar na Câmara Municipal de Assú" placeholder="Projeto de lei, assunto ou nome" class="w-full min-h-[44px] border-0 bg-transparent text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-0 py-1">
+          <input data-search-input type="search" aria-label="Buscar na Câmara Municipal de Assú" placeholder="Ex.: projeto de lei" class="w-full min-w-0 flex-1 min-h-[44px] border-0 bg-transparent text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-0 py-1 px-0">
         </div>
         <button type="submit" class="min-h-[44px] px-6 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg shrink-0">Buscar</button>
       </form>
@@ -1016,7 +1024,7 @@ def build_vereadores():
           <span class="font-body text-body-sm text-on-surface-variant">Filtros ativos:</span>
           <div id="vereadores-chips" class="flex flex-wrap items-center gap-2"></div>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
           <span id="vereadores-count" class="font-mono text-mono-md text-on-surface-variant tabular-nums">Exibindo 15 de 15 parlamentares</span>
           <button type="button" id="btn-limpar-vereadores" class="min-h-[44px] px-3 py-1.5 rounded-sm border border-outline-variant bg-surface-container-low font-label text-label-md text-on-surface">Limpar</button>
         </div>
@@ -1320,19 +1328,20 @@ def build_agenda():
     header = page_header_band(
         "agenda", "", "Agenda legislativa",
         "Sessões plenárias, audiências públicas e reuniões de comissão previstas para março de 2026.",
-        action_html=f'''<div class="flex flex-wrap items-center gap-3 shrink-0">
+        subtitle_id="agenda-subtitle",
+        action_html=f'''<div class="flex flex-wrap items-center gap-3">
   <div class="inline-flex items-center bg-surface-container-lowest border border-outline-variant rounded-md p-1 gap-1" role="group" aria-label="Seletor de mês">
-    <button type="button" id="month-prev-btn" aria-label="Mês anterior" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm text-on-surface hover:bg-surface-container">
+    <button type="button" id="month-prev-btn" aria-label="Mês anterior" disabled class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm text-on-surface hover:bg-surface-container">
       <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
     </button>
-    <span id="current-month-label" class="px-3 font-headline text-headline-sm text-on-surface whitespace-nowrap">Março de 2026</span>
+    <span id="current-month-label" class="px-2 sm:px-3 font-headline text-headline-sm text-on-surface whitespace-nowrap">Março de 2026</span>
     <button type="button" id="month-next-btn" aria-label="Próximo mês" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm text-on-surface hover:bg-surface-container">
       <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
     </button>
   </div>
   <div class="inline-flex items-center bg-surface-container-lowest border border-outline-variant rounded-md p-1 gap-1" role="group" aria-label="Modo de visualização">
-    <button type="button" id="view-list-btn" aria-pressed="true" class="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md">Lista</button>
-    <button type="button" id="view-cal-btn" aria-pressed="false" class="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-md">Calendário</button>
+    <button type="button" id="view-list-btn" aria-pressed="true" class="agenda-view-btn min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-md">Lista</button>
+    <button type="button" id="view-cal-btn" aria-pressed="false" class="agenda-view-btn min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md">Calendário</button>
   </div>
 </div>''',
     )
@@ -1349,7 +1358,7 @@ def build_agenda():
     for d in range(1, 32):
         if d in marked:
             cls, title = marked[d]
-            cal_cells.append(f'<button type="button" data-cal-day="{d}" class="h-9 flex items-center justify-center rounded-sm {cls}" title="{title}">{d}</button>')
+            cal_cells.append(f'<button type="button" data-cal-year="2026" data-cal-month="3" data-cal-day="{d}" aria-pressed="false" class="h-9 flex items-center justify-center rounded-sm {cls}" title="{title}">{d}</button>')
         elif d == 25:
             cal_cells.append('<span class="h-9 flex items-center justify-center text-on-surface-variant line-through" title="25/03: Remarcada para 20/03">25</span>')
         else:
@@ -1359,54 +1368,47 @@ def build_agenda():
 <section class="bg-surface-container-low py-8">
   <div class="portal-container px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
     <div role="tablist" aria-label="Filtrar compromissos legislativos" class="flex flex-wrap items-center gap-2">
-      <button type="button" role="tab" aria-selected="true" data-cat="todos" class="agenda-filter-btn min-h-[44px] px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Todos</button>
+      <button type="button" role="tab" aria-selected="true" data-cat="todos" class="agenda-filter-btn min-h-[44px] px-4 py-2 rounded-full bg-primary text-on-primary hover:bg-primary-container font-label text-label-md">Todos</button>
       <button type="button" role="tab" aria-selected="false" data-cat="sessoes" class="agenda-filter-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Sessões</button>
       <button type="button" role="tab" aria-selected="false" data-cat="audiencias" class="agenda-filter-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Audiências públicas</button>
       <button type="button" role="tab" aria-selected="false" data-cat="comissoes" class="agenda-filter-btn min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Reuniões de comissão</button>
       <button type="button" id="btn-limpar-dia-agenda" hidden class="min-h-[44px] px-4 py-2 rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary">Mostrar todo o mês</button>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <aside id="agenda-calendario-col" class="lg:col-span-4 flex flex-col gap-6 order-2 lg:order-1">
-        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+    <div id="agenda-layout" data-view="list" class="agenda-layout grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <aside id="agenda-calendario-col" class="agenda-cal-col lg:col-span-4 flex flex-col gap-6 order-2 lg:order-1">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-6 flex flex-col gap-4">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="font-headline text-headline-sm text-on-surface">Calendário — Março 2026</h2>
+            <h2 id="agenda-cal-title" class="font-headline text-headline-sm text-on-surface">Calendário — Março 2026</h2>
             <span class="font-mono text-mono-md text-on-surface-variant">Dom–Sáb</span>
           </div>
-          <div class="grid grid-cols-7 gap-1 text-center font-label text-label-sm text-on-surface-variant pb-1 border-b border-outline-variant">
+          <div class="grid grid-cols-7 gap-0.5 sm:gap-1 text-center font-label text-label-sm text-on-surface-variant pb-1 border-b border-outline-variant">
             <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
           </div>
-          <div class="grid grid-cols-7 gap-1 text-center font-mono text-mono-md tabular-nums">
+          <div id="agenda-cal-grid" class="grid grid-cols-7 gap-0.5 sm:gap-1 text-center font-mono text-mono-md tabular-nums">
             {"".join(cal_cells)}
           </div>
-          <div class="pt-3 border-t border-outline-variant flex flex-col gap-1.5 font-body text-body-sm text-on-surface-variant">
+          <div id="agenda-cal-legend" class="pt-3 border-t border-outline-variant flex flex-col gap-1.5 font-body text-body-sm text-on-surface-variant">
             <p id="agenda-cal-note">Exibindo programação legislativa de março de 2026.</p>
             <p><strong>Dia 18:</strong> 12ª Sessão Ordinária agendada.</p>
             <p><strong>Dias 20 e 23:</strong> audiência pública (remarcada de 25/03) e comissão.</p>
           </div>
         </div>
-
-        <div id="agenda-presidencia" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
-          <span class="font-label text-label-md text-on-surface-variant uppercase">Acesso separado</span>
-          <h2 class="font-headline text-headline-sm text-on-surface">Agenda da Presidência</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">Consulte os compromissos oficiais da Presidência da Casa diretamente no portal institucional.</p>
-          {ext_link("Abrir Agenda da Presidência (acu.rn.leg.br)", "https://www.acu.rn.leg.br/agenda-presidente", "min-h-[44px] inline-flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-lg text-primary hover:bg-surface-container")}
-          {ext_link("Calendário Legislativo 2026 (PDF oficial)", data.LINKS["cal_pdf"], "min-h-[44px] inline-flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container")}
-        </div>
       </aside>
 
-      <div class="lg:col-span-8 flex flex-col gap-6 order-1 lg:order-2">
+      <div id="agenda-eventos-col" class="agenda-events-col lg:col-span-8 flex flex-col gap-6 order-1 lg:order-2">
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <h2 class="font-headline text-headline-lg text-on-surface">Próximos eventos</h2>
-          <span id="agenda-count" class="font-mono text-mono-md text-on-surface-variant tabular-nums">3 evento(s) agendado(s)</span>
+          <h2 id="agenda-events-heading" class="font-headline text-headline-lg text-on-surface">Próximos eventos — Março de 2026</h2>
+          <span id="agenda-count" class="font-mono text-mono-md text-on-surface-variant tabular-nums">3 evento(s) em março de 2026</span>
         </div>
 
         <div id="agenda-empty" hidden class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 font-body text-body-md text-on-surface-variant">
-          Nenhum compromisso encontrado para o filtro selecionado.
+          <p id="agenda-empty-text">Nenhum compromisso encontrado para o filtro selecionado.</p>
+          <button type="button" id="btn-voltar-marco" hidden class="mt-3 min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-md">Voltar para março de 2026</button>
         </div>
 
         <div class="flex flex-col gap-4">
-          <article class="agenda-item bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-cat="sessoes" data-day="18">
+          <article class="agenda-item bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-year="2026" data-month="3" data-cat="sessoes" data-day="18">
             <div class="flex items-start gap-4">
               <div class="w-16 h-16 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center shrink-0">
                 <span class="font-headline text-headline-md text-on-surface font-mono tabular-nums leading-none">18</span>
@@ -1424,7 +1426,7 @@ def build_agenda():
             <a href="{url('sessoes/12-2026')}" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg shrink-0">Ver pauta</a>
           </article>
 
-          <article class="agenda-item bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-3" data-cat="audiencias" data-day="20">
+          <article class="agenda-item bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-3" data-year="2026" data-month="3" data-cat="audiencias" data-day="20">
             <div class="flex items-start gap-4">
               <div class="w-16 h-16 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center shrink-0">
                 <span class="font-headline text-headline-md text-on-surface font-mono tabular-nums leading-none">20</span>
@@ -1445,7 +1447,7 @@ def build_agenda():
             </div>
           </article>
 
-          <article class="agenda-item bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex items-start gap-4" data-cat="comissoes" data-day="23">
+          <article class="agenda-item bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex items-start gap-4" data-year="2026" data-month="3" data-cat="comissoes" data-day="23">
             <div class="w-16 h-16 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center shrink-0">
               <span class="font-headline text-headline-md text-on-surface font-mono tabular-nums leading-none">23</span>
               <span class="font-label text-label-md text-on-surface-variant uppercase mt-0.5">Mar</span>
@@ -1462,8 +1464,8 @@ def build_agenda():
         </div>
 
         <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="font-headline text-headline-sm text-on-surface">Sessões anteriores</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-headline text-headline-sm text-on-surface">Sessões anteriores realizadas</h2>
             <a href="{url('sessoes')}" class="font-label text-label-md text-primary hover:underline">Todas as sessões →</a>
           </div>
           <div class="divide-y divide-outline-variant">
@@ -1478,6 +1480,14 @@ def build_agenda():
           </div>
         </div>
       </div>
+
+      <aside id="agenda-presidencia" class="agenda-presidencia-col lg:col-span-4 order-3 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+        <span class="font-label text-label-md text-on-surface-variant uppercase">Acesso separado</span>
+        <h2 class="font-headline text-headline-sm text-on-surface">Agenda da Presidência</h2>
+        <p class="font-body text-body-sm text-on-surface-variant">Consulte os compromissos oficiais da Presidência da Casa diretamente no portal institucional.</p>
+        {ext_link("Abrir Agenda da Presidência (acu.rn.leg.br)", "https://www.acu.rn.leg.br/agenda-presidente", "min-h-[44px] inline-flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-lg text-primary hover:bg-surface-container")}
+        {ext_link("Calendário Legislativo 2026 (PDF oficial)", data.LINKS["cal_pdf"], "min-h-[44px] inline-flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container")}
+      </aside>
     </div>
   </div>
 </section>'''
@@ -1831,7 +1841,7 @@ def build_materias_e_legislacao():
     h_mat = page_header_band(
         "materias", "", "Central de consulta legislativa",
         "Matérias legislativas reúne propostas em análise ou deliberação; Legislação reúne normas municipais já publicadas.",
-        action_html=f'''<div role="tablist" aria-label="Tipo de acervo" class="flex items-center gap-3">
+        action_html=f'''<div role="tablist" aria-label="Tipo de acervo" class="flex flex-wrap items-center gap-3">
   <a href="{url('materias')}" role="tab" aria-selected="true" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-lg">Matérias legislativas</a>
   <a href="{url('legislacao')}" role="tab" aria-selected="false" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg">Legislação</a>
 </div>''',
@@ -1979,7 +1989,7 @@ def build_materias_e_legislacao():
     </div>
   </div>
   <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-    <button type="button" data-retry-pdf class="min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md">Tentar novamente</button>
+    <button type="button" data-retry-pdf data-pdf-url="@@BASE@@{m['pdf']}" class="min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md">Tentar novamente</button>
     <a href="{url('atendimento')}" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">Pedir uma cópia</a>
   </div>
 </div>
@@ -2074,7 +2084,7 @@ def build_materias_e_legislacao():
             description=f"{m['ementa']} Autoria de {m['autoria_nome']}.",
             group="Matéria legislativa", scope="materias", date=m["data_atualizacao"], iso="2026-03-16",
             badge=m["situacao_label"], cta="Ver matéria",
-            keywords=f"{m['id']} {m['titulo']} {m['ementa']} {m['autoria_nome']} arborizacao",
+            keywords=f"{m['id']} {m['titulo']} {m['ementa']} {m['autoria_nome']}",
             parent="materias", priority=25 if is_pl012 else 12,
         )
 
@@ -2082,7 +2092,7 @@ def build_materias_e_legislacao():
     h_leg = page_header_band(
         "legislacao", "", "Central de consulta legislativa — Legislação",
         "Consulte normas municipais publicadas, a Lei Orgânica do Município e o Regimento Interno da Câmara.",
-        action_html=f'''<div role="tablist" aria-label="Tipo de acervo" class="flex items-center gap-3">
+        action_html=f'''<div role="tablist" aria-label="Tipo de acervo" class="flex flex-wrap items-center gap-3">
   <a href="{url('materias')}" role="tab" aria-selected="false" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg">Matérias legislativas</a>
   <a href="{url('legislacao')}" role="tab" aria-selected="true" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-lg">Legislação</a>
 </div>''',
@@ -2142,7 +2152,7 @@ def build_materias_e_legislacao():
       </div>
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant">
         <span id="contagem-normas" class="font-body text-body-sm text-on-surface-variant">Exibindo 3 norma(s) publicada(s)</span>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
           <button type="button" id="btn-limpar-normas" class="min-h-[44px] px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-lowest font-label text-label-lg text-on-surface">Limpar filtros</button>
           <a href="{url('materias')}" class="font-label text-label-md text-primary hover:underline">Procurar proposta em tramitação →</a>
         </div>
@@ -2294,7 +2304,7 @@ def build_noticias():
             description=n["resumo"],
             group="Notícia", scope="noticias", date=n["data"], iso=n["iso"],
             badge=n["categoria"], cta="Ler notícia",
-            keywords=f"{n['titulo']} {n['resumo']} {n['categoria']} arborizacao",
+            keywords=f"{n['titulo']} {n['resumo']} {n['categoria']}",
             parent="noticias", priority=15 if slug == "arborizacao" else 10,
         )
 
@@ -2452,7 +2462,7 @@ def build_transparencia_editais():
     h_t = page_header_band(
         "transparencia", "", "Transparência e acesso à informação",
         "Consulte receitas, despesas, contratos, diárias, editais e documentos oficiais da Câmara Municipal de Assú.",
-        action_html=ext_link("Abrir Portal da Transparência (AgiliCloud)", data.LINKS["transparencia"], "min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg shrink-0"),
+        action_html=ext_link("Abrir Portal da Transparência (AgiliCloud)", data.LINKS["transparencia"], "min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg"),
     )
 
     grupos = [
@@ -2502,7 +2512,7 @@ def build_transparencia_editais():
         <h2 class="font-headline text-headline-md text-on-surface">Não encontrou a informação?</h2>
         <p class="font-body text-body-md text-on-surface-variant mt-1">Faça uma solicitação direta pelo Serviço de Informação ao Cidadão (e-SIC).</p>
       </div>
-      <a href="{url('atendimento')}" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg shrink-0">Solicitar informação pelo e-SIC →</a>
+      <a href="{url('atendimento')}" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg">Solicitar informação pelo e-SIC →</a>
     </section>
   </div>
 </section>'''
@@ -2601,9 +2611,14 @@ def build_acessibilidade_e_mapa():
       </div>
       <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-outline-variant">
         <span class="font-label text-label-md text-on-surface-variant mr-2">Tamanho da fonte:</span>
-        <button type="button" data-font-size="md" aria-pressed="true" class="min-h-[44px] px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-low font-label text-label-md">Padrão (A)</button>
-        <button type="button" data-font-size="lg" aria-pressed="false" class="min-h-[44px] px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-low font-label text-label-md">Grande (A+)</button>
-        <button type="button" data-font-size="xl" aria-pressed="false" class="min-h-[44px] px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-low font-label text-label-md">Ampliado (A++)</button>
+        <button type="button" data-font-size="md" data-font-size-card aria-pressed="true" class="min-h-[44px] px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-md">Padrão (A)</button>
+        <button type="button" data-font-size="lg" data-font-size-card aria-pressed="false" class="min-h-[44px] px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-md">Grande (A+)</button>
+        <button type="button" data-font-size="xl" data-font-size-card aria-pressed="false" class="min-h-[44px] px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-md">Ampliado (A++)</button>
+      </div>
+      <div class="pt-3 border-t border-outline-variant">
+        <p id="acessibilidade-status" data-inline-status role="status" aria-live="polite" aria-atomic="true" class="min-h-[2.75rem] px-3.5 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface flex items-center">
+          Preferências atuais: tema claro, texto padrão (A).
+        </p>
       </div>
     </div>
 
@@ -2624,7 +2639,7 @@ def build_acessibilidade_e_mapa():
         "Acesso direto a todas as telas geradas para este protótipo visual da Câmara Municipal de Assú/RN.",
     )
     items = "\n".join(
-        f'<li class="py-2.5 flex flex-wrap items-center justify-between gap-2"><a href="{url(p)}" class="font-label text-label-lg text-primary hover:underline">{escape(t)}</a><span class="font-mono text-mono-md text-on-surface-variant">/{escape(p)}</span></li>'
+        f'<li class="py-2.5 flex flex-wrap items-center justify-between gap-2"><a href="{url(p)}" class="font-label text-label-lg text-primary hover:underline">{escape(t)}</a><span class="font-mono text-mono-md text-on-surface-variant break-all">/{escape(p)}</span></li>'
         for p, (t, _, _) in PAGES.items()
     )
     b_mp = f'''{h_mp}

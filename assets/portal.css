@@ -141,6 +141,140 @@ html.font-xl {
   font-size: 125%;
 }
 
+/* Menu compacto quando a fonte ampliada reduz a folga do cabeçalho (V02) */
+html.nav-compact .portal-desktop-nav {
+  display: none !important;
+}
+
+html.nav-compact .portal-mobile-trigger {
+  display: flex !important;
+}
+
+html.font-lg .portal-desktop-nav,
+html.font-xl .portal-desktop-nav {
+  gap: 0.75rem;
+}
+
+@media (max-width: 1279px) {
+  html.font-lg .portal-desktop-nav,
+  html.font-xl .portal-desktop-nav {
+    display: none !important;
+  }
+
+  html.font-lg .portal-mobile-trigger,
+  html.font-xl .portal-mobile-trigger {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 1439px) {
+  html.font-xl .portal-desktop-nav {
+    display: none !important;
+  }
+
+  html.font-xl .portal-mobile-trigger {
+    display: flex !important;
+  }
+}
+
+/* Indicação ativa dos controles de tamanho de fonte (V03 / Acessibilidade) */
+.demo-banner-links button[data-font-size][aria-pressed="true"] {
+  background: rgb(var(--rgb-primary));
+  color: rgb(var(--rgb-on-primary));
+  text-decoration: none;
+  padding-inline: 0.4rem;
+}
+
+button[data-font-size-card][aria-pressed="true"] {
+  background: rgb(var(--rgb-primary));
+  color: rgb(var(--rgb-on-primary));
+  border-color: rgb(var(--rgb-primary));
+}
+
+/* Contraste determinístico para alternância Lista / Calendário (V04) */
+.agenda-view-btn[aria-pressed="true"] {
+  background-color: rgb(var(--rgb-primary));
+  color: rgb(var(--rgb-on-primary));
+}
+
+.agenda-view-btn[aria-pressed="true"]:hover {
+  background-color: rgb(var(--rgb-primary-container));
+  color: rgb(var(--rgb-on-primary-container));
+}
+
+.agenda-view-btn[aria-pressed="false"] {
+  background-color: transparent;
+  color: rgb(var(--rgb-on-surface-variant));
+}
+
+.agenda-view-btn[aria-pressed="false"]:hover {
+  background-color: rgb(var(--rgb-surface-container));
+  color: rgb(var(--rgb-on-surface));
+}
+
+/* Ordem responsiva entre Lista e Calendário na Agenda (V06) */
+.agenda-layout[data-view="list"] .agenda-events-col {
+  order: 1;
+}
+
+.agenda-layout[data-view="list"] .agenda-cal-col {
+  order: 2;
+}
+
+.agenda-layout[data-view="list"] .agenda-presidencia-col {
+  order: 3;
+}
+
+.agenda-layout[data-view="cal"] .agenda-cal-col {
+  order: 1;
+}
+
+.agenda-layout[data-view="cal"] .agenda-events-col {
+  order: 2;
+}
+
+.agenda-layout[data-view="cal"] .agenda-presidencia-col {
+  order: 3;
+}
+
+@media (min-width: 1024px) {
+  .agenda-layout[data-view="list"] .agenda-cal-col {
+    order: initial;
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+
+  .agenda-layout[data-view="list"] .agenda-presidencia-col {
+    order: initial;
+    grid-column: 1 / span 4;
+    grid-row: 2;
+  }
+
+  .agenda-layout[data-view="list"] .agenda-events-col {
+    order: initial;
+    grid-column: 5 / span 8;
+    grid-row: 1 / span 2;
+  }
+
+  .agenda-layout[data-view="cal"] .agenda-cal-col {
+    order: initial;
+    grid-column: 1 / span 8;
+    grid-row: 1;
+  }
+
+  .agenda-layout[data-view="cal"] .agenda-presidencia-col {
+    order: initial;
+    grid-column: 9 / span 4;
+    grid-row: 1;
+  }
+
+  .agenda-layout[data-view="cal"] .agenda-events-col {
+    order: initial;
+    grid-column: 1 / span 12;
+    grid-row: 2;
+  }
+}
+
 [hidden] {
   display: none !important;
 }
@@ -436,6 +570,7 @@ button:disabled {
   font-size: 0.875rem;
   font-weight: 500;
   box-shadow: 0 10px 25px var(--card-shadow);
+  pointer-events: none;
   z-index: 100;
 }
 
