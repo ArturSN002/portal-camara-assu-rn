@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar sessão — 12ª Sessão Ordinária — Painel da Câmara — Câmara Municipal de Assú/RN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172029',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2C353F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#5B5F63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0E2E8',
+        'on-secondary-container': '#1B1B1C',
+        'tertiary': '#2A1C0F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#413123',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FA',
+        'on-background': '#1B1B1C',
+        'surface': '#F8F9FA',
+        'surface-dim': '#DCD9DA',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E4E7EB',
+        'surface-container-highest': '#DCE0E5',
+        'on-surface': '#1B1B1C',
+        'surface-variant': '#E1E2E7',
+        'on-surface-variant': '#44474B',
+        'outline': '#75777C',
+        'outline-variant': '#D5D8DD',
+        'inverse-surface': '#1B1B1C',
+        'inverse-on-surface': '#F3F4F6',
+        'inverse-primary': '#BEC7D4',
+        'dark-primary': '#BEC7D4',
+        'dark-on-primary': '#28313B',
+        'dark-primary-container': '#2C353F',
+        'dark-on-primary-container': '#E8F1FF',
+        'dark-secondary': '#C4C6CC',
+        'dark-on-secondary': '#2D3135',
+        'dark-secondary-container': '#44474C',
+        'dark-on-secondary-container': '#E4E2E2',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-container-lowest': '#0E0E0F',
+        'dark-surface-container-low': '#1B1B1C',
+        'dark-surface-container': '#1F1F20',
+        'dark-surface-container-high': '#2A2A2B',
+        'dark-on-surface': '#E4E2E2',
+        'dark-on-surface-variant': '#646568',
+        'dark-outline': '#8E9195',
+        'dark-outline-variant': '#44474B',
+        'dark-inverse-surface': '#E4E2E2',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#565F6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Google Sans"', 'sans-serif'],
+        'label': ['"Google Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body text-body-lg antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. BARRA SUPERIOR DO PAINEL -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="px-6 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx17dQ_5G-k-AvBgGGK6msriK4hOtO4El9eq_wxUxWU86k_kPFxR9yfZ8eBe0sh0yyRPBsErNnh7LvCz0VA58G4NID3zBtPuqKzOjKUk07vMS2hO82vHa9eA5jTZV350Yyp7FBHh5GgZob3r2p3vYoPWbikT94Wca0kPqyBcwt9pcmLmXUm0UsfxNMANvLGqt0gyWQK0oMXsEIMntWfK120g2hfTDsHRDl_J4gey6Zd_LrhHKAPHWJQw" alt="Brasão Oficial da Câmara Municipal de Assú/RN" class="w-10 h-10 object-contain shrink-0">
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-tight">Painel da Câmara</span>
+              <span data-design-text-token="mono-md" class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface-variant">
+                Ambiente de demonstração
+              </span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">
+              Câmara Municipal de Assú/RN · Poder Legislativo
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="min-h-[44px] inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-surface-container-low border border-outline-variant">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">badge</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">Perfil ativo</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface leading-tight">Secretaria Legislativa</span>
+            </div>
+          </div>
+
+          <a href="../camara-assu-acesso-equipe/CamaraAssuAcessoEquipe.html" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-md">Trocar conta</span>
+          </a>
+
+          <a href="../camara-assu-portal/CamaraAssuPortal.html" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>
+            <span data-design-text-token="label-md">Ver portal</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. CORPO ADMINISTRATIVO: NAVEGAÇÃO LATERAL (232 px) + ÁREA CENTRAL -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+
+      <!-- Navegação lateral de 232 px -->
+      <aside class="w-full lg:w-[232px] bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant p-3 shrink-0">
+        <nav aria-label="Navegação do painel" class="flex flex-col gap-1">
+          <a href="../camara-assu-painel/CamaraAssuPainel.html" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Início</span>
+          </a>
+
+          <a href="../camara-assu-painel-agenda/CamaraAssuPainelAgenda.html" aria-current="page" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md bg-secondary-container text-on-secondary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+            <span data-design-text-token="label-lg">Agenda</span>
+          </a>
+
+          <a href="../camara-assu-painel-materias/CamaraAssuPainelMaterias.html" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-lg">Matérias</span>
+          </a>
+
+          <a href="#noticias" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="label-lg">Notícias</span>
+          </a>
+
+          <a href="../camara-assu-revisao/CamaraAssuRevisao.html" class="min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">Revisão</span>
+            </span>
+            <span data-design-text-token="mono-md" class="px-1.5 py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-mono text-mono-md tabular-nums">3</span>
+          </a>
+
+          <a href="#editais" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Editais</span>
+          </a>
+
+          <a href="#arquivos" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-lg">Arquivos</span>
+          </a>
+
+          <a href="#a-camara" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-lg">A Câmara</span>
+          </a>
+
+          <a href="#servicos" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg">Serviços</span>
+          </a>
+
+          <!-- Administração agrupando Equipe e Histórico -->
+          <div class="pt-3 mt-2 border-t border-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="px-3 py-1 font-label text-label-md text-on-surface-variant uppercase">Administração</span>
+            <a href="#equipe" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg">Equipe</span>
+            </a>
+            <a href="#historico" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg">Histórico</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Área central de trabalho -->
+      <main id="conteudo-principal" class="flex-1 p-6 lg:p-8 flex flex-col gap-6 min-w-0">
+
+        <!-- Trilha, título, situação e ação principal -->
+        <div class="flex flex-col gap-3">
+          <nav aria-label="Trilha de navegação" class="flex flex-wrap items-center gap-2 font-body text-body-sm text-on-surface-variant">
+            <a href="../camara-assu-painel/CamaraAssuPainel.html" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Painel da Câmara</a>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <a href="../camara-assu-painel-agenda/CamaraAssuPainelAgenda.html" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Agenda</a>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Gerenciar 12ª Sessão Ordinária</span>
+          </nav>
+
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">
+                  Situação: Encerrada
+                </span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-0.5 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-on-surface-variant tabular-nums">
+                  18/03/2026 · Encerrada às 12h15
+                </span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-md">
+                  Pauta v2
+                </span>
+              </div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+                Gerenciar 12ª Sessão Ordinária
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+                Registro pós-sessão de ata, resultados por item com documento de origem e link da gravação no canal autorizado.
+              </p>
+            </div>
+
+            <button type="button" id="btn-topo-publicar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">publish</span>
+              <span data-design-text-token="label-lg">Publicar resultados</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback de ações -->
+        <div id="feedback-sessao" role="status" aria-live="polite" hidden class="p-4 rounded-md bg-secondary-container border border-outline-variant flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">info</span>
+            <span id="feedback-sessao-texto" data-design-text-token="body-md" class="font-body text-body-md text-on-surface"></span>
+          </div>
+          <button type="button" id="btn-fechar-feedback" class="min-h-[44px] px-3 py-1.5 rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            Fechar
+          </button>
+        </div>
+
+        <!-- Grade principal: Gestão pós-sessão (8 cols) + Prévia do arquivo público (4 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- COLUNA ESQUERDA (8 cols): Ata, Resultados por item, Gravação -->
+          <div class="xl:col-span-8 flex flex-col gap-6">
+
+            <!-- Separação explícita entre Encerrar sessão e Publicar resultados + acesso à pauta -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" disabled class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container border border-outline-variant font-label text-label-md text-on-surface-variant cursor-not-allowed">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_busy</span>
+                  <span>Encerrar sessão (já encerrada às 12h15)</span>
+                </button>
+                <span class="font-body text-body-sm text-on-surface-variant">
+                  Encerramento e publicação de resultados são etapas distintas.
+                </span>
+              </div>
+
+              <a href="../camara-assu-pauta-sessao/CamaraAssuPautaSessao.html" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+                <span>Abrir texto da pauta (v2)</span>
+              </a>
+            </div>
+
+            <!-- 1. ATA -->
+            <section aria-labelledby="sec-ata" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <h2 id="sec-ata" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  1. Ata da sessão
+                </h2>
+                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                  Ata pendente
+                </span>
+              </div>
+
+              <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                  A ata desta sessão ainda não foi disponibilizada. Enquanto o documento estiver pendente, nenhum link de download é exibido no portal público.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="ata-data" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Data prevista de disponibilização
+                  </label>
+                  <input type="text" id="ata-data" value="20/03/2026" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="ata-origem" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Documento de origem da ata
+                  </label>
+                  <input type="text" id="ata-origem" value="Ata em redação — sem arquivo anexado" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. RESULTADOS POR ITEM -->
+            <section aria-labelledby="sec-resultados" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <h2 id="sec-resultados" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  2. Resultados por item da Ordem do Dia
+                </h2>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">
+                  2 itens
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="res-doc-origem" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  Documento de origem para publicar resultados (obrigatório)
+                </label>
+                <input type="text" id="res-doc-origem" placeholder="Ex.: Certidão de votação nº 012/2026 ou Ata assinada da 12ª Sessão" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+                <p id="erro-doc-origem" hidden class="font-body text-body-sm text-error">
+                  Informe o documento de origem antes de publicar os resultados da sessão.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <article class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums">PL 012/2026</span>
+                      <span class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">
+                        Aguardando conferência
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-md text-on-surface">Arborização de praças públicas</h3>
+                    <span class="font-body text-body-sm text-on-surface-variant">Autoria: Marina Exemplo (Mandato de exemplo)</span>
+                  </div>
+
+                  <a href="../camara-assu-incluir-movimentacao/CamaraAssuIncluirMovimentacao.html" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                    <span>Conferir resultado</span>
+                  </a>
+                </article>
+
+                <article class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums">REQ 044/2026</span>
+                      <span class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">
+                        Aguardando conferência
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-md text-on-surface">Sinalização viária em cruzamentos escolares</h3>
+                    <span class="font-body text-body-sm text-on-surface-variant">Autoria: Carlos Exemplo (Mandato de exemplo)</span>
+                  </div>
+
+                  <a href="#conferir-req-044" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                    <span>Conferir resultado</span>
+                  </a>
+                </article>
+              </div>
+            </section>
+
+            <!-- 3. GRAVAÇÃO -->
+            <section aria-labelledby="sec-gravacao" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <h2 id="sec-gravacao" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  3. Gravação
+                </h2>
+                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-primary/10 border border-primary/20 text-primary font-label text-label-sm">
+                  Gravação por link
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="grav-data" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Data de disponibilização
+                  </label>
+                  <input type="text" id="grav-data" value="18/03/2026" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5 md:col-span-2">
+                  <label for="grav-link" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Link do canal autorizado
+                  </label>
+                  <input type="url" id="grav-link" value="https://canal-oficial.exemplo.gov.br/camara-assu/12-sessao" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+              </div>
+
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Se o vídeo ainda não estiver disponível no canal autorizado, deixe o endereço vazio para suprimir o link na página pública.
+              </p>
+            </section>
+
+          </div>
+
+          <!-- COLUNA DIREITA (4 cols): Prévia do arquivo público -->
+          <aside aria-label="Prévia do arquivo público da sessão" class="xl:col-span-4 flex flex-col gap-5">
+
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  Prévia do arquivo público
+                </h2>
+                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">
+                  Encerrada
+                </span>
+              </div>
+
+              <div class="p-4 rounded-md bg-surface border border-outline-variant flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">18/03/2026 · 10h00–12h15</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface">
+                    Encerrada
+                  </span>
+                </div>
+
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  12ª Sessão Ordinária
+                </h3>
+
+                <div class="flex flex-col gap-2 pt-2 border-t border-outline-variant text-body-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-on-surface-variant">Pauta (v2)</span>
+                    <a href="../camara-assu-pauta-sessao/CamaraAssuPautaSessao.html" class="font-label text-label-md text-primary hover:underline">
+                      Ler pauta
+                    </a>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-on-surface-variant">Gravação</span>
+                    <span class="px-2 py-0.5 rounded-sm bg-primary/10 border border-primary/20 text-primary font-label text-label-sm">
+                      Gravação por link
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-on-surface-variant">Ata oficial</span>
+                    <span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                      Ata pendente
+                    </span>
+                  </div>
+                </div>
+
+                <p class="font-body text-body-sm text-on-surface-variant pt-1">
+                  Ata em elaboração — nenhum link público exibido enquanto o arquivo estiver pendente.
+                </p>
+              </div>
+
+              <button type="button" id="btn-side-publicar" data-component-id="button-primary-side" data-component-type="button" data-component-variant="primary" class="min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">publish</span>
+                <span>Publicar resultados</span>
+              </button>
+            </section>
+
+          </aside>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var feedbackBox = document.getElementById('feedback-sessao');
+      var feedbackText = document.getElementById('feedback-sessao-texto');
+      var btnFechar = document.getElementById('btn-fechar-feedback');
+      var docOrigem = document.getElementById('res-doc-origem');
+      var erroDoc = document.getElementById('erro-doc-origem');
+
+      function mostrarFeedback(msg) {
+        feedbackText.textContent = msg;
+        feedbackBox.hidden = false;
+      }
+
+      if (btnFechar) {
+        btnFechar.addEventListener('click', function () {
+          feedbackBox.hidden = true;
+        });
+      }
+
+      [document.getElementById('btn-topo-publicar'), document.getElementById('btn-side-publicar')].forEach(function (btn) {
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          if (!docOrigem.value.trim()) {
+            erroDoc.hidden = false;
+            docOrigem.focus();
+            mostrarFeedback('Informe o documento de origem antes de publicar os resultados da 12ª Sessão Ordinária.');
+            return;
+          }
+          erroDoc.hidden = true;
+          mostrarFeedback('Resultados conferidos enviados para publicação com base no documento "' + docOrigem.value.trim() + '" (demonstração).');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

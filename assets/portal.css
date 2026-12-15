@@ -384,12 +384,18 @@ main {
   animation: dropdownReveal 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-#mobile-nav-drawer:not([hidden]) {
+#mobile-nav-drawer:not([hidden]),
+#panel-sidebar-drawer:not([hidden]) {
   animation: drawerSlideIn 220ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-#mobile-nav-backdrop:not([hidden]) {
+#mobile-nav-backdrop:not([hidden]),
+#panel-sidebar-backdrop:not([hidden]) {
   animation: backdropFade 180ms ease-out;
+}
+
+summary::-webkit-details-marker {
+  display: none;
 }
 
 /* Containers responsivos (1200px Stitch base + Ultrawide) */

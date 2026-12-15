@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar sessão — Painel da Câmara — Câmara Municipal de Assú/RN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172029',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2C353F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#5B5F63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0E2E8',
+        'on-secondary-container': '#1B1B1C',
+        'tertiary': '#2A1C0F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#413123',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FA',
+        'on-background': '#1B1B1C',
+        'surface': '#F8F9FA',
+        'surface-dim': '#DCD9DA',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E4E7EB',
+        'surface-container-highest': '#DCE0E5',
+        'on-surface': '#1B1B1C',
+        'surface-variant': '#E1E2E7',
+        'on-surface-variant': '#44474B',
+        'outline': '#75777C',
+        'outline-variant': '#D5D8DD',
+        'inverse-surface': '#1B1B1C',
+        'inverse-on-surface': '#F3F4F6',
+        'inverse-primary': '#BEC7D4',
+        'dark-primary': '#BEC7D4',
+        'dark-on-primary': '#28313B',
+        'dark-primary-container': '#2C353F',
+        'dark-on-primary-container': '#E8F1FF',
+        'dark-secondary': '#C4C6CC',
+        'dark-on-secondary': '#2D3135',
+        'dark-secondary-container': '#44474C',
+        'dark-on-secondary-container': '#E4E2E2',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-container-lowest': '#0E0E0F',
+        'dark-surface-container-low': '#1B1B1C',
+        'dark-surface-container': '#1F1F20',
+        'dark-surface-container-high': '#2A2A2B',
+        'dark-on-surface': '#E4E2E2',
+        'dark-on-surface-variant': '#646568',
+        'dark-outline': '#8E9195',
+        'dark-outline-variant': '#44474B',
+        'dark-inverse-surface': '#E4E2E2',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#565F6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Google Sans"', 'sans-serif'],
+        'label': ['"Google Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body text-body-lg antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. BARRA SUPERIOR DO PAINEL -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="px-6 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx17dQ_5G-k-AvBgGGK6msriK4hOtO4El9eq_wxUxWU86k_kPFxR9yfZ8eBe0sh0yyRPBsErNnh7LvCz0VA58G4NID3zBtPuqKzOjKUk07vMS2hO82vHa9eA5jTZV350Yyp7FBHh5GgZob3r2p3vYoPWbikT94Wca0kPqyBcwt9pcmLmXUm0UsfxNMANvLGqt0gyWQK0oMXsEIMntWfK120g2hfTDsHRDl_J4gey6Zd_LrhHKAPHWJQw" alt="Brasão Oficial da Câmara Municipal de Assú/RN" class="w-10 h-10 object-contain shrink-0">
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-tight">Painel da Câmara</span>
+              <span data-design-text-token="mono-md" class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface-variant">
+                Ambiente de demonstração
+              </span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">
+              Câmara Municipal de Assú/RN · Poder Legislativo
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="min-h-[44px] inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-surface-container-low border border-outline-variant">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">badge</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">Perfil ativo</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface leading-tight">Secretaria Legislativa</span>
+            </div>
+          </div>
+
+          <a href="../camara-assu-acesso-equipe/CamaraAssuAcessoEquipe.html" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-md">Trocar conta</span>
+          </a>
+
+          <a href="../camara-assu-portal/CamaraAssuPortal.html" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>
+            <span data-design-text-token="label-md">Ver portal</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. CORPO ADMINISTRATIVO: NAVEGAÇÃO LATERAL (232 px) + ÁREA CENTRAL -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+
+      <!-- Navegação lateral de 232 px -->
+      <aside class="w-full lg:w-[232px] bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant p-3 shrink-0">
+        <nav aria-label="Navegação do painel" class="flex flex-col gap-1">
+          <a href="../camara-assu-painel/CamaraAssuPainel.html" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Início</span>
+          </a>
+
+          <a href="../camara-assu-painel-agenda/CamaraAssuPainelAgenda.html" aria-current="page" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md bg-secondary-container text-on-secondary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+            <span data-design-text-token="label-lg">Agenda</span>
+          </a>
+
+          <a href="#materias" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-lg">Matérias</span>
+          </a>
+
+          <a href="#noticias" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="label-lg">Notícias</span>
+          </a>
+
+          <a href="#revisao" class="min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">Revisão</span>
+            </span>
+            <span data-design-text-token="mono-md" class="px-1.5 py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-mono text-mono-md tabular-nums">2</span>
+          </a>
+
+          <a href="#editais" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Editais</span>
+          </a>
+
+          <a href="#arquivos" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-lg">Arquivos</span>
+          </a>
+
+          <a href="#a-camara" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-lg">A Câmara</span>
+          </a>
+
+          <a href="#servicos" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg">Serviços</span>
+          </a>
+
+          <!-- Administração agrupando Equipe e Histórico -->
+          <div class="pt-3 mt-2 border-t border-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="px-3 py-1 font-label text-label-md text-on-surface-variant uppercase">Administração</span>
+            <a href="#equipe" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg">Equipe</span>
+            </a>
+            <a href="#historico" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg">Histórico</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Área central de trabalho -->
+      <main id="conteudo-principal" class="flex-1 p-6 lg:p-8 flex flex-col gap-6 min-w-0">
+
+        <!-- Trilha, título e ação principal -->
+        <div class="flex flex-col gap-3">
+          <nav aria-label="Trilha de navegação" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+            <a href="../camara-assu-painel/CamaraAssuPainel.html" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Painel da Câmara</a>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <a href="../camara-assu-painel-agenda/CamaraAssuPainelAgenda.html" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Agenda</a>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Cadastrar sessão</span>
+          </nav>
+
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+                Cadastrar sessão
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+                Preencha os dados básicos da sessão. O registro é salvo como rascunho e não é publicado automaticamente.
+              </p>
+            </div>
+
+            <button type="submit" form="form-nova-sessao" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+              <span data-design-text-token="label-lg">Continuar para pauta</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Indicador de 3 etapas: Dados (destacada), Pauta e Conferência -->
+        <nav aria-label="Etapas do cadastro da sessão" class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+          <ol class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <li aria-current="step" class="flex items-center gap-3 p-3 rounded-md bg-primary text-on-primary">
+              <span class="w-8 h-8 rounded-full bg-on-primary text-primary font-mono text-mono-md flex items-center justify-center shrink-0">1</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg leading-tight">Dados</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-90 leading-tight">Etapa atual · informações e convocação</span>
+              </div>
+            </li>
+
+            <li class="flex items-center gap-3 p-3 rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant">
+              <span class="w-8 h-8 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md flex items-center justify-center shrink-0">2</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Pauta</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm leading-tight">Matérias da Ordem do Dia</span>
+              </div>
+            </li>
+
+            <li class="flex items-center gap-3 p-3 rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant">
+              <span class="w-8 h-8 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md flex items-center justify-center shrink-0">3</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Conferência</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm leading-tight">Revisão final antes da divulgação</span>
+              </div>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Grade principal: Formulário (8 cols) + Prévia compacta do destaque público (4 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- Formulário da Etapa 1: Dados -->
+          <form id="form-nova-sessao" class="xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-6" novalidate>
+
+            <!-- Bloco 1: Identificação da sessão -->
+            <div class="flex flex-col gap-4">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                Identificação da sessão
+              </h2>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="sessao-tipo" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                    Tipo de sessão
+                  </label>
+                  <select id="sessao-tipo" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-body-lg text-on-surface focus:border-primary focus:ring-0">
+                    <option value="ordinaria" selected>Sessão Ordinária</option>
+                    <option value="extraordinaria">Sessão Extraordinária</option>
+                    <option value="solene">Sessão Solene</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="sessao-legislatura" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                    Legislatura e exercício
+                  </label>
+                  <select id="sessao-legislatura" class="min-h-[44px] pl-3 pr-8 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-body-lg text-on-surface focus:border-primary focus:ring-0">
+                    <option value="2025-2028-2026" selected>2025–2028 · 2026</option>
+                    <option value="2025-2028-2025">2025–2028 · 2025</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="sessao-numero" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                    Número
+                  </label>
+                  <input type="text" id="sessao-numero" value="12ª" class="min-h-[44px] px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant font-mono text-body-lg text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                  <!-- Espaço reservado para validação de número duplicado -->
+                  <p id="msg-numero-duplicado" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Número disponível em 2026 (alerta se número duplicado).</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloco 2: Data, horário e local -->
+            <div class="pt-5 border-t border-outline-variant flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                  Data, horário e local
+                </h2>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">
+                  Hora local de Assú/RN
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="sessao-data" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                    Data
+                  </label>
+                  <input type="text" id="sessao-data" value="18/03/2026" class="min-h-[44px] px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant font-mono text-body-lg text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="sessao-inicio" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                    Início
+                  </label>
+                  <input type="text" id="sessao-inicio" value="10h00" class="min-h-[44px] px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant font-mono text-body-lg text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="sessao-fim" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                    Previsão de fim
+                  </label>
+                  <input type="text" id="sessao-fim" value="12h00" class="min-h-[44px] px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant font-mono text-body-lg text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                  <!-- Espaço reservado para validação de horário incompatível -->
+                  <p id="msg-horario-incompativel" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">schedule</span>
+                    <span>Horário compatível (alerta se término anterior ao início).</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="sessao-local" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                  Local
+                </label>
+                <input type="text" id="sessao-local" value="Plenário Dr. João Marcolino de Vasconcelos" class="min-h-[44px] px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-body-lg text-on-surface focus:border-primary focus:ring-0">
+                <!-- Espaço reservado para validação de conflito de local -->
+                <p id="msg-conflito-local" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">event_available</span>
+                  <span>Local livre em 18/03/2026 às 10h00 (alerta se houver conflito de local).</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Bloco 3: Acesso e transmissão -->
+            <div class="pt-5 border-t border-outline-variant flex flex-col gap-4">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                Acesso presencial e transmissão
+              </h2>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="sessao-acesso" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                  Instruções de acesso
+                </label>
+                <textarea id="sessao-acesso" rows="2" class="px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-body-lg text-on-surface focus:border-primary focus:ring-0">Acesso presencial aberto ao público na sede da Câmara Municipal de Assú/RN, a partir das 09h45.</textarea>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="sessao-transmissao" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                  Transmissão (opcional)
+                </label>
+                <input type="url" id="sessao-transmissao" value placeholder="Informe o endereço da transmissão quando disponível (opcional)" class="min-h-[44px] px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+              </div>
+            </div>
+
+            <!-- Bloco 4: Upload de convocação -->
+            <div class="pt-5 border-t border-outline-variant flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Convocação da sessão
+                  </h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                    Anexe o documento de convocação em PDF antes de avançar para a pauta.
+                  </p>
+                </div>
+                <button type="button" id="btn-anexar-convocacao" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                  <span data-design-text-token="label-md">Selecionar arquivo</span>
+                </button>
+              </div>
+
+              <!-- Arquivo anexado com nome, formato, tamanho e opção de remover antes do envio -->
+              <div id="convocacao-anexo" class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-[22px] text-primary shrink-0" aria-hidden="true">picture_as_pdf</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                      convocacao-12-sessao-ordinaria-2026.pdf
+                    </span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">
+                      PDF · 240 KB · Pronto para envio
+                    </span>
+                  </div>
+                </div>
+                <button type="button" id="btn-remover-convocacao" class="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-error hover:bg-error-container/30 font-label text-label-md shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-md">Remover</span>
+                </button>
+              </div>
+
+              <p id="convocacao-vazia" hidden data-design-text-token="body-sm" class="p-4 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface-variant">
+                Nenhum arquivo de convocação anexado no momento.
+              </p>
+            </div>
+
+            <!-- Ações do formulário (sem publicar automaticamente ao salvar) -->
+            <div class="pt-5 border-t border-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <a href="../camara-assu-painel-agenda/CamaraAssuPainelAgenda.html" class="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                <span data-design-text-token="label-lg">Cancelar edição</span>
+              </a>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" id="btn-salvar-rascunho" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                  <span data-design-text-token="label-lg">Salvar rascunho</span>
+                </button>
+
+                <button type="submit" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg">Continuar para pauta</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Coluna lateral: Prévia compacta do destaque público -->
+          <aside aria-label="Prévia do destaque público" class="xl:col-span-4 flex flex-col gap-4">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                  Prévia do destaque público
+                </h2>
+                <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md">
+                  Agendada
+                </span>
+              </div>
+
+              <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="w-14 h-14 rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col items-center justify-center shrink-0">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md text-on-surface tabular-nums leading-none">18</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase mt-1">Mar</span>
+                  </div>
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Sessão Ordinária</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                      12ª Sessão Ordinária
+                    </h3>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5 text-on-surface-variant">
+                  <span class="inline-flex items-center gap-1.5 font-mono text-mono-md tabular-nums">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                    <span>18/03/2026 às 10h00 (hora local de Assú)</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 font-body text-body-sm">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                    <span>Plenário Dr. João Marcolino de Vasconcelos</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  A exibição no destaque público dependerá da data da sessão e da aprovação na etapa de conferência. Salvar rascunho não publica automaticamente.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var anexo = document.getElementById('convocacao-anexo');
+      var vazia = document.getElementById('convocacao-vazia');
+      var btnRemover = document.getElementById('btn-remover-convocacao');
+      var btnAnexar = document.getElementById('btn-anexar-convocacao');
+
+      if (btnRemover && anexo && vazia) {
+        btnRemover.addEventListener('click', function () {
+          anexo.hidden = true;
+          vazia.hidden = false;
+        });
+      }
+      if (btnAnexar && anexo && vazia) {
+        btnAnexar.addEventListener('click', function () {
+          anexo.hidden = false;
+          vazia.hidden = true;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

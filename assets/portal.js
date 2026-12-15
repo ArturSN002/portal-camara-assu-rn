@@ -253,6 +253,35 @@
     });
   }
 
+  function initPanelNavigation() {
+    const panelBtn = document.getElementById("btn-panel-menu");
+    const panelCloseBtn = document.getElementById("btn-close-panel-menu");
+    const panelDrawer = document.getElementById("panel-sidebar-drawer");
+    const panelBackdrop = document.getElementById("panel-sidebar-backdrop");
+    if (!panelDrawer || !panelBtn) return;
+
+    function setPanelOpen(open, restoreFocus = true) {
+      panelDrawer.hidden = !open;
+      if (panelBackdrop) panelBackdrop.hidden = !open;
+      panelBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        panelCloseBtn?.focus?.();
+      } else if (restoreFocus) {
+        panelBtn.focus?.();
+      }
+    }
+
+    panelBtn.addEventListener("click", () => setPanelOpen(true));
+    panelCloseBtn?.addEventListener("click", () => setPanelOpen(false));
+    panelBackdrop?.addEventListener("click", () => setPanelOpen(false));
+
+    document.addEventListener?.("keydown", event => {
+      if (event.key === "Escape" && !panelDrawer.hidden) {
+        setPanelOpen(false, true);
+      }
+    });
+  }
+
   /* 3. Busca da página inicial + página /busca/ */
   const SCOPE_META = {
     todos: { label: "Todos", emptyWord: "registro" },
@@ -1415,6 +1444,7 @@
 
   initAccessibilityControls();
   initNavigation();
+  initPanelNavigation();
   initHomeSearch();
   initSearchPage();
   initHomeNewsCarousel();

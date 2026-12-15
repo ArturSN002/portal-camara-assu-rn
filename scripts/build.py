@@ -6,6 +6,7 @@ import posixpath
 import shutil
 
 import data
+import panel
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist"
@@ -58,6 +59,7 @@ globalThis.tailwind.config = {
         'surface-container': 'rgb(var(--rgb-surface-container) / <alpha-value>)',
         'surface-container-high': 'rgb(var(--rgb-surface-high) / <alpha-value>)',
         'surface-container-highest': 'rgb(var(--rgb-surface-highest) / <alpha-value>)',
+        'surface-variant': 'rgb(var(--rgb-surface-container) / <alpha-value>)',
         'on-surface': 'rgb(var(--rgb-on-surface) / <alpha-value>)',
         'on-surface-variant': 'rgb(var(--rgb-on-surface-variant) / <alpha-value>)',
         'outline': 'rgb(var(--rgb-outline) / <alpha-value>)',
@@ -87,6 +89,7 @@ globalThis.tailwind.config = {
         'display-lg': ['2.5rem', { lineHeight: '3rem', letterSpacing: '-0.03125rem', fontWeight: '700' }],
         'display-lg-mobile': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '-0.015625rem', fontWeight: '700' }],
         'headline-lg': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '-0.015625rem', fontWeight: '700' }],
+        'headline-lg-mobile': ['1.375rem', { lineHeight: '1.75rem', letterSpacing: '0', fontWeight: '700' }],
         'headline-md': ['1.375rem', { lineHeight: '1.75rem', letterSpacing: '-0.009375rem', fontWeight: '600' }],
         'headline-sm': ['1.125rem', { lineHeight: '1.5rem', letterSpacing: '0', fontWeight: '600' }],
         'title-md': ['1rem', { lineHeight: '1.375rem', letterSpacing: '0', fontWeight: '600' }],
@@ -97,6 +100,10 @@ globalThis.tailwind.config = {
         'label-md': ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.0125rem', fontWeight: '600' }],
         'label-sm': ['0.6875rem', { lineHeight: '0.875rem', letterSpacing: '0.01875rem', fontWeight: '500' }],
         'mono-md': ['0.8125rem', { lineHeight: '1.125rem', letterSpacing: '0', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
       },
     },
   },
@@ -115,10 +122,10 @@ def ext_link(label, href, cls="", icon="open_in_new"):
     return f'<a href="{escape(href)}" target="_blank" rel="noopener noreferrer" class="{cls}"><span>{escape(label)}</span>{ic}</a>'
 
 
-def register(path, title, body, description="", group="", parent="", scope="", date="", iso="", badge="", cta="Abrir página", keywords="", priority=10):
+def register(path, title, body, description="", group="", parent="", scope="", date="", iso="", badge="", cta="Abrir página", keywords="", priority=10, layout="public"):
     if path in PAGES:
         raise ValueError(f"Duplicate route {path}")
-    PAGES[path] = (title, body, parent)
+    PAGES[path] = (title, body, parent, layout)
     if group and scope:
         PUBLIC_INDEX.append({
             "path": path,
@@ -141,7 +148,7 @@ def breadcrumb(path, parent, current_label=None):
     levels = []
     cur = parent
     while cur and cur in PAGES:
-        lbl, _, pref = PAGES[cur]
+        lbl, _, pref, _ = PAGES[cur]
         levels.append(f'<a href="{url(cur)}" class="hover:text-primary hover:underline">{escape(lbl)}</a>')
         cur = pref
     sep = '<span aria-hidden="true">/</span>'
@@ -202,6 +209,7 @@ def public_header(current=""):
         <span data-theme-label>Modo escuro</span>
       </button>
       <a href="{url('mapa-do-prototipo')}">Mapa do site</a>
+      <a href="{url('painel/acesso')}">Painel da equipe</a>
     </div>
   </div>
 </div>
@@ -378,6 +386,7 @@ def public_footer():
         <li>{ext_link("Site oficial acu.rn.leg.br", data.LINKS["oficial"], "inline-flex items-center gap-1 hover:text-white hover:underline")}</li>
         <li>{ext_link("Instagram @camaradoassu", data.LINKS["instagram"], "inline-flex items-center gap-1 hover:text-white hover:underline")}</li>
         <li>{ext_link("Portal da Prefeitura (protótipo)", data.LINKS["prefeitura_proto"], "inline-flex items-center gap-1 hover:text-white hover:underline")}</li>
+        <li><a href="{url('painel')}" class="hover:text-white hover:underline">Painel da Câmara (protótipo)</a></li>
       </ul>
     </div>
   </div>
@@ -2638,27 +2647,40 @@ def build_acessibilidade_e_mapa():
         "mapa-do-prototipo", "", "Mapa do site e percursos",
         "Acesso direto a todas as telas geradas para este protótipo visual da Câmara Municipal de Assú/RN.",
     )
-    items = "\n".join(
+    public_items = "\n".join(
         f'<li class="py-2.5 flex flex-wrap items-center justify-between gap-2"><a href="{url(p)}" class="font-label text-label-lg text-primary hover:underline">{escape(t)}</a><span class="font-mono text-mono-md text-on-surface-variant break-all">/{escape(p)}</span></li>'
-        for p, (t, _, _) in PAGES.items()
+        for p, (t, _, _, layout) in PAGES.items() if layout == "public"
     )
+    panel_items = "\n".join(
+        f'<li class="py-2.5 flex flex-wrap items-center justify-between gap-2"><a href="{url(p)}" class="font-label text-label-lg text-primary hover:underline">{escape(t)}</a><span class="font-mono text-mono-md text-on-surface-variant break-all">/{escape(p)}</span></li>'
+        for p, (t, _, _, layout) in PAGES.items() if layout != "public"
+    )
+    public_count = sum(1 for _, (_, _, _, layout) in PAGES.items() if layout == "public") + 1
+    panel_count = sum(1 for _, (_, _, _, layout) in PAGES.items() if layout != "public")
     b_mp = f'''{h_mp}
 <section class="bg-surface-container-low py-10">
-  <div class="portal-container px-4 sm:px-6 lg:px-8 bg-surface-container-lowest border border-outline-variant rounded-md p-6">
-    <h2 class="font-headline text-headline-md text-on-surface mb-4">Todas as rotas ({len(PAGES) + 1})</h2>
-    <ul class="divide-y divide-outline-variant">{items}</ul>
+  <div class="portal-container px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6">
+      <h2 class="font-headline text-headline-md text-on-surface mb-4">Portal público ({public_count} rotas)</h2>
+      <ul class="divide-y divide-outline-variant">{public_items}</ul>
+    </div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6">
+      <h2 class="font-headline text-headline-md text-on-surface mb-4">Painel de controle da equipe ({panel_count} telas)</h2>
+      <ul class="divide-y divide-outline-variant">{panel_items}</ul>
+    </div>
   </div>
 </section>'''
     register("mapa-do-prototipo", "Mapa do site", b_mp, parent="")
 
 
-def document(title, inner_html, base):
+def document(title, inner_html, base, noindex=False):
     rendered = inner_html.replace("@@BASE@@", base)
+    robots = '\n  <meta name="robots" content="noindex,nofollow">' if noindex else ""
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">{robots}
   <title>{escape(title)} · Câmara Municipal de Assú/RN</title>
   <link rel="icon" type="image/png" href="{base}assets/img/brasao-assu.png">
   {TAILWIND_BLOCK}
@@ -2689,6 +2711,7 @@ def build():
     build_noticias()
     build_servicos_atendimento()
     build_transparencia_editais()
+    panel.register_panel_pages(register, url)
     build_acessibilidade_e_mapa()
 
     if OUT.exists():
@@ -2701,12 +2724,16 @@ def build():
     )
 
     manifest = {}
-    for path, (title, body, _) in PAGES.items():
+    for path, (title, body, _, layout) in PAGES.items():
         path_dir = OUT / path if path else OUT
         path_dir.mkdir(parents=True, exist_ok=True)
         base = posixpath.relpath(".", path or ".") + "/"
-        inner = f"{public_header(path)}\n<main id=\"conteudo-principal\" class=\"flex-1\">\n{body}\n</main>\n{public_footer()}"
-        (path_dir / "index.html").write_text(document(title, inner, base), encoding="utf-8")
+        if layout == "public":
+            inner = f"{public_header(path)}\n<main id=\"conteudo-principal\" class=\"flex-1\">\n{body}\n</main>\n{public_footer()}"
+            html_out = document(title, inner, base, noindex=False)
+        else:
+            html_out = document(title, body, base, noindex=True)
+        (path_dir / "index.html").write_text(html_out, encoding="utf-8")
         manifest[path or "."] = title
 
     (OUT / "404.html").write_text(f'''<!doctype html>

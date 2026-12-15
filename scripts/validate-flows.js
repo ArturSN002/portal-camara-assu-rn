@@ -93,6 +93,7 @@ function runScenario({ search = "", index = [], byId = {}, selectors = {} } = {}
     ...Object.fromEntries(Object.entries(allMap).map(([k, v]) => [k, Array.isArray(v) ? (v[0] || null) : v])),
   };
 
+  const docListeners = {};
   const document = {
     documentElement: docElement,
     body: { dataset: { base: "../" } },
@@ -101,7 +102,10 @@ function runScenario({ search = "", index = [], byId = {}, selectors = {} } = {}
     getElementById: id => byId[id] || null,
     querySelectorAll: sel => (Array.isArray(allMap[sel]) ? allMap[sel] : allMap[sel] ? [allMap[sel]] : []),
     querySelector: sel => singleMap[sel] || null,
-    addEventListener() {},
+    addEventListener(name, cb) {
+      docListeners[name] = docListeners[name] || [];
+      docListeners[name].push(cb);
+    },
   };
 
   const window = {
@@ -128,7 +132,13 @@ function runScenario({ search = "", index = [], byId = {}, selectors = {} } = {}
     clearTimeout() {},
   });
 
-  return { docElement, toast };
+  return {
+    docElement,
+    toast,
+    fireDoc(name, extra = {}) {
+      (docListeners[name] || []).forEach(cb => cb({ preventDefault() {}, stopPropagation() {}, ...extra }));
+    },
+  };
 }
 
 const sampleIndex = [
@@ -434,6 +444,30 @@ if (fs.existsSync(realIndexPath)) {
   );
 }
 
+// 9. Drawer do painel administrativo (#btn-panel-menu, #panel-sidebar-drawer, Escape)
+const panelBtn = element("button");
+const panelCloseBtn = element("button");
+const panelDrawer = element("nav");
+const panelBackdrop = element("div");
+panelDrawer.hidden = true;
+panelBackdrop.hidden = true;
+const panelRes = runScenario({
+  byId: {
+    "btn-panel-menu": panelBtn,
+    "btn-close-panel-menu": panelCloseBtn,
+    "panel-sidebar-drawer": panelDrawer,
+    "panel-sidebar-backdrop": panelBackdrop,
+  },
+});
+panelBtn.fire("click");
+assert.equal(panelDrawer.hidden, false);
+assert.equal(panelBackdrop.hidden, false);
+assert.equal(panelBtn.getAttribute("aria-expanded"), "true");
+panelRes.fireDoc("keydown", { key: "Escape" });
+assert.equal(panelDrawer.hidden, true);
+assert.equal(panelBackdrop.hidden, true);
+assert.equal(panelBtn.getAttribute("aria-expanded"), "false");
+
 console.log(
-  "Fluxos do Portal da Câmara Municipal de Assú/RN conferidos: busca (inclusive índice real), e-SIC/Ouvidoria, tema/contraste/status inline e agenda (V04-V07)."
+  "Fluxos do Portal da Câmara Municipal de Assú/RN conferidos: busca (inclusive índice real), e-SIC/Ouvidoria, tema/contraste/status inline, agenda (V04-V07) e drawer do painel."
 );

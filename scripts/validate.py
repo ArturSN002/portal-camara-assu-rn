@@ -17,6 +17,8 @@ FORBIDDEN_TEXT = (
     "Ana Exemplo",
     "Bruno Exemplo",
     "Carlos Exemplo",
+    "Lúcia Exemplo",
+    "Helena Exemplo",
     "Nome a validar",
     "Endereço e telefone oficiais a confirmar",
 )
@@ -117,6 +119,27 @@ agenda_html = (ROOT / "agenda" / "index.html").read_text(encoding="utf-8")
 for marker in ('id="agenda-layout"', 'id="agenda-eventos-col"', 'id="agenda-cal-grid"', 'data-year="2026"'):
     if marker not in agenda_html:
         errors.append(f"agenda/index.html: missing regression marker {marker} (V04-V06)")
+
+expected_panel_routes = [
+    "painel/acesso", "painel", "painel/agenda", "painel/agenda/nova-sessao",
+    "painel/agenda/pauta-12-2026", "painel/agenda/gerenciar-12-2026",
+    "painel/agenda/outro-evento", "painel/agenda/remarcar-audiencia",
+    "painel/materias", "painel/materias/nova", "painel/materias/pl-012-2026",
+    "painel/noticias", "painel/revisao", "painel/revisao/sessao-mobile",
+    "painel/revisao/publicar-pl-012", "painel/revisao/falha-pl-012",
+    "painel/revisao/sucesso-pl-012", "painel/editais", "painel/arquivos",
+    "painel/a-camara", "painel/servicos", "painel/equipe", "painel/historico",
+]
+for proute in expected_panel_routes:
+    pfile = ROOT / proute / "index.html"
+    if not pfile.is_file():
+        errors.append(f"missing panel page {proute}/index.html")
+    elif 'name="robots" content="noindex,nofollow"' not in pfile.read_text(encoding="utf-8"):
+        errors.append(f"{proute}/index.html: expected noindex meta tag")
+
+search_idx = (ROOT / "assets" / "search-index.js").read_text(encoding="utf-8")
+if '"painel' in search_idx:
+    errors.append("assets/search-index.js: must not expose admin panel routes in public search index")
 
 if errors:
     raise SystemExit("\n".join(errors))

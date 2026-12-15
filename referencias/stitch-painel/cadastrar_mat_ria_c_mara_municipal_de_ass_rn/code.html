@@ -1,0 +1,710 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar matéria — Painel da Câmara — Câmara Municipal de Assú/RN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172029',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2C353F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#5B5F63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0E2E8',
+        'on-secondary-container': '#1B1B1C',
+        'tertiary': '#2A1C0F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#413123',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FA',
+        'on-background': '#1B1B1C',
+        'surface': '#F8F9FA',
+        'surface-dim': '#DCD9DA',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E4E7EB',
+        'surface-container-highest': '#DCE0E5',
+        'on-surface': '#1B1B1C',
+        'surface-variant': '#E1E2E7',
+        'on-surface-variant': '#44474B',
+        'outline': '#75777C',
+        'outline-variant': '#D5D8DD',
+        'inverse-surface': '#1B1B1C',
+        'inverse-on-surface': '#F3F4F6',
+        'inverse-primary': '#BEC7D4',
+        'dark-primary': '#BEC7D4',
+        'dark-on-primary': '#28313B',
+        'dark-primary-container': '#2C353F',
+        'dark-on-primary-container': '#E8F1FF',
+        'dark-secondary': '#C4C6CC',
+        'dark-on-secondary': '#2D3135',
+        'dark-secondary-container': '#44474C',
+        'dark-on-secondary-container': '#E4E2E2',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-container-lowest': '#0E0E0F',
+        'dark-surface-container-low': '#1B1B1C',
+        'dark-surface-container': '#1F1F20',
+        'dark-surface-container-high': '#2A2A2B',
+        'dark-on-surface': '#E4E2E2',
+        'dark-on-surface-variant': '#646568',
+        'dark-outline': '#8E9195',
+        'dark-outline-variant': '#44474B',
+        'dark-inverse-surface': '#E4E2E2',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#565F6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Google Sans"', 'sans-serif'],
+        'label': ['"Google Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body text-body-lg antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. BARRA SUPERIOR DO PAINEL -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="px-6 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx17dQ_5G-k-AvBgGGK6msriK4hOtO4El9eq_wxUxWU86k_kPFxR9yfZ8eBe0sh0yyRPBsErNnh7LvCz0VA58G4NID3zBtPuqKzOjKUk07vMS2hO82vHa9eA5jTZV350Yyp7FBHh5GgZob3r2p3vYoPWbikT94Wca0kPqyBcwt9pcmLmXUm0UsfxNMANvLGqt0gyWQK0oMXsEIMntWfK120g2hfTDsHRDl_J4gey6Zd_LrhHKAPHWJQw" alt="Brasão Oficial da Câmara Municipal de Assú/RN" class="w-10 h-10 object-contain shrink-0">
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-tight">Painel da Câmara</span>
+              <span data-design-text-token="mono-md" class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface-variant">
+                Ambiente de demonstração
+              </span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">
+              Câmara Municipal de Assú/RN · Poder Legislativo
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="min-h-[44px] inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-surface-container-low border border-outline-variant">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">badge</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">Perfil ativo</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface leading-tight">Secretaria Legislativa</span>
+            </div>
+          </div>
+
+          <a href="../camara-assu-acesso-equipe/CamaraAssuAcessoEquipe.html" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-md">Trocar conta</span>
+          </a>
+
+          <a href="../camara-assu-portal/CamaraAssuPortal.html" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>
+            <span data-design-text-token="label-md">Ver portal</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. CORPO ADMINISTRATIVO: NAVEGAÇÃO LATERAL (232 px) + ÁREA CENTRAL -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+
+      <!-- Navegação lateral de 232 px -->
+      <aside class="w-full lg:w-[232px] bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant p-3 shrink-0">
+        <nav aria-label="Navegação do painel" class="flex flex-col gap-1">
+          <a href="../camara-assu-painel/CamaraAssuPainel.html" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Início</span>
+          </a>
+
+          <a href="../camara-assu-painel-agenda/CamaraAssuPainelAgenda.html" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">event</span>
+            <span data-design-text-token="label-lg">Agenda</span>
+          </a>
+
+          <a href="../camara-assu-painel-materias/CamaraAssuPainelMaterias.html" aria-current="page" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md bg-secondary-container text-on-secondary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-lg">Matérias</span>
+          </a>
+
+          <a href="#noticias" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="label-lg">Notícias</span>
+          </a>
+
+          <a href="#revisao" class="min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">Revisão</span>
+            </span>
+            <span data-design-text-token="mono-md" class="px-1.5 py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-mono text-mono-md tabular-nums">2</span>
+          </a>
+
+          <a href="#editais" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Editais</span>
+          </a>
+
+          <a href="#arquivos" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-lg">Arquivos</span>
+          </a>
+
+          <a href="#a-camara" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-lg">A Câmara</span>
+          </a>
+
+          <a href="#servicos" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg">Serviços</span>
+          </a>
+
+          <!-- Administração agrupando Equipe e Histórico -->
+          <div class="pt-3 mt-2 border-t border-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="px-3 py-1 font-label text-label-md text-on-surface-variant uppercase">Administração</span>
+            <a href="#equipe" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg">Equipe</span>
+            </a>
+            <a href="#historico" class="min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg">Histórico</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Área central de trabalho -->
+      <main id="conteudo-principal" class="flex-1 p-6 lg:p-8 flex flex-col gap-6 min-w-0">
+
+        <!-- Trilha, título e ação principal -->
+        <div class="flex flex-col gap-3">
+          <nav aria-label="Trilha de navegação" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+            <a href="../camara-assu-painel/CamaraAssuPainel.html" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Painel da Câmara</a>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <a href="../camara-assu-painel-materias/CamaraAssuPainelMaterias.html" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">Matérias</a>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Cadastrar matéria</span>
+          </nav>
+
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+                Cadastrar matéria
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+                Registro de proposição legislativa, autoria e texto original para conferência e revisão editorial.
+              </p>
+            </div>
+
+            <button type="button" id="btn-topo-revisao" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Enviar para revisão</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback de ação -->
+        <div id="feedback-acao" role="status" aria-live="polite" hidden class="p-4 rounded-md bg-secondary-container border border-outline-variant flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">check_circle</span>
+            <span id="feedback-acao-texto" data-design-text-token="body-md" class="font-body text-body-md text-on-surface"></span>
+          </div>
+          <button type="button" id="btn-fechar-feedback" class="min-h-[44px] px-3 py-1.5 rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            Fechar
+          </button>
+        </div>
+
+        <!-- Grade principal: Formulário (8 cols) + Painel lateral de situação (4 cols) -->
+        <form id="form-cadastrar-materia" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- Coluna esquerda: Campos do registro -->
+          <div class="xl:col-span-8 flex flex-col gap-6">
+
+            <!-- Bloco 1: Identificação da proposição -->
+            <section aria-labelledby="sec-identificacao" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <h2 id="sec-identificacao" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  1. Identificação da proposição
+                </h2>
+                <span data-design-text-token="mono-md" class="px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface tabular-nums">
+                  PL 012/2026
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-1">
+                  <label for="mat-tipo" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Tipo
+                  </label>
+                  <select id="mat-tipo" class="min-h-[44px] pl-3 pr-8 py-2 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                    <option value="Projeto de Lei" selected>Projeto de Lei</option>
+                    <option value="Projeto de Resolução">Projeto de Resolução</option>
+                    <option value="Requerimento">Requerimento</option>
+                    <option value="Indicação">Indicação</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="mat-numero" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Número
+                  </label>
+                  <input type="text" id="mat-numero" value="012" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="mat-ano" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Ano
+                  </label>
+                  <input type="text" id="mat-ano" value="2026" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="mat-protocolo" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Data de protocolo
+                  </label>
+                  <input type="text" id="mat-protocolo" value="03/03/2026" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                </div>
+              </div>
+
+              <!-- Verificação explícita de unicidade nesta Casa -->
+              <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">verified</span>
+                <p id="unicidade-texto" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                  Combinação <strong class="font-medium">Projeto de Lei · <span class="font-mono">012/2026</span></strong> verificada como <strong class="font-medium">única nesta Casa</strong>. Não há duplicidade no registro legislativo.
+                </p>
+              </div>
+            </section>
+
+            <!-- Bloco 2: Autoria e coautoria -->
+            <section aria-labelledby="sec-autoria" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+              <div class="pb-3 border-b border-outline-variant">
+                <h2 id="sec-autoria" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  2. Autoria e coautoria
+                </h2>
+              </div>
+
+              <!-- Tipo de autoria: vinculada a mandato ou institucional -->
+              <fieldset class="flex flex-col gap-2">
+                <legend data-design-text-token="label-md" class="font-label text-label-md text-on-surface mb-1">
+                  Origem da autoria principal
+                </legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="min-h-[44px] flex items-center gap-2.5 p-3 rounded-md bg-surface-container-low border border-outline-variant cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-secondary-container/40">
+                    <input type="radio" name="tipo-autoria" value="mandato" checked class="text-primary focus:ring-primary">
+                    <span class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Vinculada a um mandato</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Vereador ou vereadora em exercício</span>
+                    </span>
+                  </label>
+
+                  <label class="min-h-[44px] flex items-center gap-2.5 p-3 rounded-md bg-surface-container-low border border-outline-variant cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-secondary-container/40">
+                    <input type="radio" name="tipo-autoria" value="institucional" class="text-primary focus:ring-primary">
+                    <span class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Autoria institucional</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mesa Diretora ou Comissão</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div id="grupo-autoria-mandato" class="flex flex-col gap-1.5">
+                  <label for="mat-autor-mandato" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Autoria vinculada a um mandato
+                  </label>
+                  <select id="mat-autor-mandato" class="min-h-[44px] pl-3 pr-8 py-2 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                    <option value="Marina Exemplo" selected>Marina Exemplo — Mandato de exemplo</option>
+                    <option value="Carlos Exemplo">Carlos Exemplo — Mandato de exemplo</option>
+                    <option value="Lúcia Exemplo">Lúcia Exemplo — Mandato de exemplo</option>
+                  </select>
+                </div>
+
+                <div id="grupo-autoria-institucional" hidden class="flex flex-col gap-1.5">
+                  <label for="mat-autor-institucional" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Órgão ou autoria institucional
+                  </label>
+                  <select id="mat-autor-institucional" class="min-h-[44px] pl-3 pr-8 py-2 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                    <option value="Mesa Diretora">Mesa Diretora da Câmara</option>
+                    <option value="CCJ">Comissão de Constituição e Justiça</option>
+                    <option value="Obras">Comissão de Obras e Urbanismo</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="mat-coautoria" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Coautoria (opcional)
+                  </label>
+                  <input type="text" id="mat-coautoria" placeholder="Ex.: Carlos Exemplo — Mandato de exemplo" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+                </div>
+              </div>
+            </section>
+
+            <!-- Bloco 3: Ementa, descrição, assunto e palavras-chave -->
+            <section aria-labelledby="sec-conteudo" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+              <div class="pb-3 border-b border-outline-variant">
+                <h2 id="sec-conteudo" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  3. Texto resumido e indexação
+                </h2>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="mat-ementa" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  Ementa
+                </label>
+                <textarea id="mat-ementa" rows="2" class="px-3 py-2.5 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-lg text-on-surface focus:border-primary focus:ring-0">Propõe diretrizes para o plantio e o cuidado de árvores nas praças públicas de Assú.</textarea>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="mat-descricao" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  Descrição
+                </label>
+                <textarea id="mat-descricao" rows="3" class="px-3 py-2.5 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-0">Estabelece critérios técnicos para escolha de espécies adequadas ao clima local, proteção de mudas jovens e acompanhamento periódico da arborização nas praças públicas municipais.</textarea>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="mat-assunto" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Assunto
+                  </label>
+                  <input type="text" id="mat-assunto" value="Meio Ambiente e Urbanismo" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="mat-palavras" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Palavras-chave
+                  </label>
+                  <input type="text" id="mat-palavras" value="arborização, praças públicas, meio ambiente, mudas nativas" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+              </div>
+            </section>
+
+            <!-- Bloco 4: Texto original anexado (pl-012-2026-original.pdf) -->
+            <section aria-labelledby="sec-anexo" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <h2 id="sec-anexo" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  4. Texto original
+                </h2>
+                <span id="badge-conferencia" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                  Conferência pendente
+                </span>
+              </div>
+
+              <div class="rounded-md border border-outline-variant bg-surface-container-low p-4 flex flex-col gap-4">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-md bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">picture_as_pdf</span>
+                    </div>
+                    <div class="flex flex-col gap-1 min-w-0">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface break-all">
+                        pl-012-2026-original.pdf
+                      </span>
+                      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-body-sm text-on-surface-variant">
+                        <span>Formato: <strong class="font-mono text-on-surface">PDF</strong></span>
+                        <span>Tamanho: <strong class="font-mono text-on-surface">210 KB</strong></span>
+                        <span>Estado da conferência: <strong id="texto-conferencia" class="font-medium text-on-surface">Aguardando conferência</strong></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-conferir-pdf" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+                      <span id="btn-conferir-label">Marcar como conferido</span>
+                    </button>
+                    <button type="button" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                      <span>Substituir arquivo</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Pré-visualização compacta do texto original -->
+                <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2 text-on-surface-variant font-body text-body-sm">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                      Pré-visualização do documento (Página 1 de 3)
+                    </span>
+                    <span class="font-mono text-mono-md tabular-nums">Protocolo 03/03/2026</span>
+                  </div>
+                  <div class="pt-2 border-t border-outline-variant font-body text-body-sm text-on-surface leading-relaxed">
+                    <p class="font-medium">PROJETO DE LEI Nº 012/2026 — CÂMARA MUNICIPAL DE ASSÚ/RN</p>
+                    <p class="text-on-surface-variant mt-1">
+                      “Art. 1º Ficam estabelecidas diretrizes para o plantio, a substituição e o cuidado contínuo de árvores nas praças públicas do Município de Assú, priorizando espécies adaptadas ao semiárido e o sombreamento de áreas de convivência...”
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Rodapé do formulário: Salvar rascunho, Visualizar ficha, Enviar para revisão -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="btn-salvar-rascunho" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                <span>Salvar rascunho</span>
+              </button>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="../camara-assu-materia-pl012/CamaraAssuMateriaPL012.html" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">preview</span>
+                  <span>Visualizar ficha</span>
+                </a>
+
+                <button type="button" id="btn-rodape-revisao" data-component-id="button-primary-footer" data-component-type="button" data-component-variant="primary" class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                  <span>Enviar para revisão</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Coluna direita: Estado, visibilidade e pendências de revisão -->
+          <aside aria-label="Situação editorial e revisão" class="xl:col-span-4 flex flex-col gap-5">
+
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  Situação do registro
+                </h2>
+                <span id="status-rascunho" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm">
+                  Rascunho
+                </span>
+              </div>
+
+              <dl class="flex flex-col gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Visibilidade</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                    Interna · não publicada no portal público
+                  </dd>
+                </div>
+
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Data de protocolo</dt>
+                  <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">
+                    03/03/2026
+                  </dd>
+                </div>
+
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Última gravação</dt>
+                  <dd id="ultima-gravacao" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">
+                    Rascunho aberto em 16/03/2026
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="pt-3 border-t border-outline-variant flex flex-col gap-2.5">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  Pendências de revisão
+                </h3>
+                <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
+                  <li id="pendencia-pdf" class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">radio_button_unchecked</span>
+                    <span>Conferir integridade do arquivo <span class="font-mono">pl-012-2026-original.pdf</span></span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="text-on-surface">Identificação única nesta Casa confirmada</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">radio_button_unchecked</span>
+                    <span>Encaminhar para revisão editorial antes de publicar</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- Nota explícita sobre publicação x situação legislativa -->
+            <div class="p-4 rounded-md bg-surface-container-lowest border border-outline-variant flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Regra de tramitação</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Publicar o texto no portal não altera a situação legislativa da proposição; movimentações e etapas são registradas separadamente.
+                </p>
+              </div>
+            </div>
+
+          </aside>
+
+        </form>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var radios = document.querySelectorAll('input[name="tipo-autoria"]');
+      var grpMandato = document.getElementById('grupo-autoria-mandato');
+      var grpInst = document.getElementById('grupo-autoria-institucional');
+
+      radios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          if (this.value === 'mandato') {
+            grpMandato.hidden = false;
+            grpInst.hidden = true;
+          } else {
+            grpMandato.hidden = true;
+            grpInst.hidden = false;
+          }
+        });
+      });
+
+      var btnConferir = document.getElementById('btn-conferir-pdf');
+      var btnConferirLabel = document.getElementById('btn-conferir-label');
+      var badgeConf = document.getElementById('badge-conferencia');
+      var textoConf = document.getElementById('texto-conferencia');
+      var pendenciaPdf = document.getElementById('pendencia-pdf');
+      var conferido = false;
+
+      if (btnConferir) {
+        btnConferir.addEventListener('click', function () {
+          conferido = !conferido;
+          if (conferido) {
+            badgeConf.textContent = 'Texto conferido';
+            badgeConf.className = 'px-2.5 py-1 rounded-sm bg-primary/10 border border-primary/20 text-primary font-label text-label-sm';
+            textoConf.textContent = 'Conferido pela equipe';
+            btnConferirLabel.textContent = 'Desmarcar conferência';
+            if (pendenciaPdf) {
+              pendenciaPdf.innerHTML = '<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span class="text-on-surface">Arquivo <span class="font-mono">pl-012-2026-original.pdf</span> conferido</span>';
+            }
+          } else {
+            badgeConf.textContent = 'Conferência pendente';
+            badgeConf.className = 'px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm';
+            textoConf.textContent = 'Aguardando conferência';
+            btnConferirLabel.textContent = 'Marcar como conferido';
+            if (pendenciaPdf) {
+              pendenciaPdf.innerHTML = '<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">radio_button_unchecked</span><span>Conferir integridade do arquivo <span class="font-mono">pl-012-2026-original.pdf</span></span>';
+            }
+          }
+        });
+      }
+
+      var feedbackBox = document.getElementById('feedback-acao');
+      var feedbackText = document.getElementById('feedback-acao-texto');
+      var btnFechar = document.getElementById('btn-fechar-feedback');
+      var statusRascunho = document.getElementById('status-rascunho');
+      var ultimaGravacao = document.getElementById('ultima-gravacao');
+
+      function mostrarFeedback(msg) {
+        feedbackText.textContent = msg;
+        feedbackBox.hidden = false;
+      }
+
+      if (btnFechar) {
+        btnFechar.addEventListener('click', function () {
+          feedbackBox.hidden = true;
+        });
+      }
+
+      var btnSalvar = document.getElementById('btn-salvar-rascunho');
+      if (btnSalvar) {
+        btnSalvar.addEventListener('click', function () {
+          if (ultimaGravacao) {
+            ultimaGravacao.textContent = 'Salvo como rascunho · ambiente de demonstração';
+          }
+          mostrarFeedback('Rascunho da matéria PL 012/2026 salvo no ambiente de demonstração.');
+        });
+      }
+
+      [document.getElementById('btn-topo-revisao'), document.getElementById('btn-rodape-revisao')].forEach(function (btn) {
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          if (statusRascunho) {
+            statusRascunho.textContent = 'Em revisão';
+            statusRascunho.className = 'px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm';
+          }
+          mostrarFeedback('Matéria PL 012/2026 enviada para fila de revisão editorial (demonstração).');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
