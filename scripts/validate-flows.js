@@ -42,14 +42,18 @@ function element(tag = "div", dataset = {}) {
     classList: classListMock(),
     setAttribute(k, v) { this.attributes[k] = String(v); },
     getAttribute(k) { return this.attributes[k] ?? null; },
+    removeAttribute(k) { delete this.attributes[k]; },
     append(...children) { this.children.push(...children); },
     replaceChildren(...children) { this.children = [...children]; },
+    focus() {},
     querySelector: () => null,
     querySelectorAll: () => [],
     addEventListener(name, cb) { this.listeners[name] = cb; },
     fire(name, extra = {}) {
       if (this.disabled) return;
-      this.listeners[name]?.({ preventDefault() {}, stopPropagation() {}, ...extra });
+      let prevented = false;
+      this.listeners[name]?.({ preventDefault() { prevented = true; }, stopPropagation() {}, ...extra });
+      return prevented;
     },
   };
 }
@@ -471,3 +475,62 @@ assert.equal(panelBtn.getAttribute("aria-expanded"), "false");
 console.log(
   "Fluxos do Portal da Câmara Municipal de Assú/RN conferidos: busca (inclusive índice real), e-SIC/Ouvidoria, tema/contraste/status inline, agenda (V04-V07) e drawer do painel."
 );
+
+// 10. P01: Validação e redirecionamento único de #form-nova-sessao em dist/painel/agenda/nova-sessao/index.html
+const novaSessaoPath = path.join(__dirname, "../dist/painel/agenda/nova-sessao/index.html");
+if (fs.existsSync(novaSessaoPath)) {
+  const nsHtml = fs.readFileSync(novaSessaoPath, "utf8");
+  const scripts = [...nsHtml.matchAll(/<script(?![^>]*src=)(?![^>]*tailwind)[^>]*>([\s\S]*?)<\/script>/g)];
+  const nsScript = scripts.map(m => m[1]).join("\n");
+
+  const byIdNs = {
+    "convocacao-anexo": element("div"),
+    "convocacao-vazia": element("p"),
+    "btn-remover-convocacao": element("button"),
+    "btn-anexar-convocacao": element("button"),
+    "form-nova-sessao": element("form"),
+    "erro-nova-sessao": element("div"),
+    "erro-nova-sessao-texto": element("span"),
+    "status-nova-sessao": element("div"),
+    "status-nova-sessao-texto": element("span"),
+    "btn-salvar-rascunho": element("button"),
+    "sessao-numero": element("input"),
+    "sessao-data": element("input"),
+    "sessao-inicio": element("input"),
+    "sessao-fim": element("input"),
+    "sessao-local": element("input"),
+    "sessao-transmissao": element("input"),
+    "msg-numero-duplicado": element("p"),
+    "msg-horario-incompativel": element("p"),
+  };
+  byIdNs["erro-nova-sessao"].hidden = true;
+  byIdNs["status-nova-sessao"].hidden = true;
+  byIdNs["sessao-numero"].value = "12ª";
+  byIdNs["sessao-data"].value = "18/03/2026";
+  byIdNs["sessao-inicio"].value = "10h00";
+  byIdNs["sessao-fim"].value = "09h00";
+  byIdNs["sessao-local"].value = "Plenário Dr. João Marcolino de Vasconcelos";
+  byIdNs["sessao-transmissao"].value = "";
+
+  const winNs = { location: { href: "" } };
+  vm.runInNewContext(nsScript, {
+    window: winNs,
+    document: { getElementById: id => byIdNs[id] || null },
+    sessionStorage: { setItem() {} },
+  });
+
+  // 10a. Horário inválido mantém na página e marca erro
+  const preventedBad = byIdNs["form-nova-sessao"].fire("submit");
+  assert.equal(preventedBad, true);
+  assert.equal(byIdNs["erro-nova-sessao"].hidden, false);
+  assert.equal(byIdNs["sessao-fim"].getAttribute("aria-invalid"), "true");
+  assert.equal(winNs.location.href, "");
+
+  // 10b. Dados válidos avançam uma única vez para pauta-12-2026/
+  byIdNs["sessao-fim"].value = "12h00";
+  const preventedOk = byIdNs["form-nova-sessao"].fire("submit");
+  assert.equal(preventedOk, true);
+  assert.equal(byIdNs["erro-nova-sessao"].hidden, true);
+  assert.match(winNs.location.href, /pauta-12-2026\/$/);
+  console.log("Validação P01 (nova sessão -> pauta) conferida.");
+}

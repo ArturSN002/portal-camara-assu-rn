@@ -141,6 +141,26 @@ search_idx = (ROOT / "assets" / "search-index.js").read_text(encoding="utf-8")
 if '"painel' in search_idx:
     errors.append("assets/search-index.js: must not expose admin panel routes in public search index")
 
+nova_sessao_html = (ROOT / "painel" / "agenda" / "nova-sessao" / "index.html").read_text(encoding="utf-8")
+if 'id="erro-nova-sessao"' not in nova_sessao_html or "formNovaSessao.addEventListener('submit'" not in nova_sessao_html:
+    errors.append("painel/agenda/nova-sessao/index.html: missing unified submit validation (P01)")
+if 'navMap = {\'Continuar para pauta\'' in nova_sessao_html or 'navMap = {"Continuar para pauta"' in nova_sessao_html:
+    errors.append("painel/agenda/nova-sessao/index.html: duplicate click navigation competes with submit (P01)")
+
+painel_ag_html = (ROOT / "painel" / "agenda" / "index.html").read_text(encoding="utf-8")
+if 'flex-wrap items-center gap-3 shrink-0' in painel_ag_html:
+    errors.append("painel/agenda/index.html: header action group must not combine flex-wrap and shrink-0 (P05)")
+if 'flex-col xl:flex-row xl:items-center' not in painel_ag_html:
+    errors.append("painel/agenda/index.html: filter bar must stack on narrow viewports (P02)")
+
+sucesso_html = (ROOT / "painel" / "revisao" / "sucesso-pl-012" / "index.html").read_text(encoding="utf-8")
+if 'flex-wrap items-center gap-2 shrink-0' in sucesso_html:
+    errors.append("painel/revisao/sucesso-pl-012/index.html: badge group must allow shrinking on 320 px (P03)")
+
+arquivos_html = (ROOT / "painel" / "arquivos" / "index.html").read_text(encoding="utf-8")
+if 'flex-wrap items-center gap-2.5 shrink-0' in arquivos_html:
+    errors.append("painel/arquivos/index.html: error alert actions must stack/wrap on 320 px (P04)")
+
 if errors:
     raise SystemExit("\n".join(errors))
 

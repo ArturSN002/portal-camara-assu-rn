@@ -91,9 +91,6 @@ BUTTON_NAV_BY_ROUTE = {
         "Remarcar": "painel/agenda/remarcar-audiencia",
         "Editar": "painel/agenda/pauta-12-2026",
     },
-    "painel/agenda/nova-sessao": {
-        "Continuar para pauta": "painel/agenda/pauta-12-2026",
-    },
     "painel/materias": {
         "Cadastrar matéria": "painel/materias/nova",
         "Editar": "painel/materias/pl-012-2026",
@@ -520,6 +517,418 @@ def _button_nav_script(route, url_fn):
 </script>{extra_panel_js}'''
 
 
+def _enhance_route_html(route, main_html):
+    if route == "painel/agenda/nova-sessao":
+        main_html = main_html.replace(
+            'focus-visible:outline-primary shrink-0">\n              <span data-design-text-token="label-lg">Continuar para pauta</span>',
+            'focus-visible:outline-primary max-w-full">\n              <span data-design-text-token="label-lg">Continuar para pauta</span>',
+        )
+        form_alerts = '''
+            <div id="erro-nova-sessao" hidden role="alert" class="p-4 rounded-md bg-error-container text-on-error-container border border-error flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-title text-title-md text-on-error-container">Ajuste os campos obrigatórios antes de continuar</span>
+                <span id="erro-nova-sessao-texto" class="font-body text-body-md text-on-error-container"></span>
+              </div>
+            </div>
+            <div id="status-nova-sessao" hidden role="status" aria-live="polite" class="p-4 rounded-md bg-secondary-container border border-outline-variant text-on-surface flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+              <span id="status-nova-sessao-texto" class="font-body text-body-md text-on-surface"></span>
+            </div>'''
+        main_html = main_html.replace(
+            '<form id="form-nova-sessao" class="xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-6" novalidate>',
+            '<form id="form-nova-sessao" class="xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-6 flex flex-col gap-6" novalidate>' + form_alerts,
+            1,
+        )
+        main_html = main_html.replace(
+            'id="convocacao-anexo" class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-3"',
+            'id="convocacao-anexo" class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-3"',
+        )
+        main_html = main_html.replace(
+            'convocacao-12-sessao-ordinaria-2026.pdf',
+            '<span class="break-all">convocacao-12-sessao-ordinaria-2026.pdf</span>',
+        )
+
+    elif route == "painel/agenda":
+        main_html = main_html.replace(
+            '<div class="flex flex-wrap items-center gap-3 shrink-0">',
+            '<div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0 max-w-full w-full sm:w-auto">',
+        )
+        main_html = main_html.replace(
+            'focus-visible:outline-primary shrink-0">\n            <span data-design-text-token="label-md">Acessar sessões encerradas</span>',
+            'focus-visible:outline-primary max-w-full">\n            <span data-design-text-token="label-md">Acessar sessões encerradas</span>',
+        )
+        main_html = main_html.replace(
+            '<div class="grid grid-cols-7 border-t border-l border-outline-variant rounded-md overflow-hidden">',
+            '<div class="overflow-x-auto rounded-md border border-outline-variant"><div class="min-w-[600px] grid grid-cols-7 border-t-0 border-l-0 border-outline-variant">',
+        )
+        main_html = main_html.replace(
+            '          </div>\n        </section>\n\n        <!-- Acesso ao arquivo de sessões encerradas -->',
+            '          </div></div>\n        </section>\n\n        <!-- Acesso ao arquivo de sessões encerradas -->',
+        )
+        main_html = main_html.replace(
+            '''          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3 flex-1 min-w-0">
+              <div class="flex items-center bg-surface-container-low border border-outline-variant rounded-md px-3 min-h-[44px] w-full sm:w-64 focus-within:border-primary">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-2 shrink-0" aria-hidden="true">search</span>
+                <input type="search" id="agenda-search" aria-label="Pesquisar evento na agenda" placeholder="Buscar por evento ou local" class="w-full bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 py-1.5">
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label for="filter-tipo" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Tipo</label>
+                <select id="filter-tipo" class="min-h-[44px] bg-surface-container-low border border-outline-variant rounded-md px-3 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
+                  <option value="todos" selected>Todos</option>
+                  <option value="Sessão plenária">Sessão plenária</option>
+                  <option value="Audiência pública">Audiência pública</option>
+                  <option value="Reunião de comissão">Reunião de comissão</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label for="filter-situacao" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Situação</label>
+                <select id="filter-situacao" class="min-h-[44px] bg-surface-container-low border border-outline-variant rounded-md px-3 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
+                  <option value="todas" selected>Todas</option>
+                  <option value="Agendada">Agendada</option>
+                  <option value="Rascunho">Rascunho</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Alternância Lista / Calendário -->
+            <div role="group" aria-label="Modo de exibição" class="inline-flex rounded-md border border-outline-variant bg-surface-container-low p-1 gap-1 shrink-0">
+              <button type="button" id="btn-view-lista" aria-pressed="true" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_list</span>
+                <span data-design-text-token="label-md">Lista</span>
+              </button>
+              <button type="button" id="btn-view-calendario" aria-pressed="false" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-md">Calendário</span>
+              </button>
+            </div>
+          </div>''',
+            '''          <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 w-full xl:w-auto min-w-0">
+              <div class="flex items-center bg-surface-container-low border border-outline-variant rounded-md px-3 min-h-[44px] w-full sm:w-64 min-w-0 focus-within:border-primary">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-2 shrink-0" aria-hidden="true">search</span>
+                <input type="search" id="agenda-search" aria-label="Pesquisar evento na agenda" placeholder="Buscar por evento ou local" class="w-full min-w-0 flex-1 bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 py-1.5 px-0">
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
+                <label for="filter-tipo" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant shrink-0">Tipo</label>
+                <select id="filter-tipo" class="w-full sm:w-auto min-w-0 min-h-[44px] bg-surface-container-low border border-outline-variant rounded-md pl-3 pr-8 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
+                  <option value="todos" selected>Todos</option>
+                  <option value="Sessão plenária">Sessão plenária</option>
+                  <option value="Audiência pública">Audiência pública</option>
+                  <option value="Reunião de comissão">Reunião de comissão</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
+                <label for="filter-situacao" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant shrink-0">Situação</label>
+                <select id="filter-situacao" class="w-full sm:w-auto min-w-0 min-h-[44px] bg-surface-container-low border border-outline-variant rounded-md pl-3 pr-8 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-0">
+                  <option value="todas" selected>Todas</option>
+                  <option value="Agendada">Agendada</option>
+                  <option value="Rascunho">Rascunho</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Alternância Lista / Calendário -->
+            <div role="group" aria-label="Modo de exibição" class="inline-flex flex-wrap rounded-md border border-outline-variant bg-surface-container-low p-1 gap-1 w-full sm:w-auto xl:shrink-0">
+              <button type="button" id="btn-view-lista" aria-pressed="true" class="agenda-view-btn flex-1 sm:flex-none justify-center min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_list</span>
+                <span data-design-text-token="label-md">Lista</span>
+              </button>
+              <button type="button" id="btn-view-calendario" aria-pressed="false" class="agenda-view-btn flex-1 sm:flex-none justify-center min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-md">Calendário</span>
+              </button>
+            </div>
+          </div>''',
+        )
+
+    elif route == "painel/revisao/sucesso-pl-012":
+        main_html = main_html.replace(
+            'focus-visible:outline-primary shrink-0 whitespace-nowrap">',
+            'focus-visible:outline-primary max-w-full">',
+        )
+        main_html = main_html.replace(
+            '<section aria-labelledby="titulo-confirmacao-publicacao" class="p-6 rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-4">',
+            '<section aria-labelledby="titulo-confirmacao-publicacao" class="p-4 sm:p-6 rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-4">',
+        )
+        main_html = main_html.replace(
+            '<div class="flex flex-wrap items-center gap-2 shrink-0">',
+            '<div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">',
+        )
+        main_html = main_html.replace(
+            'font-label text-label-md text-primary whitespace-nowrap">',
+            'font-label text-label-md text-primary break-words max-w-full">',
+        )
+        main_html = main_html.replace(
+            'font-label text-label-md text-on-secondary-container whitespace-nowrap">',
+            'font-label text-label-md text-on-secondary-container break-words max-w-full">',
+        )
+
+    elif route == "painel/arquivos":
+        main_html = main_html.replace(
+            '<section id="alerta-falha-envio" aria-labelledby="titulo-falha-envio" class="p-4 rounded-md bg-error-container border border-error/30 flex flex-wrap items-center justify-between gap-4">',
+            '<section id="alerta-falha-envio" aria-labelledby="titulo-falha-envio" class="p-4 rounded-md bg-error-container border border-error/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">',
+        )
+        main_html = main_html.replace(
+            '<div class="flex flex-wrap items-center gap-2.5 shrink-0">',
+            '<div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 w-full lg:w-auto min-w-0">',
+        )
+        main_html = main_html.replace(
+            'id="btn-tentar-novamente" class="min-h-[44px] inline-flex items-center gap-1.5',
+            'id="btn-tentar-novamente" class="min-h-[44px] inline-flex items-center justify-center gap-1.5',
+        )
+        main_html = main_html.replace(
+            'id="btn-escolher-outro" class="min-h-[44px] inline-flex items-center gap-1.5',
+            'id="btn-escolher-outro" class="min-h-[44px] inline-flex items-center justify-center gap-1.5',
+        )
+        main_html = main_html.replace(
+            '<span class="font-mono">anexo-orcamento-pl012-2026.pdf</span>',
+            '<span class="font-mono break-all">anexo-orcamento-pl012-2026.pdf</span>',
+        )
+
+    elif route == "painel/editais":
+        main_html = main_html.replace("edital-01-2026-manutencao-sede.pdf", '<span class="break-all">edital-01-2026-manutencao-sede.pdf</span>')
+        main_html = main_html.replace("anexo-i-especificacoes.pdf", '<span class="break-all">anexo-i-especificacoes.pdf</span>')
+
+    elif route == "painel/noticias":
+        notice = '''<div id="aviso-rascunho-demo" class="p-3.5 rounded-md bg-surface-container-lowest border border-outline-variant flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            <strong class="text-on-surface">Ambiente de demonstração:</strong> alterações são salvas localmente neste navegador ao acionar “Salvar rascunho” e não são publicadas no portal oficial.
+          </p>
+        </div>\n        '''
+        main_html = main_html.replace('<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">', notice + '<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">', 1)
+        main_html = main_html.replace(
+            '<button type="button" id="btn-salvar-rascunho"',
+            '<button type="button" id="btn-restaurar-rascunho" class="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md"><span>Restaurar exemplo</span></button>\n                <button type="button" id="btn-salvar-rascunho"',
+        )
+
+    return main_html
+
+
+def _enhance_route_script(route, s_clean, url_fn):
+    if route == "painel/revisao/sessao-mobile":
+        return s_clean.replace(
+            "btnMenu.addEventListener('click', function () {",
+            "if (btnMenu && menu) {\n      btnMenu.addEventListener('click', function () {",
+        ).replace(
+            "btnMenu.setAttribute('aria-expanded', String(!aberto));\n      });",
+            "btnMenu.setAttribute('aria-expanded', String(!aberto));\n      });\n      }",
+        )
+    if route == "painel/acesso":
+        return s_clean.replace(
+            "if (errorBox) errorBox.hidden = true;\n        });",
+            f"if (errorBox) errorBox.hidden = true;\n          window.location.href = '{url_fn('painel')}';\n        }});",
+        )
+    if route == "painel/agenda":
+        return s_clean.replace(
+            "btnLista.className = isLista\n            ? 'min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'\n            : 'min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';",
+            "btnLista.className = isLista\n            ? 'agenda-view-btn flex-1 sm:flex-none justify-center min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'\n            : 'agenda-view-btn flex-1 sm:flex-none justify-center min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';",
+        ).replace(
+            "btnCal.className = !isLista\n            ? 'min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'\n            : 'min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';",
+            "btnCal.className = !isLista\n            ? 'agenda-view-btn flex-1 sm:flex-none justify-center min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'\n            : 'agenda-view-btn flex-1 sm:flex-none justify-center min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';",
+        )
+    if route == "painel/agenda/nova-sessao":
+        target_pauta = url_fn("painel/agenda/pauta-12-2026")
+        return s_clean + f'''
+(function () {{
+      var formNovaSessao = document.getElementById('form-nova-sessao');
+      var errBox = document.getElementById('erro-nova-sessao');
+      var errText = document.getElementById('erro-nova-sessao-texto');
+      var statusBox = document.getElementById('status-nova-sessao');
+      var statusText = document.getElementById('status-nova-sessao-texto');
+      var btnSalvar = document.getElementById('btn-salvar-rascunho');
+      var numEl = document.getElementById('sessao-numero');
+      var dataEl = document.getElementById('sessao-data');
+      var inicioEl = document.getElementById('sessao-inicio');
+      var fimEl = document.getElementById('sessao-fim');
+      var localEl = document.getElementById('sessao-local');
+      var streamEl = document.getElementById('sessao-transmissao');
+      var msgDuplicado = document.getElementById('msg-numero-duplicado');
+      var msgHorario = document.getElementById('msg-horario-incompativel');
+
+      function parseHoraMin(val) {{
+        var m = /^(\\d{{1,2}})[h:](\\d{{2}})$/i.exec((val || '').trim());
+        if (!m) return null;
+        var hh = Number(m[1]);
+        var mm = Number(m[2]);
+        if (hh > 23 || mm > 59) return null;
+        return hh * 60 + mm;
+      }}
+
+      function parseDataBR(val) {{
+        var m = /^(\\d{{2}})\\/(\\d{{2}})\\/(\\d{{4}})$/.exec((val || '').trim());
+        if (!m) return false;
+        var d = Number(m[1]), mo = Number(m[2]), y = Number(m[3]);
+        return d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 2025;
+      }}
+
+      function clearErrors() {{
+        if (errBox) errBox.hidden = true;
+        [numEl, dataEl, inicioEl, fimEl, localEl, streamEl].forEach(function (el) {{
+          if (!el) return;
+          el.removeAttribute('aria-invalid');
+          el.classList.remove('border-error');
+        }});
+        if (msgDuplicado) msgDuplicado.classList.remove('text-error');
+        if (msgHorario) msgHorario.classList.remove('text-error');
+      }}
+
+      if (btnSalvar && statusBox && statusText) {{
+        btnSalvar.addEventListener('click', function () {{
+          clearErrors();
+          statusText.textContent = 'Rascunho salvo localmente para esta demonstração — a sessão ainda não foi publicada no portal.';
+          statusBox.hidden = false;
+        }});
+      }}
+
+      if (formNovaSessao) {{
+        formNovaSessao.addEventListener('submit', function (event) {{
+          event.preventDefault();
+          clearErrors();
+          if (statusBox) statusBox.hidden = true;
+
+          var problems = [];
+          var firstBad = null;
+          function fail(el, msg) {{
+            problems.push(msg);
+            if (el) {{
+              el.setAttribute('aria-invalid', 'true');
+              el.classList.add('border-error');
+              if (!firstBad) firstBad = el;
+            }}
+          }}
+
+          var numVal = (numEl && numEl.value || '').trim();
+          var numNorm = numVal.toLowerCase().replace(/[^0-9a-z]/g, '');
+          if (!numVal) {{
+            fail(numEl, 'Número da sessão');
+          }} else if (numNorm === '10' || numNorm === '10a' || numNorm === '11' || numNorm === '11a') {{
+            fail(numEl, 'Número já registrado em 2026 (' + numVal + ')');
+            if (msgDuplicado) msgDuplicado.classList.add('text-error');
+          }}
+
+          if (!parseDataBR(dataEl && dataEl.value)) {{
+            fail(dataEl, 'Data (use dd/mm/aaaa)');
+          }}
+
+          var iniMin = parseHoraMin(inicioEl && inicioEl.value);
+          var fimMin = parseHoraMin(fimEl && fimEl.value);
+          if (iniMin === null) {{
+            fail(inicioEl, 'Horário de início (use HHhMM)');
+          }}
+          if (fimMin === null) {{
+            fail(fimEl, 'Previsão de fim (use HHhMM)');
+          }} else if (iniMin !== null && fimMin <= iniMin) {{
+            fail(fimEl, 'Previsão de fim posterior ao início');
+            if (msgHorario) msgHorario.classList.add('text-error');
+          }}
+
+          if (!((localEl && localEl.value || '').trim())) {{
+            fail(localEl, 'Local');
+          }}
+
+          var streamVal = (streamEl && streamEl.value || '').trim();
+          if (streamVal && !/^https?:\\/\\//i.test(streamVal)) {{
+            fail(streamEl, 'Endereço de transmissão (http:// ou https://)');
+          }}
+
+          if (problems.length) {{
+            if (errText) errText.textContent = 'Verifique: ' + problems.join('; ') + '.';
+            if (errBox) errBox.hidden = false;
+            if (firstBad && typeof firstBad.focus === 'function') firstBad.focus();
+            return;
+          }}
+
+          try {{
+            sessionStorage.setItem('camara-assu-sessao-rascunho', JSON.stringify({{
+              numero: numVal,
+              data: dataEl.value.trim(),
+              inicio: inicioEl.value.trim(),
+              fim: fimEl.value.trim(),
+              local: localEl.value.trim()
+            }}));
+          }} catch (e) {{}}
+
+          window.location.href = '{target_pauta}';
+        }});
+      }}
+}})();'''
+    if route == "painel/noticias":
+        return s_clean.replace(
+            "mostrarFeedback('Rascunho da notícia salvo com referências a PL 012/2026 e 12ª Sessão Ordinária (demonstração).');",
+            """try {
+            var draftData = {
+              categoria: (document.getElementById('not-categoria') || {}).value || 'Plenário',
+              data: (document.getElementById('not-data') || {}).value || '16/03/2026',
+              titulo: (tituloInput || {}).value || '',
+              resumo: (document.getElementById('not-resumo') || {}).value || '',
+              corpo: (document.getElementById('not-corpo') || {}).value || ''
+            };
+            localStorage.setItem('camara-assu-noticia-rascunho', JSON.stringify(draftData));
+            mostrarFeedback('Rascunho salvo localmente neste navegador (demonstração — recarregar mantém suas alterações até restaurar).');
+          } catch (e) {
+            mostrarFeedback('Não foi possível gravar o rascunho localmente. Mantenha o texto aberto e tente novamente.');
+          }""",
+        ) + """
+
+      (function () {
+        var STORAGE_KEY = 'camara-assu-noticia-rascunho';
+        var prevTituloEl = document.getElementById('prev-titulo');
+        var feedbackBoxEl = document.getElementById('feedback-noticia');
+        var feedbackTextEl = document.getElementById('feedback-not-texto');
+        var fields = {
+          categoria: document.getElementById('not-categoria'),
+          data: document.getElementById('not-data'),
+          titulo: document.getElementById('not-titulo'),
+          resumo: document.getElementById('not-resumo'),
+          corpo: document.getElementById('not-corpo')
+        };
+        var defaults = {};
+        Object.keys(fields).forEach(function (k) {
+          defaults[k] = fields[k] ? fields[k].value : '';
+        });
+
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var saved = JSON.parse(raw);
+            Object.keys(fields).forEach(function (k) {
+              if (fields[k] && typeof saved[k] === 'string') {
+                fields[k].value = saved[k];
+              }
+            });
+            if (prevTituloEl && fields.titulo) {
+              prevTituloEl.textContent = fields.titulo.value || 'Sem título';
+            }
+          }
+        } catch (e) {}
+
+        var btnRestaurar = document.getElementById('btn-restaurar-rascunho');
+        if (btnRestaurar) {
+          btnRestaurar.addEventListener('click', function () {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            Object.keys(fields).forEach(function (k) {
+              if (fields[k]) fields[k].value = defaults[k];
+            });
+            if (prevTituloEl && fields.titulo) {
+              prevTituloEl.textContent = fields.titulo.value || 'Sem título';
+            }
+            if (feedbackBoxEl && feedbackTextEl) {
+              feedbackTextEl.textContent = 'Texto de exemplo restaurado e rascunho local removido.';
+              feedbackBoxEl.hidden = false;
+            }
+          });
+        }
+      })();"""
+    return s_clean
+
+
 def normalize_panel_content(route, folder, url_fn):
     code_path = STITCH_PAINEL_DIR / folder / "code.html"
     raw = code_path.read_text(encoding="utf-8")
@@ -530,30 +939,15 @@ def normalize_panel_content(route, folder, url_fn):
 
     m_main = re.search(r'<main\b[^>]*>(.*?)</main>', raw, re.S)
     main_html = m_main.group(1).strip() if m_main else raw
-    if route == "painel/acesso":
-        # Preserva seção centralizada do formulário dentro de <main id="conteudo-principal">
-        main_html = _replace_names_and_assets(folder, main_html)
-    else:
-        main_html = _replace_names_and_assets(folder, main_html)
+    main_html = _replace_names_and_assets(folder, main_html)
     main_html = _rewrite_links_and_anchors(main_html, url_fn)
+    main_html = _enhance_route_html(route, main_html)
 
     scripts = re.findall(r'<script(?![^>]*src=)(?![^>]*tailwind)[^>]*>(.*?)</script>', raw, re.S)
     script_parts = []
     for s in scripts:
         s_clean = _replace_names_and_assets(folder, s.strip())
-        if route == "painel/revisao/sessao-mobile":
-            s_clean = s_clean.replace(
-                "btnMenu.addEventListener('click', function () {",
-                "if (btnMenu && menu) {\n      btnMenu.addEventListener('click', function () {",
-            ).replace(
-                "btnMenu.setAttribute('aria-expanded', String(!aberto));\n      });",
-                "btnMenu.setAttribute('aria-expanded', String(!aberto));\n      });\n      }",
-            )
-        elif route == "painel/acesso":
-            s_clean = s_clean.replace(
-                "if (errorBox) errorBox.hidden = true;\n        });",
-                f"if (errorBox) errorBox.hidden = true;\n          window.location.href = '{url_fn('painel')}';\n        }});",
-            )
+        s_clean = _enhance_route_script(route, s_clean, url_fn)
         script_parts.append(f"<script>\n{s_clean}\n</script>")
 
     nav_helper = _button_nav_script(route, url_fn)
